@@ -44,12 +44,9 @@ const MY_DIAL = { y: 410, r: 31 };
 const FOE_LINE_Y = 58;
 const MID_Y = 164;
 const MY_LINE_Y = 208;
-/** The lane buttons fill the strip between the Lines, top to bottom, with large type (owner: bigger, to fit the lane). */
-const LANE_BTN = { y: MID_Y + 1, h: MY_LINE_Y - MID_Y - 5, scale: 1.6, pad: 28, gap: 8 } as const;
-/** The type size for a set of lane buttons: full size, or a step down when three wide ones would crowd out the prompt. */
-const laneScale = (labels: string[]): number =>
-  labels.reduce((a, l) => a + textWidth(l, LANE_BTN.scale, 'display') + LANE_BTN.pad + LANE_BTN.gap, 0) > HW * 0.55 ? 1.3 : LANE_BTN.scale;
-const laneBtnW = (label: string, k: number): number => Math.ceil(textWidth(label, k, 'display')) + Math.round(LANE_BTN.pad * k / LANE_BTN.scale);
+/** The lane buttons run the full height of the strip between the Lines (owner: taller, to reach its top and bottom). */
+const LANE_BTN = { y: MID_Y + 1, h: MY_LINE_Y - MID_Y - 5, gap: 8 } as const;
+const laneBtnW = (label: string): number => textWidth(label, 1, 'display') + 20;
 /** How far an attacker or blocker steps out of its Line toward the other side. */
 const LUNGE = 6;
 /** My Deck and Scrap piles sit at the far left and far right of the hand row. */
@@ -1152,8 +1149,7 @@ export class Match {
     ctx.fillRect(0, top, HW, h);
     // the buttons take the right of the lane at full height; the prompt and the stack keep to the left of them
     const lane = this.buttons();
-    const lk = laneScale(lane.map((b) => b.label));
-    const btnW = lane.reduce((a, b) => a + laneBtnW(b.label, lk) + LANE_BTN.gap, 0);
+    const btnW = lane.reduce((a, b) => a + laneBtnW(b.label) + LANE_BTN.gap, 0);
     const maxX = HW - 8 - btnW - 6;
     const pr = this.note || this.prompt();
     const lines = wrapPx(pr, Math.min(HW - 16, maxX - 8), 1, 'bold').slice(0, 2);
@@ -1407,8 +1403,7 @@ export class Match {
   private drawButtons(g: Gfx): void {
     const btns = this.buttons();
     const over = this.s.phase === 'over';
-    const k = laneScale(btns.map((b) => b.label));
-    const bw = (b: Button) => (over ? textWidth(b.label, 1, 'display') + 20 : laneBtnW(b.label, k));
+    const bw = (b: Button) => laneBtnW(b.label);
     const h = over ? 17 : LANE_BTN.h;
     const gap = over ? 8 : LANE_BTN.gap;
     // at the end of a battle the buttons sit inside the result panel, centred
@@ -1417,7 +1412,7 @@ export class Match {
       const w = bw(b);
       x -= w;
       const y = over ? 226 : LANE_BTN.y;
-      button(g, b.label, x, y, { w, h, scale: over ? 1 : k, state: b.enabled ? (this.hover?.id === b.id ? 'hot' : 'on') : 'off' });
+      button(g, b.label, x, y, { w, h, state: b.enabled ? (this.hover?.id === b.id ? 'hot' : 'on') : 'off' });
       if (b.enabled) this.hots.push({ x, y, w, h, id: b.id, kind: 'button' });
       x -= gap;
     }

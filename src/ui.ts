@@ -84,12 +84,11 @@ export function panel(g: Gfx, x: number, y: number, w: number, h: number, opt: {
 export type ButtonState = 'on' | 'off' | 'hot' | 'danger' | 'picked';
 
 /** A brass button; its label is drawn in Cinzel. Returns the width. */
-export function button(g: Gfx, label: string, x: number, y: number, opt: { w?: number; h?: number; state?: ButtonState; face?: Face; scale?: number } = {}): number {
+export function button(g: Gfx, label: string, x: number, y: number, opt: { w?: number; h?: number; state?: ButtonState; face?: Face } = {}): number {
   const ctx = g.ctx;
   const face = opt.face ?? 'display';
-  const k = opt.scale ?? 1;
   const h = opt.h ?? 16;
-  const w = opt.w ?? Math.ceil(textWidth(label, k, face)) + 16;
+  const w = opt.w ?? Math.ceil(textWidth(label, 1, face)) + 16;
   const st = opt.state ?? 'on';
   ctx.save();
   ctx.shadowColor = st === 'hot' ? rgba('brassGlint', 0.7) : 'rgba(0, 0, 0, 0.5)';
@@ -116,8 +115,8 @@ export function button(g: Gfx, label: string, x: number, y: number, opt: { w?: n
   ctx.fill();
   ctx.restore();
   const ink: Ink = st === 'off' ? 'ironLight' : st === 'danger' ? 'steamWhite' : 'brassShadow';
-  const tw = textWidth(label, k, face);
-  drawText(g, label, x + (w - tw) / 2, y + (h - 7 * k) / 2 + 0.5, { color: ink, face, scale: k });
+  const tw = textWidth(label, 1, face);
+  drawText(g, label, x + (w - tw) / 2, y + (h - 7) / 2 + 0.5, { color: ink, face });
   return w;
 }
 
