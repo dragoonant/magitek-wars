@@ -46,7 +46,7 @@ export const ORDERS: RunOrder[] = [
   { id: 'hero-guard', name: 'Hero Guard', rarity: 'rare', text: 'Dawn: give your heroes +1|+0 this round.',
     abilities: [{ on: 'dawn', ops: [{ op: 'buff', to: hero, power: 1, dur: 'round' }] }] },
 
-  // ---------- more map Orders (PLAN D37) ----------
+  // ---------- more map Orders (PLAN D41) ----------
   { id: 'rally-cry', name: 'Rally Cry', rarity: 'common', text: 'Dawn: if you have 4 or more units, give them +1|+0 this round.',
     abilities: [{ on: 'dawn', cond: { c: 'count', of: 'allies', gte: 4 }, ops: [{ op: 'buff', to: 'allies', power: 1, dur: 'round' }] }] },
   { id: 'grim-resolve', name: 'Grim Resolve', rarity: 'common', text: 'While your Crystal is 10 or less, your units have +1|+0.',
@@ -144,7 +144,7 @@ export const ORDERS: RunOrder[] = [
   { id: 'mst-bleed-ledger', name: 'Bleed Ledger', rarity: 'signature', text: 'Start of battle: drain 3 from the enemy Crystal.',
     abilities: [{ on: 'start', ops: [{ op: 'drain', to: 'enemySpire', n: 3 }] }] },
 
-  // ---------- the second six heroes (PLAN D37): innate, signature and mastery Orders ----------
+  // ---------- the second six heroes (PLAN D41): innate, signature and mastery Orders ----------
   { id: 'inn-annealed-plates', name: 'Annealed Plates', rarity: 'innate', text: 'Your units with Plated have +1|+0.',
     auras: [{ to: 'allies', filter: { kw: 'plated' }, power: 1 }] },
   { id: 'sig-survey-lenses', name: 'Survey Lenses', rarity: 'signature', text: 'Your units have Spotter.',

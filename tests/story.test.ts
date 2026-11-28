@@ -149,7 +149,7 @@ describe('spec 21 R-E19 and R-E6: Hard mode and boss phases', () => {
   });
 });
 
-describe('spec 21 R-E16: saves from before PLAN D37', () => {
+describe('spec 21 R-E16: saves from before PLAN D41', () => {
   it('an old run loads: new fields filled, a removed Order dropped, an old shared event becomes the hero\'s scene', () => {
     const r = begin('coil-aruvi', 'thrumhollow', 3);
     r.at = 'b'; r.phase = 'event';

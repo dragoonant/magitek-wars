@@ -1,4 +1,4 @@
-// The campaign story (spec 21 R-E17, PLAN D37): every hero has a written quest across the three expeditions. One file
+// The campaign story (spec 21 R-E17, PLAN D41): every hero has a written quest across the three expeditions. One file
 // per hero in ./stories/, one chapter per expedition. Text is data: paragraphs are plain strings, no markup.
 // Every scene is shown in full by the story screens; nothing here is optional except what the type marks so.
 

@@ -309,7 +309,7 @@ function afterStop(r: RunState): void {
   r.phase = 'map';
 }
 
-// ---------- saves from before PLAN D37 (R-E16) ----------
+// ---------- saves from before PLAN D41 (R-E16) ----------
 /** Bring a run saved by an earlier build up to date: fields added since, Orders no longer in the game, an old shared
  *  event (now the hero's own scene for that stop). Never drops progress: deck, Crystal, scrip, XP and position stay. */
 export function migrateRun(r: RunState): RunState {

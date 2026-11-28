@@ -9,7 +9,7 @@ export const VERSION = 'v0.1';
 export type MenuId = 'run' | 'expedition' | 'new' | 'continue' | 'decks' | 'cards' | 'art' | 'credits';
 
 export const MENU: readonly { id: MenuId; label: string }[] = [
-  // PLAN D37: the hero mode (spec 21) is the campaign now; the old map roguelike (spec 20) is hidden, its code kept.
+  // PLAN D41: the hero mode (spec 21) is the campaign now; the old map roguelike (spec 20) is hidden, its code kept.
   { id: 'expedition', label: 'CAMPAIGN' },
   { id: 'new', label: 'QUICK BATTLE' },
   { id: 'continue', label: 'CONTINUE' },

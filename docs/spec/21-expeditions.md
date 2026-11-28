@@ -1,14 +1,14 @@
 # Magitek Wars: the Campaign (spec 21; built as Hero Expeditions)
 
-The Campaign (PLAN D33, D34, D37) is the first entry on the title menu. It was built as "Hero Expeditions" beside the
-map roguelike of spec 20; since D37 it is the campaign and the spec 20 mode is hidden (its code and saves are kept).
+The Campaign (PLAN D33, D34, D41) is the first entry on the title menu. It was built as "Hero Expeditions" beside the
+map roguelike of spec 20; since D41 it is the campaign and the spec 20 mode is hidden (its code and saves are kept).
 It follows the shape of Path of Champions: you lead one hero on a
 handmade expedition, grow a deck, an arsenal of Orders and Fittings along the way, and the hero keeps a rank between
 runs. Only the mechanics are borrowed; every name, card, map and word is ours. The battles are the spec 10 battles
 against the AI. Rule ids (R-E...) are cited in code and tests. Ambiguities become `RULING:` lines.
 
 ## Run (R-E)
-- **R-E1 Start.** The player picks one of the twelve heroes (the six faction leads of WORLD and a second hero of each faction, PLAN D37) and an expedition they have
+- **R-E1 Start.** The player picks one of the twelve heroes (the six faction leads of WORLD and a second hero of each faction, PLAN D41) and an expedition they have
   unlocked (R-E14). The run has a seed; every random choice in the run comes from it, so a run replays.
 - **R-E2 Starter deck.** Each hero has a hand-built 24-card starter in `src/expedition/heroes.ts`: 3 copies of the hero and
   21 cards of the hero's faction that feed the hero's level condition. No tokens. In every battle of the run the
@@ -63,7 +63,7 @@ against the AI. Rule ids (R-E...) are cited in code and tests. Ambiguities becom
 - **R-E16 Saving.** The run saves after every stop and every battle move (KB rule 22) in its own slot, separate from
   the single-battle save and from the campaign's (spec 20). The profile saves whenever XP or an unlock changes.
 
-- **R-E17 Story.** Every hero has a written quest (`src/expedition/stories/<hero>.ts`, PLAN D37): one chapter per
+- **R-E17 Story.** Every hero has a written quest (`src/expedition/stories/<hero>.ts`, PLAN D41): one chapter per
   expedition, with an intro (shown when the expedition begins), a passage for every battle and elite stop (shown in
   its briefing), the hero's scene for every event stop (R-E11), a camp (shown at the first rest stop), the boss
   confrontation (shown before the boss battle), a victory and a defeat. Chapter three's victory closes the quest. The

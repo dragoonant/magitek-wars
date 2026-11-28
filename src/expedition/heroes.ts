@@ -103,7 +103,7 @@ export const HEROES: RunHero[] = [
     ],
     innateOrder: 'inn-collections', signatureOrder: 'sig-ledger-ink', signatureFitting: 'sig-ledger-seal', masteryOrder: 'mst-bleed-ledger',
   },
-  // ---------- the second six (PLAN D37) ----------
+  // ---------- the second six (PLAN D41) ----------
   {
     id: 'prism-ysolde', faction: 'prism',
     plan: 'Builds a wall of Plated engines that mend each other between blows.',
