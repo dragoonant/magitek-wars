@@ -44,6 +44,12 @@ const MY_DIAL = { y: 410, r: 31 };
 const FOE_LINE_Y = 58;
 const MID_Y = 164;
 const MY_LINE_Y = 208;
+/** The lane buttons fill the strip between the Lines, top to bottom, with large type (owner: bigger, to fit the lane). */
+const LANE_BTN = { y: MID_Y + 1, h: MY_LINE_Y - MID_Y - 5, scale: 1.6, pad: 28, gap: 8 } as const;
+/** The type size for a set of lane buttons: full size, or a step down when three wide ones would crowd out the prompt. */
+const laneScale = (labels: string[]): number =>
+  labels.reduce((a, l) => a + textWidth(l, LANE_BTN.scale, 'display') + LANE_BTN.pad + LANE_BTN.gap, 0) > HW * 0.55 ? 1.3 : LANE_BTN.scale;
+const laneBtnW = (label: string, k: number): number => Math.ceil(textWidth(label, k, 'display')) + Math.round(LANE_BTN.pad * k / LANE_BTN.scale);
 /** How far an attacker or blocker steps out of its Line toward the other side. */
 const LUNGE = 6;
 /** My Deck and Scrap piles sit at the far left and far right of the hand row. */
@@ -1144,14 +1150,19 @@ export class Match {
     gr.addColorStop(1, rgba('ink', 0.5));
     ctx.fillStyle = gr;
     ctx.fillRect(0, top, HW, h);
+    // the buttons take the right of the lane at full height; the prompt and the stack keep to the left of them
+    const lane = this.buttons();
+    const lk = laneScale(lane.map((b) => b.label));
+    const btnW = lane.reduce((a, b) => a + laneBtnW(b.label, lk) + LANE_BTN.gap, 0);
+    const maxX = HW - 8 - btnW - 6;
     const pr = this.note || this.prompt();
-    const lines = wrapPx(pr, HW - 16, 1, 'bold').slice(0, 2);
+    const lines = wrapPx(pr, Math.min(HW - 16, maxX - 8), 1, 'bold').slice(0, 2);
     const py = lines.length > 1 ? MID_Y + 2 : MID_Y + 6;
-    lines.forEach((l, i) => drawTextCentred(g, l, HW / 2, py + i * 10, { color: this.note ? 'emberGlow' : 'brassGlint', face: 'bold', shadow: 'ink' }));
+    // centred on the screen when it clears the buttons, otherwise slid left just enough
+    const pcx = (l: string) => Math.max(8 + textWidth(l, 1, 'bold') / 2, Math.min(HW / 2, maxX - textWidth(l, 1, 'bold') / 2));
+    lines.forEach((l, i) => drawTextCentred(g, l, pcx(l), py + i * 10, { color: this.note ? 'emberGlow' : 'brassGlint', face: 'bold', shadow: 'ink' }));
     // the stack as a row of chips, newest first; the round when it is empty
     const rowY = MID_Y + 22;
-    const btnW = this.buttons().reduce((a, b) => a + textWidth(b.label, 1, 'display') + 28, 0);
-    const maxX = HW - 8 - btnW - 6;
     let sx = 8;
     if (v.stack.length === 0) {
       drawText(g, `Round ${v.round}`, sx, rowY + 3, { color: 'ironLight', face: 'display' });
@@ -1396,16 +1407,19 @@ export class Match {
   private drawButtons(g: Gfx): void {
     const btns = this.buttons();
     const over = this.s.phase === 'over';
-    const bw = (b: Button) => textWidth(b.label, 1, 'display') + 20;
+    const k = laneScale(btns.map((b) => b.label));
+    const bw = (b: Button) => (over ? textWidth(b.label, 1, 'display') + 20 : laneBtnW(b.label, k));
+    const h = over ? 17 : LANE_BTN.h;
+    const gap = over ? 8 : LANE_BTN.gap;
     // at the end of a battle the buttons sit inside the result panel, centred
-    let x = over ? HW / 2 + btns.reduce((a, b) => a + bw(b) + 8, -8) / 2 : HW - 8;
+    let x = over ? HW / 2 + btns.reduce((a, b) => a + bw(b) + gap, -gap) / 2 : HW - 8;
     for (const b of [...btns].reverse()) {
       const w = bw(b);
       x -= w;
-      const y = over ? 226 : MID_Y + 21;
-      button(g, b.label, x, y, { w, h: 17, state: b.enabled ? (this.hover?.id === b.id ? 'hot' : 'on') : 'off' });
-      if (b.enabled) this.hots.push({ x, y, w, h: 17, id: b.id, kind: 'button' });
-      x -= 8;
+      const y = over ? 226 : LANE_BTN.y;
+      button(g, b.label, x, y, { w, h, scale: over ? 1 : k, state: b.enabled ? (this.hover?.id === b.id ? 'hot' : 'on') : 'off' });
+      if (b.enabled) this.hots.push({ x, y, w, h, id: b.id, kind: 'button' });
+      x -= gap;
     }
   }
 
