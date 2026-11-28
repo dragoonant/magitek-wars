@@ -74,6 +74,9 @@ export function evaluate(s: GameState, seat: Seat): number {
   return sideScore(s, seat) - sideScore(s, other(seat));
 }
 
+/** More Integrity than any attack can deal: lets nextBlock measure a lethal attack instead of stopping at it. */
+const SPIRE_PAD = 1000;
+
 function sim(base: GameState, ...acts: Action[]): GameState | null {
   const c = cloneState(base);
   for (const a of acts) if (!applyAction(c, a).ok) return null;
@@ -83,16 +86,26 @@ function sim(base: GameState, ...acts: Action[]): GameState | null {
 /** Greedy blocks for whoever is defending in `s` (phase 'block'): add the best single block until none helps. */
 function nextBlock(s: GameState, seat: Seat, noise: () => number): Action {
   const lock: Action = { type: 'blocks' };
-  const settle = (c: GameState | null): number => {
+  const settle = (...acts: Action[]): number => {
+    const c = sim(s, ...acts);
     if (!c) return -Infinity;
     quiet(c, false);
-    return evaluate(c, seat) + noise();
+    if (!(c.phase === 'over' && c.winner === other(seat))) return evaluate(c, seat) + noise();
+    // These blocks still lose. The game stops at the first lethal strike (R-B5), so every losing set of blocks
+    // looks the same and none would be made when it takes two or more to live. Rank them by the damage the Spire
+    // would take if it could not fall, replayed through the engine, and with no misjudging: each block that
+    // takes damage off is a step toward surviving.
+    const pad = cloneState(s);
+    pad.players[seat].spire += SPIRE_PAD;
+    for (const a of acts) applyAction(pad, a);
+    quiet(pad, false);
+    return -W.win - (s.players[seat].spire + SPIRE_PAD - pad.players[seat].spire);
   };
   let best: Action = lock;
-  let bestV = settle(sim(s, lock));
+  let bestV = settle(lock);
   for (const a of legalActions(s)) {
     if (a.type !== 'block') continue;
-    const v = settle(sim(s, a, lock));
+    const v = settle(a, lock);
     if (v > bestV + W.eps) { bestV = v; best = a; }
   }
   return best;
