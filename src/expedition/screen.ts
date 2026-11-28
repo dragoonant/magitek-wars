@@ -17,15 +17,18 @@ import { HH, HW, Match } from '../match/board';
 import { Session } from '../match/session';
 import { cardGrid, confirmCard, grouped, lens, miniCard, scrollButtons, zoomCard } from '../cardgrid';
 import {
-  DEPOT, FACTION_NAMES, MIN_DECK, bossName, foeName, buy, canRemove, choices, chooseEvent, choosePick, deckFittings, enter, exp, finishBattle, fit,
-  fitTargets, leaveDepot, newRun, removeForEvent, rest, restRepair, stop, takeReward, type RunState,
+  DEPOT, FACTION_NAMES, HARD, MIN_DECK, bossName, foeName, buy, canRemove, choices, chooseEvent, choosePick, continueEvent, continueScene,
+  deckFittings, depotPrice, describeOutcome, enter, migrateRun, exp, finishBattle, fit, fitTargets, leaveDepot, newRun, removeForEvent, rest, restRepair,
+  sceneText, stop, takeReward, whyNotChoice, type RunState,
 } from './run';
-import { BOSS_INTRO, EVENTS } from '../run/events';
-import { HEROES, MAX_RANK, hero, rankUnlock, type RunHero } from './heroes';
+import { chapterOf, storyOf } from './storyreg';
+import { HEROES, MAX_RANK, hero, rankUnlock, relicSlots, type RunHero } from './heroes';
 import { order } from './orders';
 import { fitting } from './fittings';
 import { EXPEDITIONS, rows, type Stop, type StopKind } from './expeditions';
-import { PROFILE_KEY, addXp, heroRank, markWon, parseProfile, toNextRank, unlocked, type Profile } from './profile';
+import {
+  PROFILE_KEY, addXp, equip, grantRelic, hardOpen, heroRank, markHardWon, markWon, parseProfile, relicOffer, toNextRank, unlocked, type Profile,
+} from './profile';
 
 export const EXPEDITION_KEY = 'magitek-wars.expedition';
 
@@ -43,7 +46,7 @@ export function readExpedition(): { run: RunState; actions: unknown[] } | { prob
     const s = JSON.parse(text) as { game?: string; version?: number; run?: RunState; battleActions?: string | null };
     if (s.game !== 'magitek-wars.expedition') return { problem: 'The saved expedition is damaged and cannot be opened.' };
     if (s.version !== 2 || !s.run) return { problem: 'The saved expedition is from another version and cannot be opened.' };
-    return { run: s.run, actions: s.battleActions ? (JSON.parse(s.battleActions) as unknown[]) : [] };
+    return { run: migrateRun(s.run), actions: s.battleActions ? (JSON.parse(s.battleActions) as unknown[]) : [] };
   } catch {
     return { problem: 'The saved expedition is damaged and cannot be opened.' };
   }
@@ -109,6 +112,15 @@ export class ExpeditionScreen {
   private hots: Hot[] = [];
   private hover: string | null = null;
   private savedActions = -1;
+  /** Paged text (R-E17): the page shown, and the text it belongs to (a new text starts at page 0). */
+  private page = 0;
+  private pages = 1;
+  private pageKey = '';
+  private journalOpen = false;
+  /** The relic picker for the chosen hero (R-E18). */
+  private relicsOpen = false;
+  /** Expeditions the player has switched to Hard (R-E19). */
+  private hardPick = new Set<string>();
   /** Set when the player leaves for the title. */
   exit = false;
 
@@ -192,7 +204,16 @@ export class ExpeditionScreen {
       r.xpBanked = r.xp;
       changed = true;
     }
-    if (r.phase === 'won' && !this.profile.heroWon[r.hero]?.includes(r.expedition)) { markWon(this.profile, r.hero, r.expedition); changed = true; }
+    // R-E18: a hero's first win of an expedition (and its first Hard win) earns a relic, picked 1 of 3 on the end screen
+    const won = r.phase === 'won' || (r.phase === 'scene' && r.scene?.then === 'won');
+    if (won && r.relicOffer === undefined) {
+      const first = !this.profile.heroWon[r.hero]?.includes(r.expedition);
+      const firstHard = r.hard && !this.profile.hardWon[r.hero]?.includes(r.expedition);
+      r.relicOffer = first || firstHard ? relicOffer(this.profile, r.hard ? 3 : exp(r).stars, Math.random) : null;
+      markWon(this.profile, r.hero, r.expedition);
+      if (r.hard) markHardWon(this.profile, r.hero, r.expedition);
+      changed = true;
+    }
     if (changed) this.saveProfile();
   }
 
@@ -257,6 +278,11 @@ export class ExpeditionScreen {
   // ---------- input ----------
   key(code: string): void {
     if (this.match) { this.match.key(code); return; }
+    const paging = this.journalOpen || this.run?.phase === 'scene';
+    if (paging && (code === 'ArrowRight' || code === 'Enter' || code === 'Space')) { this.press(this.journalOpen ? 'jr-next' : 'scene-next'); return; }
+    if (paging && code === 'ArrowLeft') { this.press('page-prev'); return; }
+    if (code === 'Escape' && this.journalOpen) { this.journalOpen = false; return; }
+    if (code === 'Escape' && this.relicsOpen) { this.relicsOpen = false; return; }
     if (code === 'Escape') {
       if (this.confirm || this.peek) { this.confirm = null; this.peek = null; }
       else if (this.deckOpen || this.removing || this.ordersOpen) { this.deckOpen = false; this.removing = false; this.ordersOpen = false; }
@@ -290,10 +316,34 @@ export class ExpeditionScreen {
     if (button === 2) { this.inspect(x, y); return; }
     const h = this.hit(x, y);
     if (!h) return;
+    this.press(h.id);
+  }
+
+  /** Act on a hot's id (a click, or a key that stands for one). */
+  private press(id: string): void {
     this.note = '';
-    const [k, v] = h.id.split('|');
+    const [k, v] = id.split('|');
     const r = this.run;
     if (this.peek) { this.peek = null; return; }
+    // paged text (R-E17): story scenes and the journal
+    if (k === 'page-prev') { this.page = Math.max(0, this.page - 1); return; }
+    if (k === 'page-next') { this.page += 1; return; }
+    if (k === 'jr-next') { this.page += 1; return; }
+    if (k === 'journal') { this.journalOpen = !this.journalOpen; this.pageKey = ''; return; }
+    if (k === 'journal-close') { this.journalOpen = false; return; }
+    if (this.journalOpen) return;
+    // relics (R-E18) and Hard mode (R-E19), before a run
+    if (k === 'relicslot') { this.relicsOpen = true; return; }
+    if (k === 'relic-done') { this.relicsOpen = false; return; }
+    if (k === 'relic' && this.chosen) {
+      const now = this.profile.equipped[this.chosen] ?? [];
+      const next = now.includes(v) ? now.filter((x) => x !== v) : [...now, v];
+      if (next.length > relicSlots(heroRank(this.profile, this.chosen))) { this.note = 'Every relic slot is full: take one off first.'; return; }
+      equip(this.profile, this.chosen, next);
+      this.saveProfile();
+      return;
+    }
+    if (k === 'hard') { if (this.hardPick.has(v)) this.hardPick.delete(v); else this.hardPick.add(v); return; }
     if (this.confirm) {
       const c = this.confirm;
       if (k === 'confirm-no') this.confirm = null;
@@ -322,7 +372,9 @@ export class ExpeditionScreen {
     if (k === 'unchoose') { this.chosen = null; return; }
     if (k === 'expedition' && this.chosen) {
       const rank = heroRank(this.profile, this.chosen);
-      this.run = newRun(this.chosen, v, (Math.random() * 0x7fffffff) >>> 0, rank);
+      const relics = (this.profile.equipped[this.chosen] ?? []).slice(0, relicSlots(rank));
+      this.run = newRun(this.chosen, v, (Math.random() * 0x7fffffff) >>> 0, rank, { relics, hard: this.hardPick.has(v) && hardOpen(this.profile, v) });
+      this.relicsOpen = false;
       this.rankUps = [];
       this.chosen = null;
       this.save();
@@ -340,10 +392,26 @@ export class ExpeditionScreen {
     if (k === 'stop') { enter(r, v); this.foeDeckOpen = false; this.save(); return; }
     if (k === 'fight') { this.startBattle(); this.save(); return; }
     if (k === 'foedeck') { this.foeDeckOpen = !this.foeDeckOpen; return; }
-    if (k === 'choice') {
+    if (k === 'scene-next') {
+      if (r.phase !== 'scene') return;
+      if (this.page + 1 < this.pages) { this.page += 1; return; }
+      continueScene(r);
+      this.save();
+      return;
+    }
+    if (k === 'ev-choice') {
       const why = chooseEvent(r, Number(v));
       if (why) this.note = why;
       this.save();
+      return;
+    }
+    if (k === 'ev-continue') { continueEvent(r); this.save(); return; }
+    if (k === 'relicpick' && r.relicOffer) {
+      grantRelic(this.profile, v);
+      r.relicOffer = null;
+      this.saveProfile();
+      this.save();
+      this.note = `${order(v).name} is yours. Equip it on any hero before a run.`;
       return;
     }
     if (k === 'bundle') { takeReward(r, v === '-' ? null : Number(v)); this.save(); return; }
@@ -376,6 +444,7 @@ export class ExpeditionScreen {
     if (!r) {
       if (this.chosen) this.drawExpeditions(g, hero(this.chosen));
       else this.drawHeroes(g);
+      if (this.chosen && this.relicsOpen) this.drawRelics(g, this.chosen);
     } else {
       backdrop(g, HW, HH, exp(r).field, 0.5);
       if (r.phase === 'won' || r.phase === 'lost') this.drawEnd(g, r);
@@ -384,6 +453,7 @@ export class ExpeditionScreen {
         this.drawSide(g, r);
         const modal = r.phase !== 'map' && r.phase !== 'fit' && r.phase !== 'eventRemove';
         if (modal) g.wash(0, 0, HW, HH, 'ink', 0.45);
+        if (r.phase === 'scene') this.drawScene(g, r);
         if (r.phase === 'reward') this.drawReward(g, r);
         if (r.phase === 'pick') this.drawPick(g, r);
         if (r.phase === 'rest') this.drawRest(g, r);
@@ -393,6 +463,7 @@ export class ExpeditionScreen {
       }
       if (this.deckOpen || this.removing || r.phase === 'eventRemove' || r.phase === 'fit') this.drawDeck(g, r);
       if (this.ordersOpen) this.drawOrders(g, r);
+      if (this.journalOpen) this.drawJournal(g, r);
       if (this.confirm) this.drawConfirm(g, r);
     }
     if (this.peek) zoomCard(g, HW, HH, this.peek, (id, a) => (this.peekFoe ? this.foeFace(id, a) : this.faceOf(id, a)), this.hots);
@@ -445,85 +516,135 @@ export class ExpeditionScreen {
   // ---------- hero and expedition pick (R-E1, R-E13, R-E14) ----------
   private drawHeroes(g: Gfx): void {
     backdrop(g, HW, HH, 'vaskor', 0.55);
-    drawTextCentred(g, 'CHOOSE YOUR HERO', HW / 2, 9, { color: 'brassGlint', scale: 2, shadow: 'ink' });
-    drawTextCentred(g, 'Lead one hero on an expedition. Every battle won ranks the hero up for good.', HW / 2, 32, { color: 'steam', scale: 0.95 });
-    if (this.problem) drawTextCentred(g, fitText(this.problem, HW - 20), HW / 2, 44, { color: 'emberGlow', face: 'bold' });
+    drawTextCentred(g, 'CHOOSE YOUR HERO', HW / 2, 8, { color: 'brassGlint', scale: 1.8, shadow: 'ink' });
+    drawTextCentred(g, 'Lead one hero through their story. Every battle won ranks the hero up for good.', HW / 2, 29, { color: 'steam', scale: 0.95 });
+    if (this.problem) drawTextCentred(g, fitText(this.problem, HW - 20), HW / 2, 40, { color: 'emberGlow', face: 'bold' });
     HEROES.forEach((h, i) => {
-      const x = 8 + (i % 3) * 168, y = 56 + Math.floor(i / 3) * 186;
+      const w = 120, hh = 124, x = 8 + (i % 4) * 126, y = 50 + Math.floor(i / 4) * 128;
       const id = `hero|${h.id}`;
       const on = this.hover === id;
-      panel(g, x, y, 160, 178, { glow: on ? 'brassGlint' : undefined, tone: on ? 'light' : 'glass', studs: false });
-      const fk = FACTIONS.find((f) => f.engine === h.faction)!.key;
-      const em = emblem(fk);
-      if (em) drawPic(g, em, x + 5, y + 5);
-      drawText(g, fitText(face(null, 0, h.id).name, 112, 1, 'display'), x + 42, y + 8, { color: 'brassGlint', face: 'display', shadow: 'ink' });
-      drawText(g, fitText(FACTION_INFO[h.faction].name, 112), x + 42, y + 20, { color: 'steam', scale: 0.95 });
-      this.pic(g, cardArt(h.id), x + 16, y + 36, 128, 80, on ? 'brassGlint' : 'brassDark', on);
-      this.spot(x + 16, y + 36, 128, 80, h.id);
-      const rank = heroRank(this.profile, h.id);
+      panel(g, x, y, w, hh, { glow: on ? 'brassGlint' : undefined, tone: on ? 'light' : 'glass', studs: false });
+      this.pic(g, cardArt(h.id), x + 6, y + 6, w - 12, 58, on ? 'brassGlint' : 'brassDark', on);
+      this.spot(x + 6, y + 6, w - 12, 58, h.id);
+      const em = emblem(FACTIONS.find((f) => f.engine === h.faction)!.key);
+      if (em) drawPic(g, em, x + 8, y + 8, 16, 16);
+      wrapPx(face(null, 0, h.id).name, w - 12, 0.95, 'bold').slice(0, 2).forEach((l, j) => drawText(g, l, x + 6, y + 68 + j * 10, { color: 'brassGlint', face: 'bold', scale: 0.95 }));
+      drawText(g, fitText(FACTION_INFO[h.faction].name, w - 12, 0.85), x + 6, y + 90, { color: 'steam', scale: 0.85 });
       const nx = toNextRank(this.profile, h.id);
-      drawText(g, `Rank ${rank}`, x + 8, y + 122, { color: 'brassLight', face: 'bold' });
+      drawText(g, `Rank ${heroRank(this.profile, h.id)}`, x + 6, y + 103, { color: 'brassLight', face: 'bold', scale: 0.9 });
+      this.bar(g, x + 46, y + 105, w - 54, nx ? nx.have / nx.need : 1);
       const won = this.profile.heroWon[h.id]?.length ?? 0;
-      if (won) drawText(g, `${won} won`, x + 152 - textWidth(`${won} won`, 0.9), y + 122, { color: 'crystalBright', scale: 0.9 });
-      this.bar(g, x + 50, y + 125, 60, nx ? nx.have / nx.need : 1);
-      wrapPx(h.plan, 146, 0.95).slice(0, 3).forEach((l, j) => drawText(g, l, x + 7, y + 136 + j * 10.5, { color: 'steamWhite', scale: 0.95 }));
-      this.hots.push({ x, y, w: 160, h: 178, id });
-      this.zoomLens(g, x + 135, y + 45, h.id);
+      if (won) drawText(g, `${won} of ${EXPEDITIONS.length} won`, x + 6, y + 113, { color: 'crystalBright', scale: 0.8 });
+      this.hots.push({ x, y, w, h: hh, id });
+      this.zoomLens(g, x + w - 15, y + 15, h.id);
     });
-    this.button(g, 'BACK', 8, HH - 24, 'title');
+    this.button(g, 'BACK', 8, HH - 22, 'title');
   }
 
   private drawExpeditions(g: Gfx, h: RunHero): void {
     backdrop(g, HW, HH, 'vaskor', 0.6);
     const nm = face(null, 0, h.id).name;
     panel(g, 8, 8, 196, 432);
-    this.pic(g, cardArt(h.id, false, true), 14, 14, 184, 138, 'brassGlint', true);
-    this.hots.push({ x: 14, y: 14, w: 184, h: 138, id: `zoom|${h.id}` });
+    this.pic(g, cardArt(h.id, false, true), 14, 14, 184, 96, 'brassGlint', true);
+    this.hots.push({ x: 14, y: 14, w: 184, h: 96, id: `zoom|${h.id}` });
     this.zoomLens(g, 188, 24, h.id);
-    drawText(g, fitText(nm, 184, 1.2, 'bold'), 14, 158, { color: 'brassGlint', face: 'bold', scale: 1.2, shadow: 'ink' });
-    drawText(g, FACTION_INFO[h.faction].name, 14, 172, { color: 'steam', scale: 0.95 });
-    drawText(g, this.rankLine(h.id), 14, 186, { color: 'brassLight', face: 'bold', scale: 0.95 });
+    drawText(g, fitText(nm, 184, 1.15, 'bold'), 14, 115, { color: 'brassGlint', face: 'bold', scale: 1.15, shadow: 'ink' });
+    drawText(g, `${FACTION_INFO[h.faction].name} · ${this.rankLine(h.id)}`, 14, 129, { color: 'steam', scale: 0.85 });
     const nx = toNextRank(this.profile, h.id);
-    this.bar(g, 14, 199, 184, nx ? nx.have / nx.need : 1);
-    rule(g, 12, 210, 188);
-    drawText(g, 'RANK UNLOCKS', 14, 216, { color: 'brassGlint', face: 'display', scale: 0.95 });
+    this.bar(g, 14, 141, 184, nx ? nx.have / nx.need : 1);
+    let y = 151;
+    for (const l of wrapPx(storyOf(h.id).quest, 182, 0.92).slice(0, 5)) { drawText(g, l, 14, y, { color: 'steamWhite', scale: 0.92 }); y += 10; }
+    // relic slots (R-E18)
+    y += 4;
+    rule(g, 12, y, 188);
     const rank = heroRank(this.profile, h.id);
-    let y = 230;
+    const slots = relicSlots(rank);
+    const worn = (this.profile.equipped[h.id] ?? []).slice(0, slots);
+    drawText(g, 'RELICS', 14, y + 5, { color: 'brassGlint', face: 'display', scale: 0.9 });
+    drawText(g, slots ? `${worn.length} of ${slots} slots` : 'slots open at rank 2', 196 - textWidth(slots ? `${worn.length} of ${slots} slots` : 'slots open at rank 2', 0.85), y + 6, { color: 'steam', scale: 0.85 });
+    for (let i = 0; i < 3; i++) {
+      const sx = 14 + i * 62, sy = y + 18, open = i < slots;
+      const rid = worn[i];
+      const sid = 'relicslot|' + i;
+      fillRound(g, sx, sy, 58, 26, open ? 'ironDark' : 'ironNight', 0.9, 4);
+      frame(g, sx, sy, 58, 26, open && this.hover === sid ? 'brassGlint' : open ? 'brassDark' : 'ironDark', 4, open && this.hover === sid);
+      const label = rid ? order(rid).name : open ? 'empty' : `rank ${[2, 5, 8][i]}`;
+      wrapPx(label, 52, 0.8, 'bold').slice(0, 2).forEach((l, j) => drawTextCentred(g, l, sx + 29, sy + (rid ? 5 : 9) + j * 9, { color: rid ? 'brassLight' : 'iron', face: 'bold', scale: 0.8 }));
+      if (open) this.hots.push({ x: sx, y: sy, w: 58, h: 26, id: sid });
+    }
+    y += 50;
+    rule(g, 12, y, 188);
+    drawText(g, 'RANK UNLOCKS', 14, y + 5, { color: 'brassGlint', face: 'display', scale: 0.9 });
+    y += 18;
     for (let i = 1; i <= MAX_RANK; i++) {
       const got = i <= rank;
       const text = `${i}. ${rankUnlock(h, i, { order: (id) => order(id).name, fitting: (id) => fitting(id).name })}`;
-      for (const [j, l] of wrapPx(text, 178, 0.92).entries()) {
-        drawText(g, l, j ? 24 : 14, y, { color: got ? 'steamWhite' : 'iron', scale: 0.92, face: got && j === 0 ? 'bold' : undefined });
-        y += 10;
+      for (const [j, l] of wrapPx(text, 180, 0.85).entries()) {
+        if (y < 434) drawText(g, l, j ? 22 : 14, y, { color: got ? 'steamWhite' : 'iron', scale: 0.85, face: got && j === 0 ? 'bold' : undefined });
+        y += 9;
       }
-      y += 2;
-    }
-    const inn = order(h.innateOrder), sig = order(h.signatureOrder), mst = order(h.masteryOrder), sf = fitting(h.signatureFitting);
-    y += 4;
-    for (const l of [`${inn.name}: ${inn.text}`, `${sig.name}: ${sig.text}`, `${sf.name}: ${sf.text} on ${nm.split(' ').slice(-1)[0]}.`, `${mst.name}: ${mst.text}`]) {
-      for (const w of wrapPx(l, 182, 0.85)) { if (y < 432) drawText(g, w, 14, y, { color: 'steam', scale: 0.85 }); y += 9; }
+      y += 1;
     }
     // expeditions
     drawText(g, 'CHOOSE AN EXPEDITION', 214, 12, { color: 'brassGlint', face: 'display', scale: 1.3, shadow: 'ink' });
     EXPEDITIONS.forEach((e, i) => {
-      const ex = 212, ey = 34 + i * 122, ew = 292, eh = 114;
+      const ex = 212, ey = 34 + i * 128, ew = 292, eh = 120;
       const open = unlocked(this.profile, e.id);
       const id = open ? `expedition|${e.id}` : `locked|${i}`;
       const on = this.hover === id && open;
-      panel(g, ex, ey, ew, eh, { tone: on ? 'light' : open ? 'glass' : 'dark', glow: on ? 'brassGlint' : undefined, studs: false });
-      drawText(g, e.name.toUpperCase(), ex + 10, ey + 9, { color: open ? 'brassGlint' : 'iron', face: 'display', scale: 1.1 });
-      drawText(g, stars(e.stars), ex + ew - 10 - textWidth(stars(e.stars), 1, 'bold'), ey + 10, { color: open ? 'emberGlow' : 'iron', face: 'bold' });
-      wrapPx(e.blurb, ew - 20).slice(0, 2).forEach((l, j) => drawText(g, l, ex + 10, ey + 26 + j * 10.5, { color: open ? 'steamWhite' : 'iron' }));
-      const battles = e.stops.filter((s) => s.kind === 'battle' || s.kind === 'elite').length;
+      const hard = this.hardPick.has(e.id) && hardOpen(this.profile, e.id);
+      panel(g, ex, ey, ew, eh, { tone: on ? 'light' : open ? 'glass' : 'dark', glow: on ? (hard ? 'ember' : 'brassGlint') : undefined, studs: false });
+      const chap = chapterOf(h.id, e.id).title;
+      drawText(g, fitText(chap.toUpperCase(), ew - 80, 1, 'display'), ex + 10, ey + 8, { color: open ? 'brassGlint' : 'iron', face: 'display' });
+      drawText(g, stars(e.stars), ex + ew - 10 - textWidth(stars(e.stars), 1, 'bold'), ey + 9, { color: open ? 'emberGlow' : 'iron', face: 'bold' });
+      drawText(g, e.name, ex + 10, ey + 21, { color: open ? 'brassLight' : 'iron', face: 'bold', scale: 0.95 });
+      wrapPx(e.blurb, ew - 20, 0.95).slice(0, 2).forEach((l, j) => drawText(g, l, ex + 10, ey + 34 + j * 10, { color: open ? 'steamWhite' : 'iron', scale: 0.95 }));
       const boss = e.stops.find((s) => s.kind === 'boss')!.foe!;
-      drawText(g, `${e.stops.length} stops on ${rows(e)} rows, ${battles} battles, boss ${bossName(h.faction, boss)}.`, ex + 10, ey + 52, { color: open ? 'steam' : 'iron', scale: 0.95 });
+      drawText(g, fitText(`${e.stops.length} stops, boss ${bossName(h.faction, boss)}.`, ew - 20, 0.9), ex + 10, ey + 56, { color: open ? 'steam' : 'iron', scale: 0.9 });
       const mine = this.profile.heroWon[h.id]?.includes(e.id);
-      if (!open) drawText(g, `Win ${EXPEDITIONS[i - 1].name} with any hero to open it.`, ex + 10, ey + 68, { color: 'ironLight', face: 'bold' });
-      else drawText(g, mine ? `${nm.split(' ').slice(-1)[0]} has won this one. Win XP: ${30 * e.stars} for the boss.` : `Winning it gives ${30 * e.stars} more rank XP.`, ex + 10, ey + 68, { color: mine ? 'crystalBright' : 'steam', scale: 0.95 });
-      if (open) drawText(g, 'CLICK TO SET OUT', ex + 10, ey + eh - 18, { color: on ? 'brassGlint' : 'brassLight', face: 'display' });
+      const mineHard = this.profile.hardWon[h.id]?.includes(e.id);
+      if (!open) drawText(g, `Win ${EXPEDITIONS[i - 1].name} with any hero to open it.`, ex + 10, ey + 70, { color: 'ironLight', face: 'bold' });
+      else drawText(g, fitText(mine ? `Won${mineHard ? ' on Hard too' : ''}. ${mineHard ? '' : 'A first Hard win earns a rare relic.'}` : 'A first win earns a relic.', ew - 20, 0.9), ex + 10, ey + 70, { color: mine ? 'crystalBright' : 'steam', scale: 0.9 });
+      if (open) drawText(g, hard ? 'SET OUT ON HARD' : 'CLICK TO SET OUT', ex + 10, ey + eh - 16, { color: on ? 'brassGlint' : hard ? 'emberGlow' : 'brassLight', face: 'display' });
       this.hots.push({ x: ex, y: ey, w: ew, h: eh, id });
+      // R-E19: Hard mode, once any hero has won it
+      if (open && hardOpen(this.profile, e.id)) {
+        const hid = `hard|${e.id}`;
+        const label = hard ? 'HARD: ON' : 'HARD: OFF';
+        const bw = textWidth(label, 0.9, 'display') + 14;
+        button(g, label, ex + ew - bw - 8, ey + eh - 22, { w: bw, h: 15, state: hard ? 'danger' : this.hover === hid ? 'hot' : 'on' });
+        this.hots.push({ x: ex + ew - bw - 8, y: ey + eh - 22, w: bw, h: 15, id: hid });
+        if (hard) drawText(g, fitText(`Foes +${HARD.crystal} Crystal, a level smarter, +0|+1; XP x1.5.`, ew - bw - 30, 0.8), ex + 10, ey + 84, { color: 'emberGlow', scale: 0.8 });
+      }
     });
     this.button(g, 'OTHER HEROES', 212, HH - 24, 'unchoose');
+  }
+
+  /** The relic picker (R-E18): every owned relic; a click puts it on or takes it off this hero. */
+  private drawRelics(g: Gfx, heroId: string): void {
+    g.wash(0, 0, HW, HH, 'ink', 0.6);
+    this.hots.push({ x: 0, y: 0, w: HW, h: HH, id: 'relic-bg' });
+    panel(g, 20, 24, 472, 400, { glow: 'brassGlint' });
+    const slots = relicSlots(heroRank(this.profile, heroId));
+    const worn = this.profile.equipped[heroId] ?? [];
+    drawText(g, 'RELICS', 34, 34, { color: 'brassGlint', face: 'display', scale: 1.4 });
+    drawText(g, fitText(`${face(null, 0, heroId).name} carries ${slots} ${slots === 1 ? 'relic' : 'relics'} at this rank. Relics stay yours for good; every hero can carry any of them.`, 440, 0.9), 34, 54, { color: 'steam', scale: 0.9 });
+    const owned = this.profile.relics;
+    if (!owned.length) drawTextCentred(g, 'No relics yet. A hero\'s first win of an expedition earns one.', HW / 2, 120, { color: 'steamWhite' });
+    owned.forEach((rid, i) => {
+      const o = order(rid);
+      const x = 32 + (i % 3) * 152, y = 72 + Math.floor(i / 3) * 64, w = 144, hh = 58;
+      const on = worn.includes(rid);
+      const id = `relic|${rid}`;
+      fillRound(g, x, y, w, hh, on ? 'brassShadow' : 'ironDark', 0.9, 5);
+      frame(g, x, y, w, hh, on ? 'brassGlint' : this.hover === id ? 'brassLight' : 'brassDark', 5, on);
+      drawText(g, fitText(o.name, w - 30, 1, 'bold'), x + 7, y + 6, { color: on ? 'brassGlint' : 'brassLight', face: 'bold' });
+      drawText(g, ['', 'I', 'II', 'III'][o.tier ?? 1], x + w - 16, y + 6, { color: 'emberGlow', face: 'display', scale: 0.9 });
+      wrapPx(o.text, w - 14, 0.85).slice(0, 3).forEach((l, j) => drawText(g, l, x + 7, y + 20 + j * 9.5, { color: 'steamWhite', scale: 0.85 }));
+      if (on) drawText(g, 'CARRIED', x + 7, y + hh - 11, { color: 'brassGlint', face: 'display', scale: 0.75 });
+      this.hots.push({ x, y, w, h: hh, id });
+    });
+    this.button(g, 'DONE', 492 - 14 - (textWidth('DONE', 1, 'display') + 16), 400, 'relic-done');
   }
 
   // ---------- map (R-E3) ----------
@@ -648,7 +769,7 @@ export class ExpeditionScreen {
     row('Deck', `${r.deck.length} cards`, 114, 'steamWhite');
     row('Orders', `${r.orders.length}`, 126, 'brassGlint');
     row('Fittings', `${Object.keys(deckFittings(r)).length}`, 138, 'verdigris');
-    row('Rank XP', `+${r.xp}`, 150, 'crystalBright');
+    row('Rank XP', `+${r.xp}${r.hard ? ' (hard)' : ''}`, 150, r.hard ? 'emberGlow' : 'crystalBright');
     rule(g, x + 8, 164, 138);
     const kinds: StopKind[] = ['battle', 'elite', 'boss', 'rest', 'depot', 'event', 'order', 'cache', 'recruit'];
     kinds.forEach((k, i) => {
@@ -659,6 +780,7 @@ export class ExpeditionScreen {
     this.button(g, this.deckOpen ? 'HIDE DECK' : 'DECK', x + 8, 230, 'deck');
     this.button(g, 'ORDERS', x + 62, 230, 'orders');
     this.button(g, 'TITLE', x + 8, 250, 'title');
+    this.button(g, 'JOURNAL', x + 8, 270, 'journal');
     if (this.confirmAbandon) {
       panel(g, x - 2, 288, 158, 46, { tone: 'dark', glow: 'ember', studs: false });
       drawText(g, 'End this run for good?', x + 6, 294, { color: 'emberGlow', face: 'bold' });
@@ -769,17 +891,17 @@ export class ExpeditionScreen {
   private drawOrders(g: Gfx, r: RunState): void {
     this.hots.push({ x: 0, y: 0, w: HW, h: HH, id: 'orders-bg' });
     g.wash(0, 0, HW, HH, 'ink', 0.5);
-    const list = r.orders.map(order);
+    const list = [...r.orders, ...r.relics].map(order);
     const lines = list.map((o) => wrapPx(o.text, 300));
     const hgt = Math.min(400, 46 + lines.reduce((n, l) => n + 13 + l.length * 11 + 5, 0) + (list.length ? 0 : 14));
     const y = Math.round((HH - hgt) / 2);
     panel(g, 90, y, 332, hgt, { glow: 'brassGlint' });
-    drawText(g, `YOUR ORDERS (${list.length})`, 102, y + 10, { color: 'brassGlint', face: 'display', scale: 1.2 });
+    drawText(g, `YOUR ORDERS AND RELICS (${list.length})`, 102, y + 10, { color: 'brassGlint', face: 'display', scale: 1.2 });
     let ty = y + 30;
     if (!list.length) drawText(g, 'No Orders yet. Command posts, depots and rank unlocks give them.', 102, ty, { color: 'steam' });
     list.forEach((o, i) => {
       if (ty > y + hgt - 20) return;
-      drawText(g, o.name, 102, ty, { color: 'brassLight', face: 'bold' });
+      drawText(g, `${o.name}${o.rarity === 'relic' ? ' (relic)' : o.rarity === 'innate' ? ' (innate)' : ''}`, 102, ty, { color: o.rarity === 'relic' ? 'emberGlow' : 'brassLight', face: 'bold' });
       ty += 13;
       for (const l of lines[i]) { drawText(g, l, 102, ty, { color: 'steamWhite' }); ty += 11; }
       ty += 5;
@@ -841,7 +963,7 @@ export class ExpeditionScreen {
       drawText(g, sh.order.sold ? 'BOUGHT' : `${sh.order.price} SCRIP`, fx + 6, 258, { color: sh.order.sold ? 'iron' : 'brassLight', face: 'display' });
       if (!sh.order.sold) this.hots.push({ x: fx, y: 176, w: fw, h: 96, id: 'buy|order' });
     }
-    this.button(g, sh.repairSold ? 'REPAIR USED' : `REPAIR +${DEPOT.repair} FOR ${DEPOT.repairPrice}`, 20, 284, 'buy|repair', !sh.repairSold);
+    this.button(g, sh.repairSold ? 'REPAIR USED' : `REPAIR +${DEPOT.repair} FOR ${depotPrice(r, DEPOT.repairPrice)}`, 20, 284, 'buy|repair', !sh.repairSold);
     this.button(g, 'LEAVE THE DEPOT', 492 - 10 - (textWidth('LEAVE THE DEPOT', 1, 'display') + 16), 408, 'leave');
   }
 
@@ -889,22 +1011,113 @@ export class ExpeditionScreen {
     }
   }
 
+  /** Lay paragraphs out in pages of `h` pixels; draws the current page. A new `key` starts at page 0. */
+  private paged(g: Gfx, x: number, y: number, w: number, h: number, paras: string[], key: string, scale = 1): void {
+    if (key !== this.pageKey) { this.pageKey = key; this.page = 0; }
+    const lh = 11.5 * scale, gap = 5;
+    const pages: { text: string; y: number }[][] = [[]];
+    let cy = 0;
+    for (const p of paras) {
+      const lines = wrapPx(p, w, scale);
+      for (const l of lines) {
+        if (cy + lh > h) { pages.push([]); cy = 0; }
+        pages[pages.length - 1].push({ text: l, y: cy });
+        cy += lh;
+      }
+      cy += gap;
+    }
+    this.pages = pages.length;
+    this.page = Math.min(this.page, this.pages - 1);
+    for (const l of pages[this.page]) drawText(g, l.text, x, y + l.y, { color: 'steamWhite', scale });
+  }
+
+  /** Page buttons under a paged text: BACK when not on the first page, and the caller's forward button. */
+  private pageButtons(g: Gfx, y: number, nextId: string, lastLabel: string, lastId: string): void {
+    const last = this.page + 1 >= this.pages;
+    if (this.pages > 1) drawTextCentred(g, `page ${this.page + 1} of ${this.pages}`, HW / 2, y + 4, { color: 'ironLight', scale: 0.85 });
+    if (this.page > 0) this.button(g, 'BACK', 34, y, 'page-prev');
+    const label = last ? lastLabel : 'NEXT';
+    this.button(g, label, 478 - (textWidth(label, 1, 'display') + 16), y, last ? lastId : nextId);
+  }
+
+  /** A story scene (R-E17): the chapter intro, a camp, the boss confrontation, victory or defeat. */
+  private drawScene(g: Gfx, r: RunState): void {
+    const key = r.scene!.key;
+    const t = sceneText(r, key);
+    panel(g, 20, 14, 472, 420, { glow: key === 'boss' || key === 'defeat' ? 'ember' : 'brassGlint' });
+    const pt = portrait(key === 'boss' ? this.bossPortrait(r) ?? r.hero : r.hero);
+    if (pt) this.pic(g, pt, 32, 24, 44, 44, key === 'boss' ? 'ember' : 'brassGlint');
+    const label = key === 'intro' ? `${exp(r).name}${r.hard ? ', hard' : ''}` : chapterOf(r.hero, r.expedition).title;
+    drawText(g, fitText(label.toUpperCase(), 390, 0.85, 'display'), 86, 26, { color: 'steam', face: 'display', scale: 0.85 });
+    drawText(g, fitText(t.title, 390, 1.5, 'display'), 86, 40, { color: key === 'boss' || key === 'defeat' ? 'emberGlow' : 'brassGlint', face: 'display', scale: 1.5, shadow: 'ink' });
+    rule(g, 30, 74, 452);
+    this.paged(g, 36, 84, 440, 314, t.paras, `scene:${key}:${r.scenes.length}`);
+    const last = key === 'boss' ? 'TO BATTLE' : key === 'victory' || key === 'defeat' ? 'CONTINUE' : key === 'camp' ? 'MAKE CAMP' : 'SET OUT';
+    this.pageButtons(g, 408, 'page-next', last, 'scene-next');
+  }
+
+  /** The face of the boss in this battle: the hero card that bears its name. */
+  private bossPortrait(r: RunState): string | null {
+    const s = r.at ? stop(r, r.at) : null;
+    if (!s?.foe) return null;
+    const name = foeName(r, s);
+    return allCards().find((c) => c.type === 'hero' && name.startsWith(c.name))?.id ?? null;
+  }
+
+  /** The chapter so far (R-E17): every scene this run has shown, in order. */
+  private drawJournal(g: Gfx, r: RunState): void {
+    g.wash(0, 0, HW, HH, 'ink', 0.55);
+    this.hots.push({ x: 0, y: 0, w: HW, h: HH, id: 'journal-bg' });
+    panel(g, 20, 14, 472, 420, { glow: 'brassGlint' });
+    drawText(g, 'JOURNAL', 34, 24, { color: 'brassGlint', face: 'display', scale: 1.4 });
+    drawText(g, fitText(chapterOf(r.hero, r.expedition).title, 330, 0.95), 140, 28, { color: 'steam', scale: 0.95 });
+    rule(g, 30, 46, 452);
+    const keys = r.scenes.filter((k, i) => !(k.startsWith('event:') && k.split(':').length === 2 && r.scenes[i + 1]?.startsWith(`${k}:`)));
+    const paras = keys.flatMap((k) => { const t = sceneText(r, k); return [`— ${t.title} —`, ...t.paras]; });
+    this.paged(g, 36, 56, 440, 342, paras, `journal:${r.scenes.length}`);
+    if (this.page + 1 < this.pages) this.button(g, 'NEXT', 478 - (textWidth('NEXT', 1, 'display') + 16), 408, 'jr-next');
+    if (this.page > 0) this.button(g, 'BACK', 34, 408, 'page-prev');
+    if (this.pages > 1) drawTextCentred(g, `page ${this.page + 1} of ${this.pages}`, HW / 2, 412, { color: 'ironLight', scale: 0.85 });
+    this.button(g, 'CLOSE', 478 - (textWidth('CLOSE', 1, 'display') + 16), 20, 'journal-close');
+  }
+
+  /** The hero's own scene at an event stop (R-E17): the text, then the choices with everything they do; then the aftermath. */
   private drawEvent(g: Gfx, r: RunState): void {
-    const ev = EVENTS.find((e) => e.id === r.event?.id);
-    if (!ev) return;
-    panel(g, 20, 110, 472, 96 + ev.choices.length * 26);
-    drawTextCentred(g, ev.title, HW / 2, 124, { color: 'brassGlint', scale: 2, shadow: 'ink' });
-    ev.text.forEach((l, i) => drawTextCentred(g, l, HW / 2, 152 + i * 11, { color: 'steamWhite' }));
+    const e = r.event;
+    if (!e) return;
+    const ev = chapterOf(r.hero, r.expedition).events[e.id];
+    panel(g, 20, 14, 472, 420, { glow: 'brassGlint' });
+    const pt = portrait(r.hero);
+    if (pt) this.pic(g, pt, 32, 24, 44, 44, 'brassGlint');
+    drawText(g, fitText(chapterOf(r.hero, r.expedition).title.toUpperCase(), 390, 0.85, 'display'), 86, 26, { color: 'steam', face: 'display', scale: 0.85 });
+    drawText(g, fitText(ev.title, 390, 1.5, 'display'), 86, 40, { color: 'brassGlint', face: 'display', scale: 1.5, shadow: 'ink' });
+    rule(g, 30, 74, 452);
+    if (e.chosen !== null) {
+      const c = ev.choices[e.chosen];
+      drawText(g, fitText(`You chose: ${c.label}`, 440, 1, 'bold'), 36, 84, { color: 'brassLight', face: 'bold' });
+      this.paged(g, 36, 102, 440, 270, c.after, `after:${e.id}`);
+      if (e.result.length) drawText(g, fitText(e.result.join(' · '), 440, 0.95, 'bold'), 36, 382, { color: 'crystalBright', face: 'bold', scale: 0.95 });
+      this.pageButtons(g, 408, 'page-next', 'CONTINUE', 'ev-continue');
+      return;
+    }
+    const n = ev.choices.length;
+    const choicesH = n * 34 + 6;
+    this.paged(g, 36, 84, 440, 314 - choicesH, ev.text, `event:${e.id}`);
+    const lastPage = this.page + 1 >= this.pages;
+    if (!lastPage) { this.pageButtons(g, 408, 'page-next', 'NEXT', 'page-next'); return; }
+    if (this.page > 0) this.button(g, 'BACK', 34, 408, 'page-prev');
     ev.choices.forEach((c, i) => {
-      const y = 196 + i * 26;
-      const short = (c.costScrip ?? 0) > r.scrip;
-      const id = `choice|${i}`;
-      const on = this.hover === id && !short;
-      fillRound(g, 36, y, 440, 20, short ? 'ironNight' : on ? 'brassDark' : 'ironDark', 0.9, 4);
-      if (on) highlight(g, 36, y, 440, 20, 'brass', 0.8);
-      frame(g, 36, y, 440, 20, short ? 'ironDark' : on ? 'brassGlint' : 'brassDark', 4, on);
-      drawText(g, fitText(c.label, 424, 1, 'display'), 46, y + 6.5, { color: short ? 'iron' : 'brassGlint', face: 'display' });
-      this.hots.push({ x: 36, y, w: 440, h: 20, id });
+      const y = 404 - choicesH + i * 34;
+      const why = whyNotChoice(r, i);
+      const id = `ev-choice|${i}`;
+      const on = this.hover === id && !why;
+      fillRound(g, 32, y, 448, 30, why ? 'ironNight' : on ? 'brassDark' : 'ironDark', 0.92, 5);
+      if (on) highlight(g, 32, y, 448, 30, 'brass', 0.8);
+      frame(g, 32, y, 448, 30, why ? 'ironDark' : on ? 'brassGlint' : 'brassDark', 5, on);
+      drawText(g, fitText(c.label, 430, 1, 'bold'), 42, y + 5, { color: why ? 'iron' : 'brassGlint', face: 'bold' });
+      drawText(g, fitText(why ?? c.outcomes.map((o) => describeOutcome(r, o)).join(' · '), 430, 0.9), 42, y + 18, { color: why ? 'emberGlow' : 'crystalBright', scale: 0.9 });
+      this.hots.push({ x: 32, y, w: 448, h: 30, id });
+      for (const o of c.outcomes) if (o.kind === 'card') this.spot(32, y, 448, 30, o.id);
     });
   }
 
@@ -912,69 +1125,96 @@ export class ExpeditionScreen {
     const b = r.battle!;
     const deck = b.setup.decks[1];
     const factions = [...new Set(deck.map((id) => def(id).faction))];
-    const bossFace = b.kind === 'boss' && !this.foeDeckOpen;
-    const intro = b.kind === 'boss' ? BOSS_INTRO[b.faction] : null;
-    // a boss shows the face of the hero card that bears its name (Foreman Otto Brandt is a Free Gauge hero card)
-    const bossCard = allCards().find((c) => c.type === 'hero' && b.foeName.startsWith(c.name));
-    const bossPic = bossFace && bossCard ? portrait(bossCard.id) : null;
+    const boss = b.kind === 'boss';
+    const bossId = boss ? this.bossPortrait(r) : null;
+    const bossPic = boss && bossId && !this.foeDeckOpen ? portrait(bossId) : null;
+    // R-E17: the hero's own passage for this fight (the boss had its scene already)
+    const passage = !boss && r.at && !this.foeDeckOpen ? (chapterOf(r.hero, r.expedition).battles[r.at] ?? []) : [];
+    const passLines = passage.flatMap((p) => wrapPx(p, 440, 0.95)).slice(0, 12);
     const orders = b.orders.map(order);
-    const orderLines = orders.flatMap((o) => wrapPx(`${o.name}: ${o.text}`, 440));
-    const factsY = 104 + (bossPic ? 104 : 0) + (intro && bossFace ? intro.lines.length * 12 : 0) + orderLines.length * 11 + (orders.length ? 6 : 0);
-    const by = this.foeDeckOpen ? 404 : factsY + 42;
-    panel(g, 20, 52, 472, by + 28 - 52, { glow: b.kind === 'boss' ? 'ember' : undefined });
-    const head = `${KIND_STYLE[b.kind].name}: ${b.foeName.toUpperCase()}`;
-    drawTextCentred(g, fitText(head, 452, 1.5, 'display'), HW / 2, 64, { color: b.kind === 'boss' ? 'emberGlow' : 'brassGlint', scale: 1.5, face: 'display', shadow: 'ink' });
-    let y = 90;
-    if (intro && bossFace) {
-      if (bossPic) { this.pic(g, bossPic, HW / 2 - 48, y, 96, 96, 'ember', true); y += 104; }
-      for (const l of intro.lines) { drawTextCentred(g, fitText(l, 452, 1, 'display'), HW / 2, y, { color: 'steamWhite', face: 'display' }); y += 12; }
-    }
-    y += 6;
+    const orderLines = this.foeDeckOpen ? [] : orders.flatMap((o) => wrapPx(`${o.rarity === 'phase' ? 'Second phase, ' : ''}${o.name}: ${o.text}`, 440, 0.95));
+    // the facts start under the header, the boss's face and the passage; the buttons under the facts and Orders
+    const top = 90 + (bossPic ? 88 : 0) + (passLines.length ? passLines.length * 11 + 10 : 0);
+    const by = this.foeDeckOpen ? 404 : top + 40 + orderLines.length * 11 + (orderLines.length ? 8 : 0);
+    const y0 = Math.max(10, Math.min(52, 436 - by - 28));
+    const dy = y0 - 52;
+    panel(g, 20, y0, 472, by + 28 - 52, { glow: boss ? 'ember' : undefined });
+    g.ctx.save();
+    g.ctx.translate(0, dy);
+    const head = `${KIND_STYLE[b.kind].name}${r.hard ? ' (HARD)' : ''}: ${b.foeName.toUpperCase()}`;
+    drawTextCentred(g, fitText(head, 452, 1.5, 'display'), HW / 2, 64, { color: boss || r.hard ? 'emberGlow' : 'brassGlint', scale: 1.5, face: 'display', shadow: 'ink' });
+    let y = 86;
+    if (bossPic) { this.pic(g, bossPic, HW / 2 - 40, y, 80, 80, 'ember', true); y += 88; }
+    for (const l of passLines) { drawText(g, l, 36, y, { color: 'steamWhite', scale: 0.95 }); y += 11; }
+    if (passLines.length) y += 10;
+    y = top;
     rule(g, 40, y - 4, 432);
     drawTextCentred(g, `Factions: ${factions.map((f) => FACTION_NAMES[f]).join(', ')}`, HW / 2, y + 2, { color: 'steam' });
     drawTextCentred(g, `Foe deck ${deck.length} cards · foe Crystal ${b.setup.startSpire?.[1] ?? 20} · AI level ${LEVEL_NAME[b.level]}`, HW / 2, y + 14, { color: 'steam' });
-    drawTextCentred(g, `Your Crystal ${r.crystal} · your deck ${r.deck.length} cards · ${r.orders.length} Orders`, HW / 2, y + 26, { color: 'crystalBright', face: 'bold' });
-    if (!this.foeDeckOpen && orders.length) {
-      let oy = y + 40;
-      for (const l of orderLines) { drawTextCentred(g, l, HW / 2, oy, { color: 'emberGlow', face: 'bold' }); oy += 11; }
-    }
-    this.button(g, 'FIGHT', 300, by, 'fight');
-    this.button(g, this.foeDeckOpen ? 'HIDE FOE DECK' : 'VIEW FOE DECK', 150, by, 'foedeck');
+    drawTextCentred(g, `Your Crystal ${r.crystal} · your deck ${r.deck.length} cards · ${r.orders.length + r.relics.length} Orders and relics`, HW / 2, y + 26, { color: 'crystalBright', face: 'bold' });
+    let oy = y + 40;
+    for (const l of orderLines) { drawTextCentred(g, l, HW / 2, oy, { color: 'emberGlow', face: 'bold', scale: 0.95 }); oy += 11; }
+    g.ctx.restore();
+    const hy = by + dy;
+    this.button(g, 'FIGHT', 300, hy, 'fight');
+    this.button(g, this.foeDeckOpen ? 'HIDE FOE DECK' : 'VIEW FOE DECK', 150, hy, 'foedeck');
     if (this.foeDeckOpen) {
       const counts = new Map<string, number>();
       for (const id of deck) counts.set(id, (counts.get(id) ?? 0) + 1);
       const ids = [...counts.keys()].sort((a, c) => def(a).cost - def(c).cost || a.localeCompare(c));
+      const ly = y + dy;
       ids.forEach((id, i) => {
-        const x = 34 + Math.floor(i / 22) * 230, yy = y + 42 + (i % 22) * 10;
+        const x = 34 + Math.floor(i / 22) * 230, yy = ly + 42 + (i % 22) * 10;
         drawText(g, String(def(id).cost), x, yy, { color: 'crystalBright', face: 'bold', scale: 0.95 });
         const zid = `zoomfoe|${id}`;
         if (this.hover === zid) fillRound(g, x - 3, yy - 1.5, 222, 10, 'brassDark', 0.6, 2);
         drawText(g, fitText(`${face(null, 1, id).name} ×${counts.get(id)}`, 206, 0.95), x + 10, yy, { color: def(id).type === 'hero' ? 'brassLight' : 'steamWhite', scale: 0.95 });
         this.hots.push({ x: x - 3, y: yy - 1.5, w: 222, h: 10, id: zid });
       });
-      drawTextCentred(g, 'Click a card to see it large.', HW / 2, y + 42 + 22 * 10 + 2, { color: 'steam', scale: 0.9 });
+      drawTextCentred(g, 'Click a card to see it large.', HW / 2, ly + 42 + 22 * 10 + 2, { color: 'steam', scale: 0.9 });
     }
   }
 
   private drawEnd(g: Gfx, r: RunState): void {
     const won = r.phase === 'won';
+    const offer = won ? r.relicOffer ?? null : null;
     const lines = [...this.rankUps];
-    const h = 168 + lines.length * 11;
+    const h = 168 + lines.length * 11 + (offer?.length ? 118 : 0);
     const y = Math.round((HH - h) / 2);
-    panel(g, 70, y, 372, h, { glow: won ? 'brassGlint' : 'ember' });
+    panel(g, 40, y, 432, h, { glow: won ? 'brassGlint' : 'ember' });
     drawTextCentred(g, won ? 'EXPEDITION WON' : 'THE EXPEDITION IS OVER', HW / 2, y + 16, { color: won ? 'brassGlint' : 'emberGlow', scale: 2, glow: won ? 'brass' : 'ember' });
-    drawTextCentred(g, `${shortName(r.hero)} on ${exp(r).name}: ${r.wins} ${r.wins === 1 ? 'battle' : 'battles'} won, ${r.deck.length} cards, ${r.orders.length} Orders`, HW / 2, y + 46, { color: 'steamWhite' });
-    wrapPx(r.log[r.log.length - 1] ?? '', 340).slice(0, 2).forEach((l, i) => drawTextCentred(g, l, HW / 2, y + 60 + i * 11, { color: 'steam' }));
+    drawTextCentred(g, `${shortName(r.hero)} on ${exp(r).name}${r.hard ? ' (Hard)' : ''}: ${r.wins} ${r.wins === 1 ? 'battle' : 'battles'} won, ${r.deck.length} cards`, HW / 2, y + 46, { color: 'steamWhite' });
+    wrapPx(r.log[r.log.length - 1] ?? '', 400).slice(0, 2).forEach((l, i) => drawTextCentred(g, l, HW / 2, y + 60 + i * 11, { color: 'steam' }));
     drawTextCentred(g, `+${r.xp} rank XP this run (kept). ${this.rankLine(r.hero)}`, HW / 2, y + 88, { color: 'crystalBright', face: 'bold' });
     const nx = toNextRank(this.profile, r.hero);
     this.bar(g, HW / 2 - 90, y + 102, 180, nx ? nx.have / nx.need : 1);
-    lines.forEach((l, i) => drawTextCentred(g, fitText(`New: ${l}`, 350), HW / 2, y + 114 + i * 11, { color: 'brassGlint', face: 'bold' }));
-    if (won) {
+    lines.forEach((l, i) => drawTextCentred(g, fitText(`New: ${l}`, 410), HW / 2, y + 114 + i * 11, { color: 'brassGlint', face: 'bold' }));
+    let ey = y + 116 + lines.length * 11;
+    // R-E18: a first win earns a relic: pick one of three before leaving
+    if (offer?.length) {
+      drawTextCentred(g, 'A RELIC FOR THE WIN: TAKE ONE', HW / 2, ey + 2, { color: 'emberGlow', face: 'display' });
+      offer.forEach((rid, i) => {
+        const o = order(rid);
+        const x = 52 + i * 138, w = 130, hh = 92, yy = ey + 16;
+        const id = `relicpick|${rid}`;
+        const on = this.hover === id;
+        fillRound(g, x, yy, w, hh, on ? 'brassShadow' : 'ironDark', 0.92, 5);
+        frame(g, x, yy, w, hh, on ? 'brassGlint' : 'brassDark', 5, on);
+        drawText(g, fitText(o.name, w - 26, 1, 'bold'), x + 7, yy + 6, { color: 'brassGlint', face: 'bold' });
+        drawText(g, ['', 'I', 'II', 'III'][o.tier ?? 1], x + w - 16, yy + 6, { color: 'emberGlow', face: 'display', scale: 0.9 });
+        wrapPx(o.text, w - 14, 0.88).slice(0, 5).forEach((l, j) => drawText(g, l, x + 7, yy + 21 + j * 10, { color: 'steamWhite', scale: 0.88 }));
+        this.hots.push({ x, y: yy, w, h: hh, id });
+      });
+      ey += 118;
+    } else if (won) {
       const i = EXPEDITIONS.findIndex((e) => e.id === r.expedition);
       const nextE = EXPEDITIONS[i + 1];
       if (nextE) drawTextCentred(g, `${nextE.name} is open.`, HW / 2, y + h - 46, { color: 'emberGlow', face: 'bold' });
     }
-    this.button(g, 'NEW RUN', 150, y + h - 28, 'newrun');
-    this.button(g, 'TITLE', 300, y + h - 28, 'title');
+    this.button(g, 'JOURNAL', 70, y + h - 28, 'journal');
+    if (!offer?.length) {
+      this.button(g, 'NEW RUN', 200, y + h - 28, 'newrun');
+      this.button(g, 'TITLE', 330, y + h - 28, 'title');
+    }
   }
 }

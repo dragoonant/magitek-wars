@@ -5,8 +5,10 @@ import { LIMITS } from '../engine/types';
 import { def } from '../engine/query';
 import { autoDeck, collectible } from '../data/decks';
 import type { Difficulty } from '../ai/ai';
-import { EVENTS, cardFor, eventCrystal } from '../run/events';
-import { HEROES, RANK_FIELD, RANK_REST, RANK_SCRIP, XP, hero, starterList } from './heroes';
+import { cardFor, eventCrystal } from '../run/events';
+import { chapterOf } from './storyreg';
+import type { StoryOutcome } from './story';
+import { HEROES, RANK_FIELD, RANK_REST, RANK_SCRIP, XP, hero, relicSlots, starterList } from './heroes';
 import { ORDERS, OFFERABLE, order, type RunOrder } from './orders';
 import { OFFERABLE_FITTINGS, canFit, engineFitting, fitting } from './fittings';
 import { expedition, stopOf, type Expedition, type Foe, type Stop, type StopKind } from './expeditions';
@@ -23,7 +25,7 @@ export interface Shop {
 export type PickKind = 'order' | 'fitting' | 'recruit';
 export interface Pick { kind: PickKind; options: string[] }
 
-export type RunPhase = 'map' | 'battle' | 'reward' | 'pick' | 'fit' | 'rest' | 'depot' | 'event' | 'eventRemove' | 'won' | 'lost';
+export type RunPhase = 'map' | 'scene' | 'battle' | 'reward' | 'pick' | 'fit' | 'rest' | 'depot' | 'event' | 'eventRemove' | 'won' | 'lost';
 
 export interface RunState {
   v: 2;
@@ -44,6 +46,10 @@ export interface RunState {
   fittings: Record<string, string>;
   /** Heroes who joined at Recruit stops (R-E9). */
   recruits: string[];
+  /** Relics equipped for this run (R-E18): kept between runs, chosen before it. */
+  relics: string[];
+  /** Hard mode (R-E19): tougher foes, more XP. */
+  hard: boolean;
   /** Stop the player stands on (null before the first). */
   at: string | null;
   visited: string[];
@@ -54,7 +60,14 @@ export interface RunState {
   pick: Pick | null;
   /** A Fitting waiting for its card, and where to go after (R-E8). */
   fitWith: { id: string; back: 'map' | 'depot' } | null;
-  event?: { id: string; result: string[] } | null;
+  /** The hero's story scene at an event stop (R-E17): the stop id, the choice taken, what it gave, what still waits. */
+  event?: { id: string; result: string[]; chosen: number | null; pending: ('remove' | 'fitting')[] } | null;
+  /** A story scene on screen (R-E17), and the phase that follows it. */
+  scene: { key: string; then: RunPhase } | null;
+  /** Every story scene shown this run, in order, for the journal: intro, battle:<stop>, event:<stop>:<choice>, camp, boss, victory, defeat. */
+  scenes: string[];
+  /** Relics offered for this win (R-E18), set when the win is banked; null once one is taken. */
+  relicOffer?: string[] | null;
   /** Rank XP earned this run, and how much of it the profile already holds (R-E13). */
   xp: number;
   xpBanked: number;
@@ -107,29 +120,44 @@ function fixedRandom(name: string): () => number {
 }
 
 // ---------- the run's numbers ----------
-const runOrders = (r: RunState): RunOrder[] => r.orders.map(order);
+/** Every power the run holds: its Orders, then its relics (R-E18). */
+const runOrders = (r: RunState): RunOrder[] => [...r.orders, ...(r.relics ?? [])].map(order);
+const runBonus = (r: RunState, k: 'battleScrip' | 'fieldRepair' | 'startScrip' | 'depotDiscount' | 'restRepair'): number =>
+  runOrders(r).reduce((n, o) => n + (o.run?.[k] ?? 0), 0);
 export function fieldRepair(r: RunState): number {
-  return FIELD_REPAIR + (r.rank >= 7 ? RANK_FIELD : 0) + runOrders(r).reduce((n, o) => n + (o.run?.fieldRepair ?? 0), 0);
+  return FIELD_REPAIR + (r.rank >= 7 ? RANK_FIELD : 0) + runBonus(r, 'fieldRepair');
 }
 export function restRepair(r: RunState): number {
-  return REST_REPAIR + (r.rank >= 4 ? RANK_REST : 0);
+  return REST_REPAIR + (r.rank >= 4 ? RANK_REST : 0) + runBonus(r, 'restRepair');
 }
 export function battleScrip(r: RunState, kind: BattleKind): number {
-  return SCRIP[kind] + runOrders(r).reduce((n, o) => n + (o.run?.battleScrip ?? 0), 0);
+  return SCRIP[kind] + runBonus(r, 'battleScrip');
 }
+/** A depot price after relic discounts; never below 5 (R-E10). */
+export function depotPrice(r: RunState, base: number): number {
+  return Math.max(5, base - runBonus(r, 'depotDiscount'));
+}
+/** R-E19 Hard mode: rank XP is half again. */
+const hardXp = (r: RunState, n: number): number => (r.hard ? Math.round(n * 1.5) : n);
+export const HARD = { crystal: 4, order: 'foe-bulwark' } as const;
 /** Every hero in the run: the lead, then recruits. */
 export const runHeroes = (r: RunState): string[] => [r.hero, ...r.recruits];
 /** The factions the faction bundle draws from (R-E12). */
 export const runFactions = (r: RunState): FactionId[] => [...new Set(runHeroes(r).map((h) => hero(h).faction))];
 
 // ---------- start (R-E1, R-E2, R-E13) ----------
-export function newRun(heroId: string, expeditionId: string, seed: number, rank = 1): RunState {
+export function newRun(heroId: string, expeditionId: string, seed: number, rank = 1, opts: { relics?: string[]; hard?: boolean } = {}): RunState {
   const h = hero(heroId);
   expedition(expeditionId);
+  const relics = opts.relics ?? [];
+  // R-E18: no more relics than the rank's slots, each a real relic, no repeats
+  if (relics.length > relicSlots(rank)) throw new Error(`run: rank ${rank} has ${relicSlots(rank)} relic slots, not ${relics.length}`);
+  for (const id of relics) if (order(id).rarity !== 'relic') throw new Error(`run: ${id} is not a relic`);
+  if (new Set(relics).size !== relics.length) throw new Error('run: a relic is equipped twice');
   const r: RunState = {
     v: 2, seed, rng: seed >>> 0 || 1, hero: h.id, faction: h.faction, expedition: expeditionId, rank,
-    deck: starterList(h), crystal: LIMITS.spire, scrip: 0, orders: [], fittings: {}, recruits: [],
-    at: null, visited: [], phase: 'map', battle: null, offer: null, shop: null, pick: null, fitWith: null, event: null,
+    deck: starterList(h), crystal: LIMITS.spire, scrip: 0, orders: [], fittings: {}, recruits: [], relics: [...relics], hard: !!opts.hard,
+    at: null, visited: [], phase: 'map', battle: null, offer: null, shop: null, pick: null, fitWith: null, event: null, scene: null, scenes: [],
     xp: 0, xpBanked: 0, wins: 0, log: [],
   };
   r.orders.push(h.innateOrder);
@@ -141,7 +169,9 @@ export function newRun(heroId: string, expeditionId: string, seed: number, rank 
     r.orders.push(commons[int(r, commons.length)].id);
   }
   if (rank >= 8) r.orders.push(h.masteryOrder);
-  r.log.push(`${def(h.id).name} sets out on ${expedition(expeditionId).name}.`);
+  r.scrip += runBonus(r, 'startScrip');
+  r.log.push(`${def(h.id).name} sets out on ${expedition(expeditionId).name}${r.hard ? ' (hard)' : ''}.`);
+  showScene(r, 'intro', 'map');
   return r;
 }
 
@@ -202,19 +232,33 @@ export function deckFittings(r: RunState): Record<string, Fitting> {
 }
 
 /** The engine setup for a stop's battle: both decks, both Crystals, both sides' gear (R-X3 to R-X6). */
+/** The foe's Orders for a stop: its own, a boss's second phase (R-E6), and Hard mode's (R-E19). */
+export function foeOrders(r: RunState, s: Stop): string[] {
+  const foe = s.foe!;
+  const swapped = s.kind === 'boss' && foeFaction(r, foe, s.kind)[0] !== foe.factions[0];
+  const out = [...((swapped ? foe.altOrders : undefined) ?? foe.orders ?? [])];
+  if (s.kind === 'boss') out.push(`phase-${foeFaction(r, foe, s.kind)[0]}`);
+  if (r.hard && !out.includes(HARD.order)) out.push(HARD.order);
+  return out;
+}
+const HARDER: Record<Difficulty, Difficulty> = { easy: 'normal', normal: 'hard', hard: 'hard' };
+
 function battleFor(r: RunState, s: Stop): Battle {
   const foe = s.foe!;
   const deck = foeDeck(r, s);
+  const foeCrystal = r.hard ? Math.min(LIMITS.spire, foe.crystal + HARD.crystal) : foe.crystal;
+  const orders = foeOrders(r, s);
   const fits = deckFittings(r);
   const early = runHeroes(r).filter((h) => r.deck.includes(h));
   const setup: Setup = {
-    seed: int(r, 0x7fffffff), decks: [[...r.deck], deck], startSpire: [r.crystal, foe.crystal],
+    seed: int(r, 0x7fffffff), decks: [[...r.deck], deck], startSpire: [r.crystal, foeCrystal],
     gear: [
       { early, fittings: fits, orders: runOrders(r).filter((o) => o.auras || o.costAuras || o.abilities).map(engineOrder) },
-      { orders: (foe.orders ?? []).map((id) => engineOrder(order(id))) },
+      { orders: orders.map((id) => engineOrder(order(id))) },
     ],
   };
-  return { setup, foeName: foeName(r, s), level: foe.level, kind: s.kind as BattleKind, orders: foe.orders ?? [], faction: foeFaction(r, foe, s.kind)[0] };
+  const level = r.hard ? HARDER[foe.level] : foe.level;
+  return { setup, foeName: foeName(r, s), level, kind: s.kind as BattleKind, orders, faction: foeFaction(r, foe, s.kind)[0] };
 }
 
 // ---------- moving (R-E3, R-E4) ----------
@@ -228,14 +272,19 @@ export function enter(r: RunState, id: string): void {
     r.battle = battleFor(r, s);
     r.phase = 'battle';
     r.log.push(`${row}: battle with ${r.battle.foeName}.`);
+    // R-E17: a boss is met in a scene first; other fights carry their passage in the briefing
+    if (s.kind === 'boss') showScene(r, 'boss', 'battle');
+    else r.scenes.push(`battle:${s.id}`);
   } else if (s.kind === 'rest') {
     r.phase = 'rest';
     r.log.push(`${row}: a rest stop.`);
+    if (!r.scenes.includes('camp')) showScene(r, 'camp', 'rest');
   } else if (s.kind === 'event') {
-    const ev = EVENTS[int(r, EVENTS.length)];
-    r.event = { id: ev.id, result: [] };
+    const ev = chapterOf(r.hero, r.expedition).events[s.id];
+    if (!ev) throw new Error(`run: ${r.hero} has no story scene for ${r.expedition} stop ${s.id}`);
+    r.event = { id: s.id, result: [], chosen: null, pending: [] };
     r.phase = 'event';
-    r.log.push(`${row}: ${ev.title.toLowerCase()}.`);
+    r.log.push(`${row}: ${ev.title}.`);
   } else if (s.kind === 'depot') {
     r.shop = makeShop(r);
     r.phase = 'depot';
@@ -260,6 +309,86 @@ function afterStop(r: RunState): void {
   r.phase = 'map';
 }
 
+// ---------- saves from before PLAN D37 (R-E16) ----------
+/** Bring a run saved by an earlier build up to date: fields added since, Orders no longer in the game, an old shared
+ *  event (now the hero's own scene for that stop). Never drops progress: deck, Crystal, scrip, XP and position stay. */
+export function migrateRun(r: RunState): RunState {
+  const known = new Set(ORDERS.map((o) => o.id));
+  r.scene ??= null;
+  r.scenes ??= [];
+  r.relics ??= [];
+  r.hard ??= false;
+  r.orders = r.orders.filter((id) => known.has(id));
+  if (r.shop?.order && !known.has(r.shop.order.id)) r.shop.order = null;
+  if (r.pick?.kind === 'order') r.pick.options = r.pick.options.filter((id) => known.has(id));
+  if (r.event && (r.event as { chosen?: unknown }).chosen === undefined) {
+    // the old shared events are gone: the stop now holds the hero's own scene, not yet decided
+    if (r.phase === 'event' && r.at) r.event = { id: r.at, result: [], chosen: null, pending: [] };
+    else if (r.phase === 'eventRemove' && r.at) r.event = { id: r.at, result: [], chosen: 0, pending: [] };
+    else r.event = null;
+  }
+  return r;
+}
+
+// ---------- the story (R-E17) ----------
+/** Put a story scene on screen; `then` is the phase it leads to. */
+function showScene(r: RunState, key: string, then: RunPhase): void {
+  r.scene = { key, then };
+  r.phase = 'scene';
+  r.scenes.push(key);
+}
+
+export function continueScene(r: RunState): void {
+  if (r.phase !== 'scene' || !r.scene) throw new Error('run: no story scene to close');
+  r.phase = r.scene.then;
+  r.scene = null;
+}
+
+/** The title and paragraphs of a scene key (also every journal entry). */
+export function sceneText(r: RunState, key: string): { title: string; paras: string[] } {
+  const ch = chapterOf(r.hero, r.expedition);
+  const [k, a, b] = key.split(':');
+  switch (k) {
+    case 'intro': return { title: ch.title, paras: ch.intro };
+    case 'camp': return { title: 'Camp', paras: ch.camp };
+    case 'boss': { const b = exp(r).stops.find((x) => x.kind === 'boss')!; return { title: foeName(r, b), paras: ch.boss }; }
+    case 'victory': return { title: 'Victory', paras: ch.victory };
+    case 'defeat': return { title: 'Defeat', paras: ch.defeat };
+    case 'battle': return { title: stop(r, a).foe?.name ?? 'Battle', paras: ch.battles[a] ?? [] };
+    case 'event': {
+      const ev = ch.events[a];
+      const c = b !== undefined ? ev.choices[Number(b)] : undefined;
+      return { title: ev.title, paras: c ? [...ev.text, `You chose: ${c.label}.`, ...c.after] : ev.text };
+    }
+    default: throw new Error(`run: unknown scene ${key}`);
+  }
+}
+
+/** What an outcome does, in the words printed beside its choice (open information). */
+export function describeOutcome(r: RunState, o: StoryOutcome): string {
+  switch (o.kind) {
+    case 'scrip': return o.n > 0 ? `+${o.n} scrip` : `costs ${-o.n} scrip`;
+    case 'crystal': return `Crystal ${o.n > 0 ? '+' : ''}${o.n}`;
+    case 'card': return `gain ${def(o.id).name}`;
+    case 'randomCard': return `a random ${o.pool === 'mine' ? `${FACTION_NAMES[r.faction]} ` : o.pool === 'other' ? 'other-faction ' : ''}card${o.minCost ? ` (cost ${o.minCost}+)` : ''}`;
+    case 'remove': return 'remove a card';
+    case 'order': return o.id ? `the Order ${order(o.id).name}` : 'a random common Order';
+    case 'fitting': return 'a Fitting';
+    case 'xp': return `+${o.n} rank XP`;
+    default: throw new Error('run: unknown outcome');
+  }
+}
+
+/** Why a story choice cannot be taken now, or null. */
+export function whyNotChoice(r: RunState, index: number): string | null {
+  const ev = r.event ? chapterOf(r.hero, r.expedition).events[r.event.id] : undefined;
+  const c = ev?.choices[index];
+  if (!c) return 'There is no such choice.';
+  const price = c.outcomes.reduce((n, o) => n + (o.kind === 'scrip' && o.n < 0 ? -o.n : 0), 0);
+  if (price > r.scrip) return `Needs ${price} scrip.`;
+  return null;
+}
+
 // ---------- battles and rewards (R-E5, R-E12, R-E13) ----------
 function cardPool(factions: FactionId[] | null, minCost: number, ids?: string[]): string[] {
   const all = ids ? ids.map(def) : collectible();
@@ -279,19 +408,19 @@ export function finishBattle(r: RunState, winner: Seat | 'draw' | null, myCrysta
   r.crystal = Math.max(0, Math.min(LIMITS.spire, myCrystal));
   r.battle = null;
   if (winner !== 0 || r.crystal <= 0) {
-    r.phase = 'lost';
     r.log.push(winner === 'draw' ? 'The battle ended in a draw: the expedition is over.' : 'The Crystal fell: the expedition is over.');
+    showScene(r, 'defeat', 'lost');
     return;
   }
   r.wins += 1;
-  const xp = XP[kind];
+  const xp = hardXp(r, XP[kind]);
   r.xp += xp;
   r.crystal = Math.min(LIMITS.spire, r.crystal + fieldRepair(r));
   if (kind === 'boss') {
-    const bonus = XP.perStar * exp(r).stars;
+    const bonus = hardXp(r, XP.perStar * exp(r).stars);
     r.xp += bonus;
-    r.phase = 'won';
     r.log.push(`${exp(r).name} is won. ${def(r.hero).name} earns ${xp + bonus} rank XP for the final battle.`);
+    showScene(r, 'victory', 'won');
     return;
   }
   const n = kind === 'battle' ? 2 : 3;
@@ -415,11 +544,11 @@ export function rest(r: RunState, choice: { kind: 'repair' } | { kind: 'remove';
 function makeShop(r: RunState): Shop {
   const mine = shuffled(rr(r), cardPool(runFactions(r), 0)).slice(0, 2);
   const any = shuffled(rr(r), collectible().filter((c) => !c.token && !mine.includes(c.id)).map((c) => c.id)).slice(0, 1);
-  const cards = [...mine, ...any].map((id) => ({ id, price: def(id).type === 'hero' ? DEPOT.hero : DEPOT.card, sold: false }));
+  const cards = [...mine, ...any].map((id) => ({ id, price: depotPrice(r, def(id).type === 'hero' ? DEPOT.hero : DEPOT.card), sold: false }));
   const ord = orderChoices(r, 1)[0];
   return {
-    cards, fitting: { id: fittingChoices(r, 1)[0], price: DEPOT.fitting, sold: false },
-    order: ord ? { id: ord, price: DEPOT.order, sold: false } : null, repairSold: false,
+    cards, fitting: { id: fittingChoices(r, 1)[0], price: depotPrice(r, DEPOT.fitting), sold: false },
+    order: ord ? { id: ord, price: depotPrice(r, DEPOT.order), sold: false } : null, repairSold: false,
   };
 }
 
@@ -430,9 +559,10 @@ export function buy(r: RunState, what: string): string | null {
   const pay = (price: number): string | null => (r.scrip < price ? `Needs ${price} scrip.` : null);
   if (what === 'repair') {
     if (sh.repairSold) return 'The repair is already used.';
-    const why = pay(DEPOT.repairPrice);
+    const price = depotPrice(r, DEPOT.repairPrice);
+    const why = pay(price);
     if (why) return why;
-    r.scrip -= DEPOT.repairPrice;
+    r.scrip -= price;
     r.crystal = Math.min(LIMITS.spire, r.crystal + DEPOT.repair);
     sh.repairSold = true;
     r.log.push(`Bought a repair.`);
@@ -477,43 +607,66 @@ export function leaveDepot(r: RunState): void {
   afterStop(r);
 }
 
-/** R-E11: take one of the event's choices. Returns why it was refused, or null. */
+/** R-E11/R-E17: take one of the story scene's choices. Returns why it was refused, or null. Its aftermath is then
+ *  shown (phase 'event' with a chosen choice) until continueEvent; a card to remove or a Fitting to pick follows. */
 export function chooseEvent(r: RunState, index: number): string | null {
   if (r.phase !== 'event' || !r.event) throw new Error('run: no event here');
-  const ev = EVENTS.find((e) => e.id === r.event!.id);
-  if (!ev) throw new Error(`run: unknown event ${r.event.id}`);
+  if (r.event.chosen !== null) throw new Error('run: this scene is already decided');
+  const ev = chapterOf(r.hero, r.expedition).events[r.event.id];
+  const why = whyNotChoice(r, index);
+  if (why) return why;
   const ch = ev.choices[index];
-  if (!ch) throw new Error(`run: event ${ev.id} has no choice ${index}`);
-  if (ch.costScrip && r.scrip < ch.costScrip) return `Needs ${ch.costScrip} scrip.`;
-  if (ch.costScrip) r.scrip -= ch.costScrip;
   const result: string[] = [];
-  let remove = false;
   for (const o of ch.outcomes) {
-    if (o.kind === 'scrip') { r.scrip += o.n; result.push(`+${o.n} scrip`); }
+    if (o.kind === 'scrip') { r.scrip += o.n; result.push(o.n > 0 ? `+${o.n} scrip` : `paid ${-o.n} scrip`); }
     else if (o.kind === 'crystal') {
       const before = r.crystal;
       r.crystal = eventCrystal(r.crystal, o.n);
       result.push(`Crystal ${r.crystal - before >= 0 ? '+' : ''}${r.crystal - before}`);
-    } else if (o.kind === 'card') {
+    } else if (o.kind === 'card') { r.deck.push(o.id); result.push(`gained ${def(o.id).name}`); }
+    else if (o.kind === 'randomCard') {
       const id = cardFor(o.pool, r.faction, o.minCost ?? 0, next(r));
       r.deck.push(id);
       result.push(`gained ${def(id).name}`);
     } else if (o.kind === 'remove') {
-      if (r.deck.length > MIN_DECK) remove = true;
+      if (r.deck.length > MIN_DECK) r.event.pending.push('remove');
       else result.push(`no card removed (the deck is at ${MIN_DECK})`);
-    }
+    } else if (o.kind === 'order') {
+      const fresh = o.id ? (r.orders.includes(o.id) ? [] : [o.id]) : ORDERS.filter((x) => x.rarity === 'common' && !r.orders.includes(x.id)).map((x) => x.id);
+      if (fresh.length) { const id = fresh[int(r, fresh.length)]; r.orders.push(id); result.push(`new Order: ${order(id).name}`); }
+      else result.push('no new Order (already held)');
+    } else if (o.kind === 'fitting') r.event.pending.push('fitting');
+    else if (o.kind === 'xp') { r.xp += o.n; result.push(`+${o.n} rank XP`); }
   }
+  r.event.chosen = index;
   r.event.result = result;
-  r.log.push(`${ev.title.charAt(0)}${ev.title.slice(1).toLowerCase()}: ${result.join(', ') || 'nothing happened'}.`);
-  if (remove) r.phase = 'eventRemove';
-  else { r.event = null; afterStop(r); }
+  r.scenes.push(`event:${r.event.id}:${index}`);
+  r.log.push(`${ev.title}: ${result.join(', ') || 'nothing gained'}.`);
   return null;
 }
 
-export function removeForEvent(r: RunState, card: string): void {
-  if (r.phase !== 'eventRemove') throw new Error('run: no card to remove');
-  removeCard(r, card);
-  r.log.push(`Left ${def(card).name} behind.`);
+/** Leave the scene's aftermath: a card to remove, then a Fitting to pick, then the map. */
+export function continueEvent(r: RunState): void {
+  if (r.phase !== 'event' || !r.event || r.event.chosen === null) throw new Error('run: no decided scene to leave');
+  nextPending(r);
+}
+
+function nextPending(r: RunState): void {
+  const p = r.event!.pending.shift();
+  if (p === 'remove') { r.phase = 'eventRemove'; return; }
+  if (p === 'fitting') {
+    r.pick = { kind: 'fitting', options: fittingChoices(r, 3) };
+    r.phase = 'pick';
+    r.event = null;
+    return;
+  }
   r.event = null;
   afterStop(r);
+}
+
+export function removeForEvent(r: RunState, card: string): void {
+  if (r.phase !== 'eventRemove' || !r.event) throw new Error('run: no card to remove');
+  removeCard(r, card);
+  r.log.push(`Left ${def(card).name} behind.`);
+  nextPending(r);
 }

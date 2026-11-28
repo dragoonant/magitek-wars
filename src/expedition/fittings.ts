@@ -20,6 +20,12 @@ export const FITTINGS: RunFitting[] = [
   { id: 'leech-coil', name: 'Leech Coil', rarity: 'rare', text: 'Siphon', kw: ['siphon'] },
   { id: 'glider-wings', name: 'Glider Wings', rarity: 'rare', text: 'Aerial', kw: ['aerial'] },
   { id: 'light-frame', name: 'Light Frame', rarity: 'rare', text: 'costs 1 less', cost: -1 },
+  { id: 'mend-weave', name: 'Mend Weave', rarity: 'common', text: 'Mend', kw: ['mend'] },
+  { id: 'dread-mask', name: 'Dread Mask', rarity: 'common', text: 'Dread', kw: ['dread'] },
+  { id: 'dueling-gauntlet', name: 'Dueling Gauntlet', rarity: 'common', text: 'Dueler', kw: ['dueler'] },
+  { id: 'siege-plate', name: 'Siege Plate', rarity: 'rare', text: '+0|+3', health: 3 },
+  { id: 'barbed-edge', name: 'Barbed Edge', rarity: 'rare', text: '+2|+0', power: 2 },
+  { id: 'corrosive-tip', name: 'Corrosive Tip', rarity: 'rare', text: 'Corrosive', kw: ['corrosive'] },
   // hero signature Fittings (R-E13 rank 5)
   { id: 'sig-bastion-plate', name: 'Bastion Plate', rarity: 'signature', text: '+0|+2', health: 2 },
   { id: 'sig-choir-bell', name: 'Choir Bell', rarity: 'signature', text: 'costs 1 less', cost: -1 },
@@ -27,6 +33,12 @@ export const FITTINGS: RunFitting[] = [
   { id: 'sig-heartwood', name: 'Heartwood', rarity: 'signature', text: '+1|+1', power: 1, health: 1 },
   { id: 'sig-racing-harness', name: 'Racing Harness', rarity: 'signature', text: '+1|+1', power: 1, health: 1 },
   { id: 'sig-ledger-seal', name: 'Ledger Seal', rarity: 'signature', text: 'Ward', kw: ['ward'] },
+  { id: 'sig-calibrated-frame', name: 'Calibrated Frame', rarity: 'signature', text: '+1|+1', power: 1, health: 1 },
+  { id: 'sig-scorched-wraps', name: 'Scorched Wraps', rarity: 'signature', text: '+1|+1', power: 1, health: 1 },
+  { id: 'sig-snatch-hook', name: 'Snatch Hook', rarity: 'signature', text: 'Ward', kw: ['ward'] },
+  { id: 'sig-bark-mantle', name: 'Bark Mantle', rarity: 'signature', text: '+0|+2', health: 2 },
+  { id: 'sig-loft-silks', name: 'Loft Silks', rarity: 'signature', text: '+1|+1', power: 1, health: 1 },
+  { id: 'sig-fences-edge', name: "Fence's Edge", rarity: 'signature', text: '+1|+1', power: 1, health: 1 },
 ];
 
 export function fitting(id: string): RunFitting {

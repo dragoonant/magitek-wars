@@ -13,8 +13,9 @@ export interface Foe {
   crystal: number;
   level: Difficulty;
   orders?: string[];
-  /** Boss only: the faction used when the first is the player hero's (R-E6). */
+  /** Boss only: the faction used when the first is the player hero's (R-E6), and the Orders it brings instead. */
   alt?: FactionId;
+  altOrders?: string[];
 }
 
 export interface Stop {
@@ -64,16 +65,16 @@ export const EXPEDITIONS: Expedition[] = [
       S('a', 0, 0.5, 'battle', ['b', 'c'], { name: 'Gale Exchange hired guns', factions: ['tide', 'storm'], size: 26, crystal: 14, level: 'normal' }),
       S('b', 1, 0.25, 'depot', ['d']),
       S('c', 1, 0.75, 'event', ['d', 'e']),
-      S('d', 2, 0.4, 'battle', ['f', 'g'], { name: 'Ashen Choir pilgrims', factions: ['ember'], size: 28, crystal: 16, level: 'normal' }),
+      S('d', 2, 0.4, 'battle', ['f', 'g'], { name: 'Ashen Choir pilgrims', factions: ['ember'], size: 28, crystal: 18, level: 'hard' }),
       S('e', 2, 0.82, 'order', ['g']),
       S('f', 3, 0.25, 'elite', ['h'], { name: 'Dominion strider crew', factions: ['prism', 'ember'], size: 30, crystal: 18, level: 'hard', orders: ['foe-bulwark'] }),
-      S('g', 3, 0.7, 'battle', ['h', 'i'], { name: 'Salt-flat scavengers', factions: ['under', 'coil'], size: 28, crystal: 18, level: 'normal' }),
+      S('g', 3, 0.7, 'battle', ['h', 'i'], { name: 'Salt-flat scavengers', factions: ['under', 'coil'], size: 28, crystal: 18, level: 'hard' }),
       S('h', 4, 0.3, 'cache', ['j']),
       S('i', 4, 0.75, 'recruit', ['j']),
       S('j', 5, 0.5, 'rest', ['k', 'l']),
       S('k', 6, 0.3, 'elite', ['z'], { name: 'Kitebarrow marines', factions: ['tide', 'storm'], size: 30, crystal: 18, level: 'hard', orders: ['foe-council'] }),
       S('l', 6, 0.7, 'event', ['z']),
-      S('z', 7, 0.5, 'boss', [], { name: 'Captain Dasha Quill', factions: ['tide', 'storm'], alt: 'ember', size: 30, crystal: 20, level: 'hard', orders: ['foe-banner', 'foe-council'] }),
+      S('z', 7, 0.5, 'boss', [], { name: 'Captain Dasha Quill', factions: ['tide', 'storm'], alt: 'ember', size: 30, crystal: 20, level: 'hard', orders: ['foe-banner', 'foe-council', 'foe-bulwark'], altOrders: [] }),
     ],
   },
   {
@@ -86,13 +87,13 @@ export const EXPEDITIONS: Expedition[] = [
       S('d', 2, 0.18, 'order', ['f']),
       S('e', 2, 0.6, 'depot', ['f', 'g']),
       S('f', 3, 0.3, 'elite', ['h'], { name: "Lieutenant Kale's casters", factions: ['prism', 'tide'], size: 32, crystal: 18, level: 'hard', orders: ['foe-mend'] }),
-      S('g', 3, 0.75, 'battle', ['h', 'i'], { name: 'Strider column', factions: ['prism'], size: 30, crystal: 16, level: 'normal' }),
+      S('g', 3, 0.75, 'battle', ['h', 'i'], { name: 'Strider column', factions: ['prism'], size: 30, crystal: 18, level: 'hard' }),
       S('h', 4, 0.3, 'rest', ['j']),
       S('i', 4, 0.75, 'cache', ['j']),
-      S('j', 5, 0.5, 'battle', ['k', 'l'], { name: 'Gear Citadel guard', factions: ['prism', 'storm'], size: 32, crystal: 18, level: 'normal' }),
+      S('j', 5, 0.5, 'battle', ['k', 'l'], { name: 'Gear Citadel guard', factions: ['prism', 'storm'], size: 32, crystal: 20, level: 'normal' }),
       S('k', 6, 0.3, 'rest', ['z']),
-      S('l', 6, 0.7, 'elite', ['z'], { name: "The Archwright's strider", factions: ['prism', 'coil'], size: 34, crystal: 18, level: 'hard', orders: ['foe-champions'] }),
-      S('z', 7, 0.5, 'boss', [], { name: 'Marshal Ilse Corrow', factions: ['prism'], alt: 'under', size: 36, crystal: 20, level: 'hard', orders: ['foe-banner', 'foe-mend'] }),
+      S('l', 6, 0.7, 'elite', ['z'], { name: 'The Citadel strider', factions: ['prism', 'coil'], size: 34, crystal: 18, level: 'hard', orders: ['foe-champions'] }),
+      S('z', 7, 0.5, 'boss', [], { name: 'Marshal Ilse Corrow', factions: ['prism'], alt: 'under', size: 36, crystal: 20, level: 'hard', orders: ['foe-banner', 'foe-mend', 'foe-council', 'foe-champions'] }),
     ],
   },
 ];

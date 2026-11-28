@@ -9,7 +9,7 @@ import {
 
 export type Mode = { kind: 'press' } | { kind: 'menu' } | { kind: 'dialog'; id: MenuId };
 
-const MENU_BOX = { x: 72, y: 112, w: 112, h: 96 };
+const MENU_BOX = { x: 72, y: 122, w: 112, h: 86 };
 const WORDMARK_CAP = 18;
 const WORDMARK_Y = 43;
 const ITEM_X = MENU_BOX.x + 22;

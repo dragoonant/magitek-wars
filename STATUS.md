@@ -1,7 +1,7 @@
 # Status (2026-11-28)
 
 **Live:** https://dragoonant.github.io/magitek-wars/ is playable: battles against the AI with every deck, a
-roguelike campaign, Hero Expeditions in the shape of Path of Champions, a deck builder and the card gallery, with music and sound.
+hero Campaign in the shape of Path of Champions, a deck builder and the card gallery, with music and sound.
 
 ## What exists
 - Public repo `dragoonant/magitek-wars`; push to `main` runs typecheck, tests and build, then deploys to Pages.
@@ -30,19 +30,20 @@ roguelike campaign, Hero Expeditions in the shape of Path of Champions, a deck b
   error.
 - **Deck builder (D19):** build and save decks from the 300 cards with the engine's deck rules; legal decks show up in
   QUICK BATTLE.
-- **Campaign (D18, spec 20):** pick a faction, then three acts of seven floors (skirmish, elite, event, rest, supply
-  depot, boss) with one growing deck and a Crystal that carries its damage; a won battle repairs it by 3. Eight events
-  (R-R11), a briefing before each battle with the foe's deck (R-R12), boss intros with the boss's portrait. Balance
-  R-2: 7 of 18 stand-in runs get past act 1 and 2 win. Kept as it was by D34.
-- **Expeditions (D33, D34, spec 21; EXPEDITIONS on the title menu):** pick one of the six faction-lead heroes and a handmade
-  expedition (The Thrumhollow Road 1 star, Across the Rimeglass 2, The Gates of Vaskor 3; each opens when the one
-  before is won). A 24-card starter built around the hero, who is always drawn early (engine R-X4); the Crystal carries
-  between battles. Stops: battle, elite, boss, rest, depot, event, command post (pick 1 of 3 **Orders**, powers for the
-  whole run, engine R-X6), parts cache (1 of 3 **Fittings** on every copy of one card, R-X5) and recruiting post (a
-  second hero joins). Rewards are card bundles (hero, faction, wild). Each hero keeps a **rank** between runs (XP,
-  ranks 1-8: starting scrip, a signature Order, better rests, a signature Fitting, an extra Order, better field
-  repairs, a mastery Order). Bosses and elites carry their own Orders, shown in the briefing; in battle each side's
-  Orders sit on its bar (hover or hold to read). Every hero starts each run with an innate Order. Its own save slot. Balance R-4: on fresh seeds one-star 53% at rank 1, two-star 60% at rank 3, three-star 58% at rank 5.
+- **Campaign (D33, D34, D37, spec 21; CAMPAIGN on the title menu):** the Path of Champions-style mode. Pick one of
+  twelve heroes (the six faction leads and a second hero per faction: Archwright Tobias Venn, Brother Hask, Bram
+  Tollhook, Oda, Hettie Calloway, Corva Lusk) and a handmade expedition (The Thrumhollow Road 1 star, Across the
+  Rimeglass 2, The Gates of Vaskor 3; each opens when the one before is won). **Story (R-E17):** every hero has a
+  written three-chapter quest, about 5,300-6,300 words each: a chapter intro, a passage before every battle, the
+  hero's own scene at every event stop (real choices, printed outcomes, an aftermath), a camp, the boss confrontation,
+  victory and defeat, and a journal to reread the run (`src/expedition/stories/`, `tools/storycheck.ts`). Every hero
+  starts each run with an innate Order and ranks up between runs (ranks 1-8: scrip, a signature Order, better rests, a
+  signature Fitting, an extra Order, better field repairs, a mastery Order). **Relics (R-E18):** kept for good, earned
+  by a hero's first win of an expedition (and first Hard win), carried in slots opened at ranks 2, 5 and 8. Every boss
+  has a **second phase** when its Crystal runs low; **Hard mode (R-E19)** opens for any won expedition. Stops: battle,
+  elite, boss, rest, depot, story event, command post (Orders), parts cache (Fittings), recruiting post. Balance R-5.
+- **Old campaign (D18, spec 20):** the map roguelike is hidden from the menu since D37; its code, tests and save slot
+  remain.
 - **Zoom (D36):** every card on the Campaign and Expeditions screens opens large from its lens, a right-click or a long press; heroes show both faces.
 - **Look (D25):** the interface no longer looks 8/16-bit: real type (Cinzel headings and buttons, Fira Sans text,
   sentence case), smoked-glass panels in brass frames, brass buttons, rounded card frames with stat badges, a crystal gem
@@ -58,15 +59,15 @@ roguelike campaign, Hero Expeditions in the shape of Path of Champions, a deck b
   `feat/flux-studio-lora` of `dragoonant/local-ai-studio` (not merged).
 
 ## Waiting on the owner
-- Listen to the music and effects; play-test the B-6 card changes and the retuned premades (B-7), whether heroes now ascend often enough (D32), the battles, the campaign's difficulty (R-2), the new Expeditions mode (D33: difficulty R-3, the six starters and the Order and Fitting lists) and the deck builder.
+- Listen to the music and effects; play-test the B-6 card changes and the retuned premades (B-7), whether heroes now ascend often enough (D32), the battles, the campaign's difficulty (R-2), the Campaign (D37: the twelve stories, the six new heroes, relics, boss phases and Hard mode; difficulty R-5) and the deck builder.
 - Q2 interface concept and Q5 re-skin map (`PLAN.md`), kept as built for now.
 - ElevenLabs: its CLI sign-in needs the owner's approval in the browser before it can replace the local sound.
 - Flux Studio: merge `feat/flux-studio-lora` (fast-forward) and restart the studio.
 - Verdict on LoRA v3 (`lora/runs/v3-compare.webp`).
 
 ## Next
-1. Expeditions: owner play-test of D33 and R-4; Marshal Ilse Corrow (one-star) and Captain Dasha Quill (two-star) are the weakest heroes, Speaker Ulla the strongest; more
-   expeditions and hero-specific level-up powers once the owner has played the first three. Campaign: act 1 elites
-   (24 cards, Veteran) are still its main wall (R-2).
+1. Campaign: owner play-test of D37. Weak spots by the bench (R-5): Mother Agna Vell against the three-star boss,
+   Captain Dasha Quill and Bram Tollhook on the two-star map; strongest: Venn and Hask. Next content: a fourth
+   expedition (would need a chapter four for every story), relic and Order art, Campaign music.
 2. Art: a prompt pass for cards that drifted to modern-war looks, now with v3.
 3. Sound: hero voice lines (the manifest's voice list is empty), once the owner picks ElevenLabs or local voices.

@@ -6,7 +6,7 @@ import { def, face } from '../src/engine/query';
 import { chooseAction } from '../src/ai/ai';
 import { canDraw } from '../src/font';
 import {
-  DEPOT, FIELD_REPAIR, MIN_DECK, REST_REPAIR, buy, canRemove, choices, chooseEvent, choosePick, enter, finishBattle, fit, fitTargets,
+  DEPOT, FIELD_REPAIR, MIN_DECK, REST_REPAIR, buy, canRemove, choices, chooseEvent, choosePick, continueEvent, continueScene, enter, finishBattle, fit, fitTargets,
   foeDeck, foeName, leaveDepot, newRun, removeForEvent, rest, stop, takeReward, type RunState,
 } from '../src/expedition/run';
 import { HEROES, MAX_RANK, RANK_XP, XP, hero, rankOf, rankUnlock, starterList } from '../src/expedition/heroes';
@@ -16,10 +16,13 @@ import { EXPEDITIONS, expedition, rows } from '../src/expedition/expeditions';
 import { addXp, heroRank, markWon, newProfile, parseProfile, toNextRank, unlocked } from '../src/expedition/profile';
 
 const firstBattle = (r: RunState): void => enter(r, choices(r).find((s) => s.kind === 'battle')!.id);
+/** A run past its chapter intro (R-E17), on the map. */
+const begin = (...a: Parameters<typeof newRun>): RunState => { const r = newRun(...a); continueScene(r); return r; };
 
 describe('spec 21: the hero campaign', () => {
   it('R-E1/R-E2 every hero starts with 24 cards of its faction, 3 copies of itself, no tokens', () => {
-    expect(HEROES.length).toBe(6);
+    expect(HEROES.length).toBe(12);
+    expect(new Set(HEROES.map((h) => h.faction)).size).toBe(6);
     for (const h of HEROES) {
       const d = starterList(h);
       expect(d.length, h.id).toBe(24);
@@ -51,8 +54,8 @@ describe('spec 21: the hero campaign', () => {
   });
 
   it('R-E1 a run replays from its seed', () => {
-    const a = newRun('coil-aruvi', 'thrumhollow', 42);
-    const b = newRun('coil-aruvi', 'thrumhollow', 42);
+    const a = begin('coil-aruvi', 'thrumhollow', 42);
+    const b = begin('coil-aruvi', 'thrumhollow', 42);
     expect(JSON.stringify(a)).toBe(JSON.stringify(b));
     firstBattle(a);
     firstBattle(b);
@@ -83,14 +86,14 @@ describe('spec 21: the hero campaign', () => {
   });
 
   it('R-E3 only linked stops can be entered', () => {
-    const r = newRun('prism-tamsin', 'thrumhollow', 2);
+    const r = begin('prism-tamsin', 'thrumhollow', 2);
     expect(() => enter(r, 'z')).toThrow();
     firstBattle(r);
     expect(() => enter(r, 'b')).toThrow(); // in battle: no moving
   });
 
   it('R-E5 a battle starts both Crystals from the run, with both sides\' gear (R-X3 to R-X6)', () => {
-    const r = newRun('storm-jax', 'thrumhollow', 7);
+    const r = begin('storm-jax', 'thrumhollow', 7);
     r.crystal = 13;
     r.orders.push('riveted-plates');
     r.orders.push('war-chest');
@@ -108,7 +111,7 @@ describe('spec 21: the hero campaign', () => {
   });
 
   it('R-E5/R-E12/R-E13 a win pays scrip, XP and repairs, then offers three bundles; a draw ends the run', () => {
-    const r = newRun('under-penn', 'thrumhollow', 3);
+    const r = begin('under-penn', 'thrumhollow', 3);
     firstBattle(r);
     finishBattle(r, 0, 15);
     expect(r.phase).toBe('reward');
@@ -129,19 +132,23 @@ describe('spec 21: the hero campaign', () => {
     for (const id of took) expect(r.deck).toContain(id);
     expect(r.deck.length).toBe(26);
     expect(r.phase).toBe('map');
-    const l = newRun('under-penn', 'thrumhollow', 3);
+    const l = begin('under-penn', 'thrumhollow', 3);
     firstBattle(l);
     finishBattle(l, 'draw', 4);
+    expect(l.phase).toBe('scene');
+    expect(l.scene).toEqual({ key: 'defeat', then: 'lost' });
+    continueScene(l);
     expect(l.phase).toBe('lost');
-    const z = newRun('under-penn', 'thrumhollow', 3);
+    const z = begin('under-penn', 'thrumhollow', 3);
     firstBattle(z);
     finishBattle(z, 1, 0);
+    continueScene(z);
     expect(z.phase).toBe('lost');
     expect(z.xp).toBe(0);
   });
 
   it('R-E8 an elite win adds a Fitting pick; the Fitting goes on every copy of one card', () => {
-    const r = newRun('coil-aruvi', 'thrumhollow', 4);
+    const r = begin('coil-aruvi', 'thrumhollow', 4);
     r.at = 'e';
     r.visited = ['a', 'c', 'e'];
     enter(r, 'g');
@@ -173,12 +180,12 @@ describe('spec 21: the hero campaign', () => {
     expect(canFit('light-frame', 'prism-glasswarden')).toBe(false); // cost 1
     expect(canFit('iron-shell', 'prism-glasswarden')).toBe(false); // already Plated
     expect(canFit('iron-shell', 'prism-tamsin')).toBe(true);
-    const r = newRun('prism-tamsin', 'thrumhollow', 1);
+    const r = begin('prism-tamsin', 'thrumhollow', 1);
     for (const id of fitTargets(r, 'light-frame')) expect(def(id).cost).toBeGreaterThanOrEqual(2);
   });
 
   it('R-E7 Order and Cache stops offer three new choices; an Order joins every later battle', () => {
-    const r = newRun('tide-maren', 'thrumhollow', 8);
+    const r = begin('tide-maren', 'thrumhollow', 8);
     r.at = 'b';
     r.visited = ['a', 'b'];
     enter(r, 'd');
@@ -199,7 +206,7 @@ describe('spec 21: the hero campaign', () => {
   });
 
   it('R-E9 a recruit adds two copies of another hero and two pairs of its cards', () => {
-    const r = newRun('storm-jax', 'thrumhollow', 5);
+    const r = begin('storm-jax', 'thrumhollow', 5);
     r.at = 'e';
     r.visited = ['a', 'c', 'e'];
     enter(r, 'h');
@@ -222,7 +229,7 @@ describe('spec 21: the hero campaign', () => {
   });
 
   it('R-E4 rest repairs up to 20 or removes a card; never the lead hero, never below the minimum', () => {
-    const r = newRun('tide-maren', 'thrumhollow', 5);
+    const r = begin('tide-maren', 'thrumhollow', 5);
     r.phase = 'rest';
     r.crystal = 10;
     rest(r, { kind: 'repair' });
@@ -239,7 +246,7 @@ describe('spec 21: the hero campaign', () => {
   });
 
   it('R-E10 the depot sells cards, a Fitting, an Order and one repair, refusing what cannot be paid', () => {
-    const r = newRun('ember-crucible', 'thrumhollow', 9);
+    const r = begin('ember-crucible', 'thrumhollow', 9);
     r.phase = 'depot';
     r.shop = {
       cards: [{ id: 'ember-kilnhand', price: DEPOT.card, sold: false }], fitting: { id: 'honed-edge', price: DEPOT.fitting, sold: false },
@@ -266,14 +273,14 @@ describe('spec 21: the hero campaign', () => {
   });
 
   it('R-E6 foe decks are fixed by expedition and stop; a boss of the hero\'s own faction is swapped', () => {
-    const a = newRun('prism-tamsin', 'thrumhollow', 1);
-    const b = newRun('prism-tamsin', 'thrumhollow', 999);
+    const a = begin('prism-tamsin', 'thrumhollow', 1);
+    const b = begin('prism-tamsin', 'thrumhollow', 999);
     for (const s of expedition('thrumhollow').stops.filter((x) => x.foe)) {
       expect(foeDeck(a, s)).toEqual(foeDeck(b, s));
       expect(foeDeck(a, s).length).toBe(s.foe!.size);
     }
     const boss = expedition('thrumhollow').stops.find((s) => s.kind === 'boss')!;
-    const own = newRun('storm-jax', 'thrumhollow', 1);
+    const own = begin('storm-jax', 'thrumhollow', 1);
     expect(new Set(foeDeck(own, boss).map((id) => def(id).faction))).toEqual(new Set([boss.foe!.alt]));
     expect(foeName(own, boss)).not.toBe(boss.foe!.name);
     expect(foeName(a, boss)).toBe(boss.foe!.name);
@@ -284,7 +291,7 @@ describe('spec 21: the hero campaign', () => {
   it('R-E6 every foe Order and every catalog Order runs in a real battle', () => {
     let seed = 1;
     for (const o of ORDERS) {
-      const r = newRun('coil-aruvi', 'thrumhollow', seed++);
+      const r = begin('coil-aruvi', 'thrumhollow', seed++);
       r.orders = o.rarity === 'foe' ? [] : [o.id];
       firstBattle(r);
       if (o.rarity === 'foe') r.battle!.setup.gear![1].orders = [{ id: o.id, name: o.name, text: o.text, auras: o.auras, costAuras: o.costAuras, abilities: o.abilities }];
@@ -309,11 +316,11 @@ describe('spec 21: the hero campaign', () => {
     expect(rankOf(30)).toBe(2);
     expect(rankOf(10_000)).toBe(MAX_RANK);
     const h = hero('prism-tamsin');
-    const r1 = newRun(h.id, 'thrumhollow', 3, 1);
+    const r1 = begin(h.id, 'thrumhollow', 3, 1);
     expect(r1.scrip).toBe(0);
     expect(r1.orders).toEqual([h.innateOrder]); // R-E13 rank 1: every run starts with the hero's innate Order
     expect(r1.fittings).toEqual({});
-    const r8 = newRun(h.id, 'thrumhollow', 3, 8);
+    const r8 = begin(h.id, 'thrumhollow', 3, 8);
     expect(r8.scrip).toBe(15);
     expect(r8.orders.slice(0, 2)).toEqual([h.innateOrder, h.signatureOrder]);
     expect(r8.orders).toContain(h.masteryOrder);
@@ -348,11 +355,15 @@ describe('spec 21: the hero campaign', () => {
   });
 
   it('R-E13 winning the expedition pays the boss XP and the star bonus', () => {
-    const r = newRun('ember-crucible', 'rimeglass', 6);
+    const r = begin('ember-crucible', 'rimeglass', 6);
     r.at = 'k';
     r.visited = ['a', 'c', 'e', 'g', 'i', 'j', 'k'];
     enter(r, 'z');
+    expect(r.scene).toEqual({ key: 'boss', then: 'battle' }); // R-E17: the boss is met in a scene first
+    continueScene(r);
     finishBattle(r, 0, 3);
+    expect(r.scene).toEqual({ key: 'victory', then: 'won' });
+    continueScene(r);
     expect(r.phase).toBe('won');
     expect(r.xp).toBe(XP.boss + XP.perStar * 2);
   });
@@ -365,10 +376,12 @@ describe('spec 21: the hero campaign', () => {
   });
 
   it('a whole expedition plays out with the AI on both seats', () => {
-    const r: RunState = newRun('coil-aruvi', 'thrumhollow', 11, 8);
+    const r: RunState = begin('coil-aruvi', 'thrumhollow', 11, 8);
     let guard = 0;
-    while (r.phase !== 'lost' && r.phase !== 'won' && guard++ < 30) {
+    while (r.phase !== 'lost' && r.phase !== 'won' && guard++ < 40) {
+      if (r.phase === 'scene') { continueScene(r); continue; }
       if (r.phase === 'map') enter(r, choices(r)[0].id);
+      if ((r.phase as string) === 'scene') continue;
       if (r.phase === 'battle') {
         const s = createGame(r.battle!.setup);
         let n = 0;
@@ -382,7 +395,12 @@ describe('spec 21: the hero campaign', () => {
         if ((r.phase as string) === 'reward') takeReward(r, 0);
       } else if (r.phase === 'rest') rest(r, { kind: 'repair' });
       else if (r.phase === 'depot') leaveDepot(r);
-      else if (r.phase === 'event') { chooseEvent(r, 0); if ((r.phase as string) === 'eventRemove') removeForEvent(r, r.deck[r.deck.length - 1]); }
+      else if (r.phase === 'event') {
+        const i = [0, 1, 2].find((k) => chooseEvent(r, k) === null)!;
+        expect(i).toBeDefined();
+        continueEvent(r);
+        if ((r.phase as string) === 'eventRemove') removeForEvent(r, r.deck[r.deck.length - 1]);
+      }
       if ((r.phase as string) === 'pick') choosePick(r, r.pick!.options[0] ?? null);
       if ((r.phase as string) === 'fit') fit(r, fitTargets(r, r.fitWith!.id)[0] ?? null);
     }
