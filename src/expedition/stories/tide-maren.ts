@@ -274,5 +274,127 @@ export const STORY: HeroStory = {
         `Corrow's batteries throw the Halcyon Debt out of the caldera with her gas-bags torn and her seal revoked, and she comes down hard in the Greying among the grey wheat, the eleven sheets still in their drawer and the twelfth still in the Marshal's ledger. The frost is close enough now to rime the rigging at night. Dasha sits in the chart room with Ivo and Marrick and reads the pencil dates again, all the way east, to the edge of the last sheet, where they stop. Her mother came this far and sold the rest. Dasha means to go the rest of the way herself.`,
       ],
     },
+
+    underroot: {
+      title: `Chapter Four: The Back of the Sheet`,
+      intro: [
+        `The Halcyon Debt has been out of debt for nineteen days when a second brass tube comes up on the morning winch. Dasha almost laughs: it is the same tube the Hall's notice came in, reused, because the Gale Exchange wastes nothing. Inside is a note in Marshal Ilse Corrow's square hand. "You sold me a day, Captain. I used it. Lieutenant Kale has refused the Sovereign's warrant and every order since. She has taken the last loyal casters down the drained galleries to the heart of the Ninth Root, with every holdout who lost by your map, to open the deep taps. If she does, the stone drinks the heart dry and fills itself for thirty years, and nothing your mother marked will ever grow again. I cannot march legions down a hole. You know the way."`,
+        `She does. Everyone does; that was the point. In nineteen days the terns have done everything she hoped and several things she did not. Free Gauge sapper cells have read her mother's pencilled crosses as places to set charges. Gale salvage crews are chartering barges to strip the galleries by her lines. The Choir is walking down to burn whatever is at the bottom. She gave the world a map, and the world has gone to look.`,
+        `That night she takes the twelfth sheet from its case and, for the first time, turns it over. Marrick traced the front by lamplight; Corrow read it by day for six years; nobody thought to look at the back. Her mother's pencil is there, so faint it shows only when the sheet is held up to a lamp: soundings of the heart itself, a notch marked beside every tap, and under them one line. "Stopped at the heart, it grows back. Nobody would buy that. D., forgive me."`,
+        `The Halcyon Debt cannot fly underground. Dasha moors her at the dead pumping station on the caldera rim, buttons the sheet inside her coat, and goes down on foot with Ivo Quarrie, Grell and Cass Marrick, into the dark her map made famous.`,
+      ],
+      battles: {
+        a: [
+          `Undercity holdouts hold the stair into the drained galleries: Blackwick collectors whose sliver of the Halcyon paper the Sovereign's warrant paid off at a fraction of what they meant to squeeze from it, and Dominion quartermasters whose crystal ledgers stopped balancing the day the copies landed. They have one thing in common. They lost money by Dasha Quill's honesty, and they have come down here to take it back out of her.`,
+        ],
+        c: [
+          `Root-wardens of the Ninth rise out of the dark where the gallery first opens onto living root: Sedgekin elders and their spear-bearers, who have kept this approach since before Vaskor was a village. They have seen the map. They know every army in Ardenmoor has seen it too. They will not let one more stranger with a chart walk toward the heart, and a broker least of all.`,
+        ],
+        e: [
+          `The Choir of the Deep Fire walks down the gallery with censers and pitch, white veils beside Sedgekin who lost their groves to the Greying and came to the Choir in grief. They followed Dasha's lines to get here. They mean to set the heart alight and pay the debt at its root, and they would like to thank her, before they burn her, for showing them the way.`,
+        ],
+        g: [
+          `Kale's rimeguard hold the frozen gallery ahead, casters with frost climbing their sleeves and their breath hanging in the air, and with them a dozen Gale Exchange captains Dasha knows by name. Map-sellers, all of them. Her free chart made their stock worthless overnight, and the Lieutenant offered them a cause and a wage. They do not look ashamed to see her. They look as if they have been waiting.`,
+        ],
+        i: [
+          `A Gale salvage barge hangs on cables in the great shaft, lowered from the surface by Captain Merrit Vane of the Brass Wager, with Free Gauge riggers working his winches. Her own lines are chalked along its hull. Vane is stripping the galleries of every shard her mother ever sounded and selling it up top by the sack, and he is in no mood to hear from the woman who drew him the route.`,
+        ],
+        k: [
+          `The drowned strider stands to its hips in black water where a flooded gallery meets the root: a Dominion walking engine lost down here before Dasha was born, raised back onto its legs by Blackwick pumps and crewed by the undercity to guard their tunnel claim. Its cab lamps still burn. Its guns still work. Everyone pays this crossing, its crew say. Dasha has heard that line before. She used to say it.`,
+        ],
+        m: [
+          `Free Gauge sappers are setting charges at a root junction, one of the small pencilled crosses on her mother's sheets, with grey-veiled Choir helpers carrying the powder. They have read the crosses the way anyone would who never knew Irena Quill: cut here. Her mother meant close gently, here, and it will mend. Dasha has the back of the sheet in her coat to prove it, and no time at all to explain.`,
+        ],
+      },
+      events: {
+        b: {
+          title: `A Price on a Free Map`,
+          text: [
+            `On a landing in the undercity, under a green lantern, a Blackwick fence has a stall of her chart. Her chart: twelve sheets on cheap paper, traced from a tern's copy and sold by the sheet to undercity families who never saw a tern. He has added crosses of his own in red, where his buyers might dig for shard, and written a price on every one.`,
+            `He knows who she is. He grins. "Free maps don't feed anybody, Captain. Somebody has to sell them." He taps the stall. "But I hear you've got something nobody's copied. A note on the back. Sell me that, and I'll print it under every sheet. You'd make more on it than you made on the whole chart."`,
+            `Cass Marrick, beside her, has gone very still. Ivo is watching her the way he used to watch her mother at a card table. Dasha has the sheet in her coat, and an old warm feeling in her fingers, the one she always gets before a very good deal.`,
+          ],
+          choices: [
+            {
+              label: `Sell him the back of the sheet`,
+              outcomes: [{ kind: 'scrip', n: 30 }, { kind: 'crystal', n: -3 }],
+              after: [
+                `She reads him the line, word for word, and he writes it down and pays her well, and by tomorrow it will be under every sheet he sells, with his price on it. It is still true. It is also his now. Walking on down the stair, she finds she can no longer remember why she ever thought owning a thing made it safer.`,
+              ],
+            },
+            {
+              label: `Buy his whole stall and give it away`,
+              outcomes: [{ kind: 'scrip', n: -25 }, { kind: 'crystal', n: 3 }],
+              after: [
+                `She buys every sheet at his price, which he doubles once he sees her purse, and has Grell carry the bundle down the landing and hand it out, a sheet to a door, with the red crosses scratched through by Marrick's stub of pencil. The fence counts his money. The undercity gets its map. Dasha gets lighter, in more ways than one.`,
+              ],
+            },
+            {
+              label: `Strike out his red crosses`,
+              outcomes: [{ kind: 'xp', n: 15 }, { kind: 'crystal', n: -1 }],
+              after: [
+                `She takes his pen and, sheet by sheet, strikes out every red cross, while his bruisers decide whether to stop her and Grell decides for them. The fence goes on selling. But nobody in the undercity will dig a dry hole on his word this month, and he will remember her name a good deal longer than that.`,
+              ],
+            },
+          ],
+        },
+        l: {
+          title: `The Frozen Gallery`,
+          text: [
+            `Kale's rimeguard have sealed a side-gallery behind them with a wall of ice three yards thick, and through it, faint as lamps in fog, Dasha can see moving shapes. Merrit Vane's salvage crew, or what is left of it: the Brass Wager's men, caught between Kale's casters and the flooded galleries and sealed in to stop them following. Their air will last a day, perhaps.`,
+            `Vane's face comes up to the ice. He has spent ten years trying to buy her crossing out from under her. He mouths something. It might be her name. It might be a price.`,
+            `The heart is close now; she can feel it in the floor, a slow beat weaker than Thrumhollow's pumps. Every hour Kale spends at the deep taps is a season taken from the root. Burning through three yards of ice will cost Grell's last charges and most of the night. Ivo says nothing. Cass Marrick has his book open, and for once there is no sum in it.`,
+          ],
+          choices: [
+            {
+              label: `Burn them out of the ice`,
+              outcomes: [{ kind: 'crystal', n: -3 }, { kind: 'card', id: 'tide-lockkeeper' }],
+              after: [
+                `Grell sets the charges and they burn the wall down a foot at a time until dawn, and the Brass Wager's crew stagger out half-frozen and astonished. Vane cannot bring himself to thank her. His bosun, a woman with a gaff hook and no patience left for her captain, simply shoulders her pack and falls in behind Grell.`,
+              ],
+            },
+            {
+              label: `Make Vane sign over his crossing claims`,
+              outcomes: [{ kind: 'scrip', n: 25 }, { kind: 'crystal', n: -2 }],
+              after: [
+                `She writes the terms on a page of Marrick's book and holds it to the ice: every claim the Brass Wager has on the Rimeglass crossing, in exchange for a night's burning. Vane nods behind the glass, and when the wall is down he signs with a hand too cold to shake. It is the best deal she has ever made, and the first she is ashamed of before the ink is dry.`,
+              ],
+            },
+            {
+              label: `Leave them and go on to the heart`,
+              outcomes: [{ kind: 'xp', n: 20 }, { kind: 'remove' }],
+              after: [
+                `She lays her palm flat on the ice for a moment, then walks on toward the heart without looking back, and Grell follows with his charges unspent. Kale will let them out when she is done; the Lieutenant freezes people, she does not waste them. Dasha tells herself so for the next mile, and then stops telling herself anything.`,
+              ],
+            },
+          ],
+        },
+      },
+      camp: [
+        `They rest in a dead gallery close enough to the heart that its light comes along the walls like dawn under a door. Ivo finds it first: two letters cut into the glass at shoulder height, I.Q., and a date twenty-five years old, and below them a rusted sounding weight on a rotted line. Her mother came this far, alone, and turned back. "That was the winter she came home and didn't speak for a month," Ivo says. "She sold the sheet in the spring." Dasha sits under the letters with the back of the sheet on her knee. Her mother stopped here because there was nobody to sell the truth to. Dasha has brought it the rest of the way for free.`,
+      ],
+      boss: [
+        `The heart of the Ninth Root fills a cavern the size of the Gear Citadel: a knot of green glass grown round itself for ten thousand years, beating weak and slow, with brass taps driven into it like nails into a hoof. Frost lies thick on every one. Lieutenant Senna Kale stands at the largest with both hands on its wheel and the ice climbing her arms to the shoulder, turning it open a notch at a time, and the heart's light dims with every notch.`,
+        `"Captain Quill." Kale does not look round. Her voice is level and very cold. "I read your gate-seal through my glass on the north rim. I knew then you would sell us. I did not think it would be to everyone."`,
+        `"I sold the Marshal a day, Lieutenant. The rest I gave away."`,
+        `"You gave every sapper in Ardenmoor a map of where to cut the empire's throat, and the Citadel paid you for it." Another notch. "I do not serve that Citadel now. I serve the forty million. When the charges go off at your mother's crosses, the Great Crystal starves in a year, not eleven. So I will fill it first. Every tap open, the heart drunk into the stone above. Thirty years of bread."`,
+        `"And after the thirty years?"`,
+        `"Someone else's thirty years." Kale turns, and her eyes are the colour of the frost. "Do you imagine I don't know what it costs?"`,
+        `Dasha takes the twelfth sheet from her coat and turns it over. "My mother knew what it cost twenty-five years ago. Stopped at the heart, it grows back. You're not filling a larder, Lieutenant. You're selling off the only thing in Ardenmoor that pays interest, at a loss, in a hurry."`,
+        `"Nobody buys a harvest a hundred years away when the children starve this winter," says Kale, and lets go of the wheel, and the cold comes off her like a wave.`,
+      ],
+      victory: [
+        `Kale goes down at the foot of the great tap with the frost still climbing her, Rimefall turned on herself, and Dasha does what no broker would: she takes off her own greatcoat, wraps the Lieutenant in it and holds her while Grell gets a lamp burning. Kale's lips are blue. She is still reaching for the wheel.`,
+        `"Leave it," Dasha tells her. "I'm not going to shut it."`,
+        `She isn't. Shut, the Great Crystal starves and forty million go cold, and Kale is right about that, as she is right about most things that end in a sum. Instead Dasha reads her mother's soundings by lamplight, the ones nobody traced, and turns each tap to the notch Irena Quill pencilled beside it twenty-five years ago: not open, not shut. A draw the heart can bear, a little less each year, so that the stone above is weaned slowly, and the city has time to learn to want less, and the root has time to grow back. A bargain for time, in her mother's hand. Dasha only has to make the delivery.`,
+        `Then she does the thing she is best at. She sends Ivo and Marrick back up the galleries with one message for everyone they meet, root-wardens, Choir, sappers, salvagers, the drowned strider's crew and Kale's own casters: come and see. Over the next day they come, warily, weapons in hand, into the light of the heart, and Dasha stands on a frozen tap and reads the back of the sheet aloud to all of them at once. No one owns the setting. Anyone who turns a tap the wrong way will do it in front of everyone else.`,
+        `When it is done, she gives the original sheet to the eldest of the Sedgekin wardens, who has kept this place longer than Vaskor has had walls. She decided once that she would never sell it. She never decided anything about giving it away.`,
+        `Kale lives. She asks to stay at the heart and keep the taps where they are set, cold and loyal as she has always been, and after a long silence the wardens let her.`,
+        `A week later, at Kitebarrow, Dasha has the painters take the last word off the stern. Then she stands at the wheel in the high wind of the first clear day of winter, Broker of Skies, with nothing under her arm at all, and flies the Halcyon out over a country that knows, now, exactly what it owes.`,
+      ],
+      defeat: [
+        `Kale's cold comes off the heart like winter breaking through a door, and Ivo Quarrie carries Dasha back up the galleries with frost in her lungs and the twelfth sheet still buttoned inside her coat. Behind them the floor hums a little harder with every notch the Lieutenant turns. They shelter in the undercity under somebody else's green lantern while Grell finds dry blankets and Marrick counts what they have left, which is not much. Dasha lies awake listening to the hum. Her mother turned back at this point once, and sold the rest. Dasha has already given it away. There is nothing left for her to do but go back down.`,
+      ],
+    },
   },
 };

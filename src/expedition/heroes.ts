@@ -110,10 +110,10 @@ export const HEROES: RunHero[] = [
     starter: {
       'prism-ysolde': 3, 'prism-glasswarden': 2, 'prism-lampkeeper': 2, 'prism-bracewright': 2, 'prism-pane-mender': 2,
       'prism-crystal-bulwark': 2, 'prism-lightwall-oath': 2, 'prism-patch-the-pane': 1, 'prism-aegis-colossus': 2,
-      'prism-field-glazing': 2, 'prism-spire-keeper': 2, 'prism-tier-pikeman': 2,
+      'prism-field-glazing': 2, 'prism-sentinel-lens': 2, 'prism-tier-pikeman': 2,
     },
     pool: [
-      'prism-sentinel-lens', 'prism-mirror-ward', 'prism-hold-the-line', 'prism-vault-captain', 'prism-lens-battery',
+      'prism-spire-keeper', 'prism-mirror-ward', 'prism-hold-the-line', 'prism-vault-captain', 'prism-lens-battery',
       'prism-skylens-bastion', 'prism-spire-mantle', 'prism-crystal-dawn', 'prism-tier-sovereign', 'prism-gilded-phalanx',
       'prism-chorus-warden', 'prism-tierguard',
     ],
@@ -125,11 +125,11 @@ export const HEROES: RunHero[] = [
     starter: {
       'ember-torva': 3, 'ember-ashrunner': 2, 'ember-ringcrier': 2, 'ember-pitbrawler': 2, 'ember-overdrive': 2,
       'ember-hotrivets': 2, 'ember-furnacebrute': 2, 'ember-pitpromoter': 2, 'ember-slaggladiator': 2, 'ember-pyrelancer': 2,
-      'ember-titlebout': 1, 'ember-pitboss': 2,
+      'ember-titlebout': 1, 'ember-kilnhand': 2,
     },
     pool: [
-      'ember-cheapshot', 'ember-clearthering', 'ember-forgemarshal', 'ember-foundrytitan', 'ember-moltenwarden', 'ember-slagbolt',
-      'ember-heatlance', 'ember-arcwelder', 'ember-meltdowngolem', 'ember-fuseguard', 'ember-rivethurler', 'ember-boilercolossus',
+      'ember-pitboss', 'ember-clearthering', 'ember-forgemarshal', 'ember-foundrytitan', 'ember-moltenwarden', 'ember-slagbolt',
+      'ember-heatlance', 'ember-arcwelder', 'ember-meltdowngolem', 'ember-fuseguard', 'ember-rivethurler', 'ember-boilercolossus', 'ember-cheapshot',
     ],
     innateOrder: 'inn-trial-by-ember', signatureOrder: 'sig-bare-knuckles', signatureFitting: 'sig-scorched-wraps', masteryOrder: 'mst-ember-penitent',
   },

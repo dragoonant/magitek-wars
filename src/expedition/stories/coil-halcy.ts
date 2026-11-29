@@ -282,5 +282,125 @@ export const STORY: HeroStory = {
         `The striders drive her back up the stair and out through the gate, and Kale's casters follow her a day into the Greying before they let her be. At dawn, lying in the grey grass with the satchel under her cheek, Oda hears it: the waking song, rising faintly out of the city as the singers begin their day, and among the voices one she is almost sure she knows. She is close, closer than she has been in six years. The cuttings are still alive. She wets the moss, gets up, and walks back toward the gate.`,
       ],
     },
+    underroot: {
+      title: `Chapter Four: The Slip from Thrumhollow`,
+      intro: [
+        `Thrumhollow has a green window now. Old Agathe Brandt, the foreman's mother, keeps it on the sill of a terrace house above the pump-yard, and the cutting Oda gave her son has grown into a glass sapling as tall as a hand, with three side-shoots, in a box of peat that Agathe waters from the drainage cut every evening. The pumps stop one night in seven. On those nights, Agathe says, you can hear it drink. She lets Oda take three slips from it with a kitchen knife, and wraps them in a dish-rag soaked in her own tea.`,
+        `That is where the letter finds her. It comes by the Dominion mail, and it is in her mother's hand: shaky, the letters too large, but hers. Oda reads it standing in the street. The shoot at the Crystal's foot has gone grey. The furnaces of the ring city are roaring again all night, and the Great Crystal is drinking as hard as it ever did, because something far below the city has opened the old deep taps the terms sealed. The singers say it is Lieutenant Kale. Imre is going down after her. Come if you can, the letter says. I would like you to see the heart.`,
+        `The heart of the Ninth Root lies at the bottom of galleries the Dominion drained two hundred years ago, and whoever holds it decides how hard the Crystal drinks, or whether anything grows back. Kale has taken the last loyal casters down there, and everyone the terms left with nothing. She believes forty million people will starve under what Oda and her mother did. She may be right. Oda puts the slips in her empty satchel and turns south through the Greying, for the third time. It is a long way. She finds she does not mind it now.`,
+      ],
+      battles: {
+        a: [
+          `The gallery mouths under the caldera are held by undercity holdouts: Blackwick drawhouse men whose trade in bled crystal died with the terms, and Dominion pipe-engineers turned out of their posts, keeping the stair for Kale in exchange for the old draw back. One of them sees the dish-rag glow through her satchel. "Living stock," he says, interested. "Kale's not paying us yet. That would."`,
+        ],
+        c: [
+          `Root-wardens of the Ninth hold the second stair, Sedgekin with a nine-spoked wheel on their sleeves, whose families have tended the Great Crystal's taps for twelve generations. Their eldest, Fenna of the Wheel, has heard what Oda carries. "A slip from another root, in our root's heart? We don't graft strangers into the Ninth, girl." Kale has promised them their taps back. They will not let her pass.`,
+        ],
+        e: [
+          `The Choir of the Deep Fire has come down after the opened taps with pitch and lamp-oil, meaning to pour fire down the pipes to the heart and end the debt there. Some of them are Sedgekin from grey meres, in white veils. One is Liss, who raced Oda across the shallows of Wending Mere every summer until the water went. "It's kinder, Oda," she says, and lights her torch.`,
+        ],
+        g: [
+          `Kale's rimeguard hold a hall of frost: her own casters, breathing straight from the opened taps until their veins shine like lamps through their sleeves. The cold comes off them in waves. In Oda's satchel the slips dim and curl, the way the cuttings did on the Flats when the moss dried, and she knows that if she stands here long the cold will drink them too.`,
+        ],
+        i: [
+          `On the black water of the flooded galleries a Gale salvage barge is hauling casks of bled sap up from the taps to sell in the city above, Exchange salvors with Free Gauge hands on the poles. Quill's old notice is pinned to the wheelhouse, curled with damp: the satchel, payment on delivery. The barge captain grins at her across the water. "Price has gone up," he says.`,
+        ],
+        k: [
+          `Something walks in the drowned galleries: a strider that went into the water when the lower levels flooded years ago, raised by the Blackwick, weed-hung and rotten, its furnace re-fired on raw sap straight from the taps. Every step it takes is a drink. Oda watches it come up out of the black water, streaming, and thinks of the grey shoot at the Crystal's foot. She calls her beasts.`,
+        ],
+        m: [
+          `Free Gauge sappers are packing the gallery roof above the taproot with charges, Ashen Choir penitents carrying the powder. Bring the roof down, they say, and the Crystal is cut off from the root forever; let the Dominion learn what starving is. It would bury the heart, and everyone at it, and her mother is at it. Oda walks into their lamplight with her hands open, and then not open.`,
+        ],
+      },
+      events: {
+        b: {
+          title: `The Grey Shoot`,
+          text: [
+            `Before the stair, Oda climbs to the Great Crystal's foot to see for herself. The seedbed is where she left it, in the grey soil of the caldera, ringed with stones the singers carried up. The glass shoot that came up the morning after Corrow fell is grey to the root, and the cuttings around it are as dull as bottle-ends. The Crystal above them blazes. Six of the singers who stayed sit round the bed in blankets, cupping their hands over the shoot to keep it warm, the way you would shelter a candle. They have done it in turns for three days.`,
+            `Their eldest, a stooped man called Corwen Reedy, tells her that Imre went down the stair three days ago with a lamp and no coat, and would not let anyone go with her. He looks at the satchel. One of those slips, planted here now, might hold until the taps are shut. Or the singers could come down with her, and leave the bed to the cold.`,
+          ],
+          choices: [
+            {
+              label: `Plant a slip in the seedbed`,
+              outcomes: [{ kind: 'remove' }, { kind: 'crystal', n: 3 }],
+              after: [
+                `Oda plants a slip beside the grey shoot, and Corwen and the others close their hands over both. "We'll keep it," he says. "You go." She goes down the stair with fewer slips than she came with, and a feeling that is new to her: something behind her, held by other hands.`,
+              ],
+            },
+            {
+              label: `Ask the singers to come down with me`,
+              outcomes: [{ kind: 'card', id: 'coil-spore-herald' }, { kind: 'crystal', n: -2 }],
+              after: [
+                `Corwen comes, and two others, coats over their blankets. "Imre would have our hides," he says, "but she'd have yours worse." Behind them the seedbed is left to the wind. Oda does not look back at it, because if she does she will stay.`,
+              ],
+            },
+            {
+              label: `Leave them my scrip for coal`,
+              outcomes: [{ kind: 'scrip', n: -20 }, { kind: 'crystal', n: 2 }],
+              after: [
+                `She empties her purse into Corwen's hands for a brazier and a sack of coke from the nearest yard. It is everything Agathe Brandt pressed on her for the road. It may keep the shoot alive three nights more, or it may not. It is the most she can do, and she is learning that the most is sometimes small.`,
+              ],
+            },
+          ],
+        },
+        l: {
+          title: `The Singers in the Rime`,
+          text: [
+            `Near the heart the gallery walls are white, and in the white there are people. Kale's casters have frozen the singers who would not wake the root at the opened taps: a dozen Sedgekin standing where they were left, rime to the waist, breathing, just. Their eyes follow her lamp. Her mother is not among them; Oda checks every face twice. The youngest is a boy of fourteen with a reed pipe frozen to his lip.`,
+            `The ice could be thawed. Her beasts could lie against it, and it would take hours, and every hour the taps stay open the Crystal drinks deeper and her mother, somewhere ahead, stands nearer to Kale. Or she could go on, and come back for them after, if there is an after. A singer at the end of the row, an old woman, moves her lips. Oda leans close. "Go on," the old woman says. "Your mother sang for us."`,
+          ],
+          choices: [
+            {
+              label: `Stop and thaw them`,
+              outcomes: [{ kind: 'crystal', n: -3 }, { kind: 'card', id: 'coil-bloomcaller' }],
+              after: [
+                `It takes until her lamp burns low. One by one they come out of the ice, blue and shaking, and the boy with the reed pipe will not leave her side after. "I can play the root asleep," he says. "I know how." Ahead, the taps drink on. Oda tries not to count the hours.`,
+              ],
+            },
+            {
+              label: `Go on to my mother`,
+              outcomes: [{ kind: 'xp', n: 20 }],
+              after: [
+                `Oda puts her hand on the old woman's frozen one, then goes on. It is the hardest thing she has done, harder than the theft, harder than the salt. Their eyes follow her lamp to the bend. She promises herself she will come back. She knows now what promises weigh, and makes it anyway.`,
+              ],
+            },
+            {
+              label: `Leave a beast to warm them`,
+              outcomes: [{ kind: 'remove' }, { kind: 'crystal', n: 2 }],
+              after: [
+                `She leaves the warmest of her marsh beasts pressed against the ice, its slow breath already misting it, and goes on with fewer beside her. Behind her, far off, she hears the first crack of thaw. It is not a rescue. It is a start, and she is learning that most good things are.`,
+              ],
+            },
+          ],
+        },
+      },
+      camp: [
+        `Oda rests in the last dry gallery above the heart, her back to a wall where a dark band shows the waterline of the mere that was here before the city. She takes out her mother's letter. The old one, about the tired root, is folded away for good; this one is new. I would like you to see the heart. She thinks of a girl who climbed a seedbed fence believing seven sticks in a bag could mend a country. That girl was not wrong, exactly. She was only early, and alone.`,
+      ],
+      boss: [
+        `The heart of the Ninth is a column of pale glass as broad as a tower, plunging into the dark, with nine brass tap-wheels driven into it like nails. Four stand open. Around it in the frost a ring of singers is waking the root to the taps with what voices they have left, and at the front of them, rime to the shoulder, stands Imre. Her mouth moves. No sound comes out of it any more. Lieutenant Senna Kale stands beside her with one gloved hand on her shoulder, and the frost spreads from it.`,
+        `"The seed-sower," says Kale. "Your mother came down to sing it asleep against my taps. She has the strongest voice on the stair, so I asked her to use it the other way."`,
+        `"Let her go."`,
+        `"I can't. Your terms give forty million people a hungry winter, and then another. The Marshal signed them because she was tired, and the Citadel because it was frightened. I am neither." Kale holds up her free hand; the fingers are white to the knuckle. "I stopped feeling these on the Flats. I'll freeze the rest for this if I must. So will she. So will you."`,
+        `"You'll drink the root dry in eleven years."`,
+        `"Eleven harvests. And your answer is a twig in a bag?" Kale looks at the satchel. "I read the inspector's wire, girl. Seven cuttings, to feed a country. How many are left?"`,
+        `"Enough," says Oda, who does not know if it is true.`,
+        `Kale takes her hand from Imre's shoulder and turns, and the frost turns with her.`,
+      ],
+      victory: [
+        `Kale goes down on one knee in the frost and stays there, breath white, veins dimming. Oda runs past her to her mother. Imre is cold as the glass, rime in her hair, and alive. When Oda puts her arms round her she tries to say her name, and cannot, and laughs instead without a sound, which is worse and better.`,
+        `The root-wardens of the nine-spoked wheel have come down behind her, and their eldest, Fenna of the Wheel, stands looking at the four open taps. "Close them," Oda says. Fenna looks at her a long time. Then she puts her own hands to the first wheel, and her people to the others, and one by one the deep taps shut. High above, the furnaces of the ring city cough and run cooler again.`,
+        `Oda lays her palm on the heart. It is hollowing; the old root has given too much for too long to grow back by itself. But at the very centre, where the taps never reached, the glass is soft as a cut stem. It could take a graft. Corrow wanted Oda's cuttings grafted here to feed the Crystal. Oda means to graft one here to feed the root.`,
+        `"Not a stranger," she tells Fenna. "A slip from Thrumhollow, off a cutting from the Third Root, off the Mother Seedbed at Sedgemere. Kept by a foreman's mother in a window-box, and watered with tea." She cuts into the soft centre with Agathe Brandt's kitchen knife, sets the slip in it, and binds it with her mother's singing-scarf. Nothing happens. Then, slowly, the way a root does everything, the old glass closes round the new.`,
+        `"How long?" Kale asks from the floor. "Before it feeds anyone."`,
+        `"Fifty years. More."`,
+        `"They'll starve."`,
+        `"Some, maybe," Oda says. "Fewer than in eleven years, when there's nothing." The Lieutenant has no answer to that. She is shaking with cold. Oda takes off her coat, puts it round her, and leaves it there.`,
+        `Fenna kneels by the graft. Her families have kept this root for twelve generations; they will keep this too. Seeds need someone who stays, and this time it is not Oda, and not her mother. Oda takes Imre's arm, and they walk north out of the Greying together, slowly. At Sedgemere Oda tells Old Keeper Wynn what she stole. Wynn hears her out and says, "And?" "And it took," says Oda, and Wynn gives her the seedbed knife. At Wending Mere, where the water has not come back yet and will, if someone waits, Oda of the Seedbeds digs her first bed in the dry shallows, and her mother sits beside it in the dead reeds, humming a song that is not the waking song. Oda set out to bring her mother home. She has.`,
+      ],
+      defeat: [
+        `Kale's rimeguard drive her back up the stair, and the frost follows her into the dry galleries and lies on the floor where she falls. Oda lies there with the satchel under her cheek and listens. Far below, the singers are still waking the root, and in their ring of voices there is a gap where one voice should be: her mother's, which cannot sing any more. The slips are still alive, faintly green in the dark. So is she. She wets the rag from her canteen, gets up, and goes back down the stair.`,
+      ],
+    },
   },
 };

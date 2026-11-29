@@ -278,5 +278,122 @@ export const STORY: HeroStory = {
         `The Marshal's guard throws him back down the causeway, and the gate closes, and the last thing he sees through it is his sister's face behind a sheet of frost, not looking away. Behind him in the tunnels he can hear the Choir of the Hush singing, coming closer. He lies on the stones while his ribs knit and his knuckles close, as they always do. The fire would not have him. The Marshal will not. But Ilka did not look away. "Twelve years," he says aloud, to nobody. "One more night won't kill me." He gets up.`,
       ],
     },
+    // ------------------------------------------------------------------ chapter four
+    underroot: {
+      title: `Chapter Four: What the Ice Takes`,
+      intro: [
+        `Winter comes to Vaskor early, and stays. With the draw banked by a third, the outer rings run their furnaces half the day; the undercity's heat pipes run cold by midnight; there is frost on the inside of every window on Lantern Row. People borrow for coal. The green lanterns are coming back, one door at a time. The boys still come to Hask's ring in the evenings, but the cinders are frozen hard, and some nights fewer come, and one night a mother tells him to his face that the door he held cost her street its warmth. He does not argue. She is right.`,
+        `On the seventh day of the ninth week he climbs to the draw-chambers, and Ilka is not there. Marshal Corrow is, alone, with her ledger. "Lieutenant Kale has gone below," she says. "She took forty casters and every holdout in the city who lost something by our bargain, and went down the old galleries to the heart of the Ninth Root, the taproot itself. She means to open the deep taps by hand, and make the Crystal drink the way it did." The Marshal closes the ledger. "Your sister went with her. She volunteered. She said she owes us."`,
+        `Hask knows what opening a tap by hand does to a caster. Everyone in Vaskor knows. The tap drinks warmth the way the Crystal drinks root, and casters have very little to spare. "The Citadel won't send striders under the city," Corrow says. "I can't go after them. You can. Bring them back, Brother. All of them, if you can. Kale too." She does not ask him to stop Kale. She does not have to.`,
+        `He left Ilka under a green lantern once, and came back twelve years late. He goes down the Blackwick stair that same night, with his hands bare and the censer's coal on a cord round his neck, and every blow he takes on the way down makes him harder to stop.`,
+      ],
+      battles: {
+        a: [
+          `The undercity holdouts have taken the upper galleries, under his own street: Blackwick lantern-men and Dominion deserters who moved down into the warm rock when the pipes failed, and sell the warmth by the hour. One of them hangs a green lantern on the gallery mouth as Hask comes down. He knows that lantern. He knows the men under it, a few of them, from the pits. They know him. They do not let him through for old times' sake.`,
+        ],
+        c: [
+          `Root-wardens of the Ninth stand across the gallery where the green glass of the root first shows through the rock: Sedgekin, tall and silent, come down from Sedgemere to guard the dying heart. They see a grey veil and a coal round a man's neck, and to them that is the Choir, and the Choir is fire. Hask tells them he has come for his sister. They have heard that from men with torches before.`,
+        ],
+        e: [
+          `The Choir of the Deep Fire comes out of a flooded hall with torches lit: penitents who say Abbess Sorrel lowered her torch too soon, and Sedgekin who say a dying root should be burned clean, as a mercy. They kneel when they see the Unburnt. "Lead us down, Brother," their deacon says. "The fire won't take you. Carry it to the heart for us." Hask says no. He has said it to the Choir before. It never gets easier.`,
+        ],
+        g: [
+          `Kale's rimeguard hold the long stair: casters in grey with frost to the elbows, Gale Exchange gunners at their backs paid with the last of the Citadel's silver. Snow falls from the gallery roof where their breath has frozen into the air. Hask looks at every face, the way he did once on the causeway. None of them is Ilka. "Go home, fire-walker," their sergeant says. "She's where she chose to be."`,
+        ],
+        i: [
+          `A Gale salvage barge rides the black lake that fills the old pump galleries, lamps strung along its rail, Free Gauge winchmen hauling Kale's brass tap-fittings down to the heart for silver. They have been paid to carry, not to ask. They have also been paid to keep the lake clear behind them, and a big man swimming out of the dark toward their anchor chain is exactly what they were warned about.`,
+        ],
+        k: [
+          `The drowned strider stands to its hips in a flooded gallery, a Dominion engine that fell through the city floor in some old collapse and was left to rust. Blackwick strippers have got it running again, crudely, and painted a green lantern on its cab, and they use it to hold the deep road for whoever pays. Today that is Kale. It does not bruise. Hask goes at it anyway, because Ilka is on the far side.`,
+        ],
+        m: [
+          `Free Gauge sappers are laying charges in the last gallery above the heart, with Choir penitents carrying the powder for them. They mean to bring the roof down on Kale and her taps for good. Forty casters are standing at those taps. One of them is his sister. "She chose her side, big man," the sapper chief says, unrolling fuse. "We're choosing ours." Hask puts himself between the man and the powder.`,
+        ],
+      },
+      events: {
+        b: {
+          title: `The Man Who Nodded`,
+          text: [
+            `In a side gallery off the deep road, under a green lantern hung from a pick driven into the rock, an old man sits on a crate with a blanket round his shoulders and a cold pipe in his teeth. Hask knows him before the lamp reaches his face. Corley Dask. He held the Hask family's debt for six years. He stood at the rope on the last night, and when the crowd wanted an ending, he was the one who nodded.`,
+            `Dask knows him too. "Look at the size of you," he says, without getting up. He is dying of the cold, slowly, the way the old die in the undercity this winter. He ran fights in these galleries forty years ago, before they flooded. He says he knows the dry road down to the heart, the one Kale's people don't know. He will tell it, he says, for a coat.`,
+            `Hask stands in front of him with his fists at his sides. He has dreamed about this man for twelve years. In the dreams he does not stand still.`,
+          ],
+          choices: [
+            {
+              label: `Make him walk you down himself`,
+              outcomes: [{ kind: 'card', id: 'under-pitaccountant' }, { kind: 'crystal', n: -2 }],
+              after: [
+                `"You'll show me," Hask says, and puts Dask on his feet. The old man walks the dry road ahead of him, coughing, keeping a tally of every blow Hask throws on a stub of chalk, out of habit. It is slow, and the cold gets into the censer's coal while they wait for him. Dask does not apologise for anything. Hask does not ask him to.`,
+              ],
+            },
+            {
+              label: `Give him your coat, and walk on`,
+              outcomes: [{ kind: 'xp', n: 20 }, { kind: 'order', id: 'riveted-plates' }],
+              after: [
+                `He takes off his coat and puts it round the old man's shoulders, and Dask stares at him as if he has been hit. Hask walks on down the deep road in his shirt. For the first time in his life he feels the cold. It does not stop him. It only makes him walk harder, and set his shoulders against it.`,
+              ],
+            },
+            {
+              label: `Tell him Aldo Fenn's name`,
+              outcomes: [{ kind: 'scrip', n: 25 }, { kind: 'remove' }],
+              after: [
+                `"His name was Aldo Fenn," Hask says. "He was nineteen. His mother is called Wilma." Dask is quiet a long time. Then he takes a purse from inside his shirt and holds it out: Hask's share of the last fight, never collected. "Kept it," he says. "Don't know why." One of Hask's penitents stays behind to sit with the old man. Hask takes the purse for Wilma.`,
+              ],
+            },
+          ],
+        },
+        l: {
+          title: `The Fuse`,
+          text: [
+            `Above the heart, in a gallery thick with frost, Hask finds the powder before he finds the sappers. Kegs packed into the rock along both walls, a fuse running between them, and the fuse already laid to a slow match in a tin. Somebody means to bring the whole roof of the gallery down onto the cavern below, where Kale's taps are. Where his sister is.`,
+            `He can hear them below, faintly: the hum of the heart, and the groan of brass wheels turning, and under it something that might be singing, or might be wind. If the roof comes down, Kale's taps are buried for good, and nobody opens them again, ever. That is what the sappers want. It is not a stupid thing to want. It would also bury forty casters alive.`,
+            `The slow match is burning. He has a minute, perhaps two. The sappers' lamps are moving at the far end of the gallery, coming back to see it done.`,
+          ],
+          choices: [
+            {
+              label: `Pinch out the match with your fingers`,
+              outcomes: [{ kind: 'xp', n: 15 }, { kind: 'crystal', n: -2 }],
+              after: [
+                `He pinches out the match. It does not burn him; nothing does. The sappers see him do it and open fire down the gallery, and a ball cracks the censer on his chest before he gets behind the kegs. They will be back with more fuse. But the roof holds, and somewhere below, his sister is still under it, breathing.`,
+              ],
+            },
+            {
+              label: `Carry the kegs down into the flood`,
+              outcomes: [{ kind: 'fitting' }, { kind: 'crystal', n: -3 }],
+              after: [
+                `He pulls the kegs out of the rock one by one and carries them down to the flooded gallery and drowns them, two at a time, in water so cold it takes his breath. It takes most of an hour. When he climbs out his fingers are white and will not close properly, and he does not understand why, and does not stop to think about it.`,
+              ],
+            },
+            {
+              label: `Let it burn, and run to warn her`,
+              outcomes: [{ kind: 'crystal', n: -4 }, { kind: 'order' }],
+              after: [
+                `He runs. Behind him the gallery goes up with a sound like the world ending, and the shockwave throws him down the last stair on his face. The roof holds over the heart, just. The outer galleries are gone, and the way back up with them. Kale's rimeguard, cut off, are waiting at the bottom. So is everything else.`,
+              ],
+            },
+          ],
+        },
+      },
+      camp: [
+        `They rest in a dry gallery a stair above the heart. The penitents sleep against each other for warmth. Hask sits apart and looks at his hands, and sees something he has never seen in his life: frost on his own knuckles, white, and it does not melt. He holds them to the censer's coal. It takes a long time for the feeling to come back. He thinks of Ilka at six, her fingers like river stones between his palms. He was always the warm one. He is not sure he is any more. He finds that he is not afraid of it.`,
+      ],
+      boss: [
+        `The heart of the Ninth Root fills a cavern the size of a city square stood on end: one trunk of green glass, thick as a tower, rising out of the dark into the rock above. Brass taps are bolted into it all the way round, and at every tap a caster stands with frost to the elbows. Snow falls through the cavern from nowhere. At the great wheel at the centre stands Lieutenant Senna Kale. At the tap beside her, ice to the shoulders and lips gone blue, stands Ilka.`,
+        `"Brother Hask," says Kale. "The Marshal sent you. Of course she did." She does not take her hands off the wheel. "You held a door so forty casters wouldn't burn. I am holding this one so forty million people don't starve. Tell me the difference." "You're asking them to freeze in it," Hask says. "I'm asking," says Kale. "They're answering. Your sister answered first."`,
+        `"I owe them, Hask," Ilka says. Her voice is thin as a wire. "They took the lantern off Mother's door. Somebody has to pay that back." "It was my lantern," says Hask. "I ran from it. It's mine to pay." Ilka almost laughs. "You always did think everything was yours to carry."`,
+        `"Then you'll have to come and take it off her," Kale says, and lifts one hand from the wheel, and the snow begins to fall harder, white and blinding, the way the Dominion's casters say it fell on the Rimeglass a hundred years ago, before anything there died. Rimefall. Hask puts up his hands.`,
+      ],
+      victory: [
+        `Kale goes down against the great wheel with her hands still frozen to it, and her rimeguard let go of their taps one by one and sink to their knees in the snow. The deep taps are half open. The wheel is still turning, a finger's width at a time, and Ilka is still at her tap beside it, ice to the throat now, and cannot let go. It is drinking her. It will not stop until it has finished.`,
+        `Someone warm has to take the wheel and turn it shut. Hask knows it before he has finished looking. He puts his hands over his sister's on the brass, and the warmth goes out of him into the ice like water out of a cracked jug. The fire never took anything from him. The cold does. It climbs into his fingers, and then his wrists, and it hurts more than anything has ever hurt him, and he lets it. He turns the wheel. It fights him. He turns it anyway, one notch, and another, every inch harder than the last, until the deep taps groan shut and the heart of the Ninth Root goes quiet, and Ilka's hands come free of the brass. His do not, for a long moment. When he pulls them away he leaves skin on the iron.`,
+        `Kale watches him from the floor, frozen to the knees. "You could have opened them," she says. "Or burned it. Or let her go and carried me out." "I'm carrying you out," says Hask, and does, over one shoulder, with his sister holding him up on the other side. The root-wardens of the Ninth come out of the dark behind them to keep the heart, which is theirs, and always was. He leaves it to the people who can hear it. He has only ever been any good at holding things.`,
+        `The surgeons in the Citadel take three fingers from his right hand and two from his left. He will never make a fist again. The hands that killed Aldo Fenn are gone, at last, and what is left of them shakes in the cold. The fire refused him twice. The ice took what he owed, and he finds, to his surprise, that it was a fair price, and the first thing he has ever paid in full. He sends a letter to Wilma Fenn in Thrumhollow, with what money he can spare; Ilka writes it for him, because he cannot hold the pen.`,
+        `Lantern Row still has its ring. Hask still stands in the middle of it every evening, in a coat now, and teaches the boys who owe to keep their chin down and their right hand up. He shows them with what he has. Nobody fights for a lantern while he is there. They say on Lantern Row that the Unburnt is the only man in Vaskor who walked into fire twice and came out whole, and into ice once and did not, and that he is happier for the second.`,
+        `On the seventh day of every week he climbs to the draw-chambers. Ilka holds his hands. They are both cold now. She holds them anyway.`,
+      ],
+      defeat: [
+        `The snow comes down so thick he cannot see his own fists, and the rimeguard drive him back up the stair with frost in his beard and his knuckles white. Below him the great wheel is still turning. He can hear it over the wind, a notch at a time, and somewhere under it, his sister, not singing. He lies on the stone until the feeling comes back into his hands, slowly, more slowly than it ever has. "Twelve years late, once," he says, through his teeth. "Not twice." He gets up, and goes back to the top of the stair.`,
+      ],
+    },
   },
 };

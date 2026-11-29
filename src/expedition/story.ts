@@ -50,5 +50,5 @@ export interface HeroStory {
   hero: string;
   /** One or two sentences on the hero pick: what the quest is. */
   quest: string;
-  chapters: Record<'thrumhollow' | 'rimeglass' | 'vaskor', Chapter>;
+  chapters: Record<'thrumhollow' | 'rimeglass' | 'vaskor' | 'underroot', Chapter>;
 }

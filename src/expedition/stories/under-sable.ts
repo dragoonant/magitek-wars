@@ -299,5 +299,130 @@ export const STORY: HeroStory = {
         `The Citadel threw them back into the runs, and the runs very nearly kept them. Corva came up the grate on Lantern Row with the glass-wire still in its case and the crew strung out behind her, bleeding, counting off in whispers. Jory was on the step with the tin. He didn't ask. She sat down beside him under the green lantern and watched the Great Crystal's light leak from the cracks of the Citadel, as it had every night of her life. It was still there. So was she. The culverts would be there tomorrow.`,
       ],
     },
+
+    // ---------------------------------------------------------------- chapter four
+    underroot: {
+      title: `Chapter Four: The Last Run`,
+      intro: [
+        `The cut healed, as the Marshal had said it would. That was the trouble. All that autumn the Great Crystal drank harder to close the wound Corva had made in it, and the hum under the ring city rose half a note, and the Greying crept three villages nearer the caldera before the frost. Jory's wrists glowed brighter on the nights the hum ran high. He said it didn't hurt. She stopped asking.`,
+        `The Citadel never said a word about the theft. Corrow's report called it a fault in the stone, settling, and the Citadel was glad to agree; the provost's bounty was quietly withdrawn and nobody came down Lantern Row with a warrant. The runs were Corva's. Her runners ran for pay and came home. For the first time in six years she slept through whole nights, and woke feeling as if she had stolen them.`,
+        `Then, three nights before midwinter, Lieutenant Senna Kale's casters came down Lantern Row without a sound and took eleven runners from their beds. Pim was one of them. They left a note on Corva's door, held by a pin of ice that had not melted by morning. Your runs. Your runners. I need guides to the heart of the Ninth Root, and something only you carry. I will return what I don't use. S. Kale.`,
+        `The heart of the Ninth Root lay at the bottom of the drained galleries, far below the Crystal, where the old engineers had driven the deep taps and sealed them. Kale had gone down with her last loyal casters and every holdout the settlement had left with nothing, to open them. She wanted the glass-wire, the only thing in Ardenmoor that could cut those seals. Corva took the lead case out from under her floorboards. Jory was already lacing his boots, and this time she did not tell him to stay. She put a scrip in his hand, the way she paid everyone now. "You run for pay," she said, "and you come back."`,
+      ],
+      battles: {
+        a: [
+          `The holdouts held the first gallery: draw-house overseers whose tenders had walked out the day Corva burned the Lantern Row notes, and provost's men turned off when the Citadel decided the theft had never happened. Kale had promised them their old city back. Every one of them knew whose fault it was they had lost it. They had been hoping for months that the Queen of the Runs would come down a hole where nobody could see.`,
+        ],
+        c: [
+          `Sedgekin root-wardens of the Ninth stood across the green glass gallery with their palms flat to the walls, listening. They had felt the wound in the Crystal as a wound in the root, and they had felt the cold thing that made it. Their eyes went straight to the lead case under Corva's coat. They did not want the wire, the eldest said quietly. They wanted the hand that had held it.`,
+        ],
+        e: [
+          `The Choir of the Deep Fire had come down to burn the heart before anyone else could drink it, ash-veiled penitents and Sedgekin mourners together, singing. They had found two of Kale's pressed runners wandering lost in the dark and set them to carrying the oil. Corva knew both of them by name. Neither had run for a debt in months. She was not leaving them to carry anybody's fire.`,
+        ],
+        g: [
+          `The frost-gallery was white from floor to roof, and Kale's rimeguard held it: caster officers with their veins burning teal, and Gale Exchange gunners muffled in furs behind them. Behind the casters, roped in a line with frost on their eyelashes, stood six of the Lantern Row runners. Corva counted them twice. Pim was not among them. That meant Kale had kept him close.`,
+        ],
+        i: [
+          `Where the galleries opened onto a drowned seam, a Gale Exchange salvage barge lay at anchor in the black water, Free Gauge hands at its pumps, stripping brass out of the engineers' old workings. Two of Corva's runners were chained at its oars. The holdouts had sold them to the barge master for passage, the way you would sell a pair of mules. He had a bill of sale. Corva had no intention of reading it.`,
+        ],
+        k: [
+          `A strider stood up out of the drowned seam, streaming black water, rusted to the knees, with Blackwick scavengers working its levers from a cab they had lived in for years. It had fallen down here when the engineers drove the taps, and Kale's holdouts had paid crystal to make it walk again. It stood between Corva and the last stair, swinging its searchlight over the water like a man feeling for a lost coin.`,
+        ],
+        m: [
+          `Free Gauge sappers were packing powder into the rock above the heart, with Ashen Choir fire-handlers to keep the fuses lit: Kale's answer if the wire never came. Corva knew powder. A charge that size would not cut the seals. It would crack the heart like a dropped plate, and every runner Kale had pressed was standing within fifty feet of it.`,
+        ],
+      },
+      events: {
+        b: {
+          title: `Haskett's Lift`,
+          text: [
+            `Saul Haskett found her at the gallery mouth, as if by accident, smoking and pleased with himself. He had heard about the note on her door. Everyone had. He also knew, he said, of a way down that nobody else remembered: the old engineers' lift, a cage on a chain that dropped straight through four hundred feet of rock to the drowned seam. It would save her two days in the galleries. Two days was a long time for eleven runners in Kale's frost.`,
+            `His price was not scrip. He wanted a share of the runs: a tenth of every cargo through the Lampwell's tunnels for as long as he lived. Corva knew exactly what Haskett would do with a tenth. He would lend it out. By spring there would be notes again on Lantern Row, and lanterns on doors she had stood on a ladder to take down.`,
+            `Jory watched her with his hands in his pockets. Two days. Eleven runners. One rival who had never in his life lost quietly.`,
+          ],
+          choices: [
+            {
+              label: `Give Haskett his tenth`,
+              outcomes: [{ kind: 'card', id: 'under-syndicatebroker' }, { kind: 'crystal', n: -2 }],
+              after: [
+                `They shook on it in the dark, and Haskett worked the cage himself, and it dropped them through the rock so fast their ears bled. Two days saved. He came down with them, to keep an eye on his investment. Corva watched him all the way and knew she would be paying for this in the spring, one lantern at a time.`,
+              ],
+            },
+            {
+              label: `Buy the lift outright in scrip`,
+              outcomes: [{ kind: 'scrip', n: -25 }, { kind: 'xp', n: 10 }],
+              after: [
+                `She paid him for the lift in coin, more than it was worth and less than he wanted, and he took it because Haskett never turned money down. The cage dropped them to the seam with a scream of chain. He shouted down after them that she had been robbed. She probably had. For once in her life, she minded less than she expected.`,
+              ],
+            },
+            {
+              label: `Take the long way down`,
+              outcomes: [{ kind: 'xp', n: 20 }, { kind: 'crystal', n: -3 }],
+              after: [
+                `"No," she said, and Haskett laughed and wished her a long walk. It was two days in the dark galleries, sleeping in turns, frost growing thicker on the walls the deeper they went. Jory's hands went numb on the second night and she held them inside her coat. They went down slowly, and nobody owed Haskett a thing.`,
+              ],
+            },
+          ],
+        },
+        l: {
+          title: `Left in the Ice`,
+          text: [
+            `Two of them were still alive. Kale had left them in a side gallery where the frost was thinnest, wrapped in caster greatcoats, with a lamp: Tibby Marsh, fifteen, and old Crane, who had run for Corva's father before her. Used and returned, as the note had promised, except that nobody had come to return them. Tibby could not feel her feet. Crane's lips were blue, and he kept apologising for slowing her down.`,
+            `Corva did the sum. Carrying them would cost hours and hands. Sending them up would cost two runners to carry them. Leaving them here, with the lamp, meant a promise to come back, and she had seen what this place did to promises. Down here, a promise froze as fast as a runner did.`,
+            `Crane looked at the lead case under her coat and said what she was thinking. "Go on, Lusk. Pim's further down."`,
+          ],
+          choices: [
+            {
+              label: `Carry them with us`,
+              outcomes: [{ kind: 'card', id: 'under-fuserunner' }, { kind: 'crystal', n: -3 }],
+              after: [
+                `Jory took Tibby on his back and Corva took Crane, and they went on slower than she could stand. By the next bend Tibby could feel her feet, and by the one after she was running point, furious at having been carried. Crane only said thank you, over and over, until Corva told him to save his breath for the stairs.`,
+              ],
+            },
+            {
+              label: `Send two runners up with them`,
+              outcomes: [{ kind: 'remove' }, { kind: 'xp', n: 15 }],
+              after: [
+                `She sent two of her steadiest back up the galleries with Tibby and Crane between them, and the crew was smaller for the rest of the way down. It was the right sum. She hated it. She counted the ones who were left at every turn, out loud, and this time nobody asked her to stop.`,
+              ],
+            },
+            {
+              label: `Leave them a lamp and come back`,
+              outcomes: [{ kind: 'order', id: 'second-wind' }, { kind: 'xp', n: 10 }],
+              after: [
+                `She gave them her own lamp, a full flask and every coat the crew could spare, and lit a wick and set it burning on the ledge beside them. "That's mine," she told Tibby. "I'll want it back." It was the first time in her life she had left somebody with a promise instead of a stub.`,
+              ],
+            },
+          ],
+        },
+      },
+      camp: [
+        `They rested on a shelf above the black water, so close to the heart now that the glass walls pulsed slow and green, and the wire in its case sang one thin note that never stopped. Jory sat with the tin open on his knee. Eight stubs, and the space beside them where a ninth would go.`,
+        `"You leave it empty on purpose," he said.`,
+        `"I leave it empty because nobody's in it."`,
+        `"You're keeping it for somebody."`,
+        `Corva took the tin from him and shut it. "I'm keeping it for nobody. That's the point. If I ever have to put someone in there, Jory, I want it to cost me something. I want it to cost me the lot."`,
+      ],
+      boss: [
+        `The heart of the Ninth Root was a knot of green glass as big as a chapel, grown round on itself like a clenched fist, lit from inside by a light so slow it looked like breathing. The old engineers' brass taps ringed it, each one sealed in lead and heart crystal. Frost had crept across half its face. Lieutenant Senna Kale stood at the largest tap, pale as a candle, and at her feet, asleep against the glass in a caster's greatcoat with frost in his hair, lay Pim.`,
+        `"Lusk," Kale said. "You brought it. Good." She held out a gloved hand. "The seals are heart crystal. Powder would crack the root, and my frost only makes them brittle. Your wire cuts them clean. Give it to me, and every runner I took walks home tonight. You have my word, and I keep it."`,
+        `"You killed five of mine at the culverts."`,
+        `"Lew. Wat Farrow. Bel. Dunny. A small one called Sim." Kale gave the names without hesitating. "Every caster keeps a list, Lusk. It's the only warm thing we carry." She looked up at the heart. "You cut the Crystal, and a hundred villages paid for its healing. The Citadel called it settling and went back to sleep. Open these taps and the Crystal drinks full, and forty million people eat. That's my list."`,
+        `"And the root dies in ten years."`,
+        `"Then it dies feeding them. Roots are meant to be drunk. People aren't meant to starve." Kale drew her hand back, and the air around her went white. "I'll take the wire, then. I'd rather you lived."`,
+      ],
+      victory: [
+        `Kale did not stop when she fell. She crawled to the largest tap, laid both bare hands flat on its seal, and poured every scrap of cold she had left into it at once, the way a caster only can once. Rimefall, they call it. The lead went white, then glassy, and the seal began to craze. Frost raced over Kale's wrists, her sleeves, her face, fixing her to the heart like a moth in ice.`,
+        `Corva had the wire out before she had decided anything. She cut along the grain, the pale green line, the way the Marshal had shown her, and the frost came away from the heart in one sheet with the Lieutenant inside it. Corva dragged her clear, wrapped her in Pim's greatcoat and held her until her lips went from white to blue, which was better. Kale opened her eyes and looked at her as if she were a sum that would not come out. "Why?"`,
+        `"Nobody gets my ninth space," said Corva. "Not even you."`,
+        `Then she turned to the heart. She could open the taps; the wire was in her hand and the seals were crazed. She could leave it as it was, drinking slowly and dying slowly under a Crystal that would never stop being thirsty. She was a thief, so she did what thieves do. Low down, where the light was strongest, she found the green line again and cut along it, gently, for an hour, until a piece of the heart's living core came free into her palms: the size of a hen's egg, warm, faintly pulsing. Something that could still grow.`,
+        `Then she walked to the edge of the black water and threw the glass-wire into it, coil and case and all, and watched it sink glittering into four hundred feet of drowned seam. It was the only key in Ardenmoor that could open the deep taps. Nobody would open them now. She had stolen that too.`,
+        `They came up the runs with every runner Kale had taken who was still breathing, picking up every lamp Corva had left burning on the way, and Kale herself on a door between Jory and Nessa Dace, and nobody new in the tin. Then Corva made the longest run of her life: out of the Lampwell and across the Greying in midwinter, with the cutting wrapped in Tank's old scarf against her heart, to the marsh at Sedgemere where the roots break the surface and still glow. The root-wardens took it from her in their bark-skinned hands as if it were a child. Whether it would take, they said, they would know in a hundred years.`,
+        `The Lampwell calls her the Queen of the Runs, and these days she answers to it. Her runners carry crystal and cargo and sometimes, in lead-lined cases, cuttings of live root out of places where the roots are dying, to anywhere that will plant them. Nobody runs for a debt. Everybody comes back. In her coat, over her heart, she still keeps the tin: eight stubs, and beside them the ninth space, still empty, and she means to keep it that way.`,
+      ],
+      defeat: [
+        `The heart threw them back up the galleries in the dark, frost-bitten and counting. Corva came out of the runs on Lantern Row with the lead case still under her coat and the crew strung out behind her, every one of them breathing, barely, and Pim still somewhere below with Kale, in a cold that did not care whose he was. She did not sit on the step this time. She sat at her table with the tin open and the empty space staring up at her, and planned the next way in. Kale had said she would return what she didn't use. Corva had no intention of waiting to learn what that meant.`,
+      ],
+    },
   },
 };

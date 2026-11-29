@@ -261,14 +261,133 @@ export const STORY: HeroStory = {
         `"I know," said Ulla, and the ground beneath them both began to stir.`,
       ],
       victory: [
-        `Corrow went down among her broken striders, alive, the ledger still clutched to her chest, and Ulla passed her and went down the root-shaft alone. At the foot of the glass stair, lit from above by the Crystal's glow, lay the heart of the Ninth Root, the colour of old bone, cracked through in a hundred places and still, faintly, singing.`,
+        `Corrow went down among her broken striders, alive, the ledger still clutched to her chest, and Ulla passed her and went down the root-shaft alone. At the foot of the glass stair, lit from above by the Crystal's glow, lay the crown of the Ninth Root, where it rose to meet the Crystal, the colour of old bone, cracked through in a hundred places and still, faintly, singing.`,
         `Ulla laid her palm on it, and the Ninth said her girl-name, and then it said the thing it had been trying to say all winter, the thing under come down. It was not save me. It was not avenge me. In the old tongue of the mere, as near as words can carry it, it said: you came back. I did not want to die without anyone hearing.`,
         `She sat down on the glass. Nobody can save a root; she had known that since Sedgemere. But somebody can see it through, and a root's dying, like its song, is slow, if it is let be slow. So Ulla sang to it the way her mother had taught her, slower than slow, and the Ninth listened, and one by one it began to close the deep ways where the Crystal drank. High above, in a hundred streets of Vaskor, the lamps dimmed and did not go out.`,
         `Corrow found her there at dusk, limping, and Ulla gave her the brass rule. "Your people measured this root once to see what it could give. Measure it again, and take no more than it refills. You will be cold some winters. You will not starve." The Marshal turned the rule over for a long time. Then she opened her ledger to a clean page and wrote something in it that was not the name of a burned town: terms, and a date, and the Speaker's name.`,
-        `Ulla did not go home to Sedgemere. The families of the nine-spoked wheel came down to sit with her, and later the marsh Speakers learned the way down too. Over the years the glass crept slowly up her bark, and she let it. In Vaskor, every evening at lamp-lighting, a low hum rises up through the paving stones and the people stop for a moment to listen. Children who never saw a mere call it the Voice of the Root. Ulla kept her promise. She came back, and she stayed.`,
+        `Ulla did not go home to Sedgemere. She stayed by the root, and the families of the nine-spoked wheel came down to sit with her, and word went north to the marsh Speakers. Through the last of the autumn the glass began to creep up her bark, and she let it. In Vaskor, every evening at lamp-lighting, a low hum came up through the paving stones, and the people stopped for a moment to listen. By the first frost, children who had never seen a mere were calling it the Voice of the Root. Ulla had kept her promise. She had come back, and she stayed.`,
       ],
       defeat: [
         `The striders drove her back up the shaft and out through the gates, and the Marshal's casters followed her a day into the Greying before they let her go. Ulla sat down at last under the dead oak and listened. The Ninth was still calling. It said her name more slowly now, with longer silences between, the way an old voice does near the end. It had waited three hundred years for her; it could wait one more season, she thought, but not many. She got up, leaning hard on her staff, and turned back toward the caldera.`,
+      ],
+    },
+    underroot: {
+      title: `Chapter Four: The Deep Taps`,
+      intro: [
+        `Ulla had sat by the Ninth Root since autumn, and the city above her had paid for it. Under the Speaker's terms the Great Crystal drank only what the root refilled, and Vaskor learned what that meant a street at a time: lamps turned down to a blue thread, grain trains running two days in three, furnace-halls cold by midnight, frost on the inside of tenement windows. The Marshal kept the measure with the brass rule and read the new page in her ledger each night beside the old ones. Not everyone above was reading with her. Ulla could hear their anger coming down through the stone, the way she had once heard pumps.`,
+        `Three nights after the first hard frost, the root screamed, and not where she sat. What Ulla had sat beside all autumn was only the Ninth's crown, the place where it rose to meet the Crystal. Its heart, the taproot, went down much further, into galleries the surveyors had drained when they emptied the mere, places no Speaker had ever seen. Someone down there had driven open the deep taps the terms had sealed. She knew the cold of it at once. Lieutenant Senna Kale had refused the terms, and she had taken the last loyal casters, and everyone the settlement had left with nothing, down to the heart, to open the old draw by her own hand.`,
+        `Ulla had not stood since autumn. The glass had reached her knees, and when she rose it cracked and fell from her bark like old ice. She had promised to see the root through. She had not thought that would mean going further down. She took up her staff, and went.`,
+      ],
+      battles: {
+        a: [
+          `The stair below the crown was held by undercity holdouts: Blackwick drawhouse men whose trade in bled crystal had died with the terms, and Dominion pipe-engineers turned out of their posts, with nothing left but the keys to the galleries and Kale's promise of the old draw. "It's not personal, Speaker," their foreman said. "You took our living." She had heard that before, at Thrumhollow. It had been true there too.`,
+        ],
+        c: [
+          `Root-wardens of the Ninth barred the second stair, with the nine-spoked wheel on their sleeves. Some of her clan's families had sat with her all autumn. These had not. For twelve generations they had tended the taps; under the terms the taps were sealed and their rations cut, and Kale had promised them their work back. "You sat with it one season," their eldest said. "We have kept it since before the city had a wall."`,
+        ],
+        e: [
+          `The Choir of the Deep Fire had followed the opened taps down: Ashen Choir zealots, and Sedgekin from grey meres who had taken the white veil, carrying pitch and lamp-oil. While the deep taps stood open, fire poured into the pipes would run straight to the heart. They meant to end the debt at its root. Long before she reached the city, Ulla had sworn to herself that no one would end the Ninth but the Ninth. She had meant it.`,
+        ],
+        g: [
+          `The galleries turned white. Kale's rimeguard stood across the way in a hall of frost, her own casters, breathing straight from the opened taps, their veins lit so bright the walls shone teal. Ulla had heard the root in casters' blood before, faint and frightened. Here it was louder, because it was nearer, and it was not frightened any more. It was begging.`,
+        ],
+        i: [
+          `In the flooded lower galleries a Gale salvage barge was working the black water, Exchange salvors and Free Gauge hands hauling up casks of bled sap from the opened taps to sell in the freezing city at famine prices. Captain Quill had told her on the salt that she meant to be paid before it was all done. Her guild was keeping its word. They poled across Ulla's way and levelled their guns, because a Speaker who closes taps is bad for business.`,
+        ],
+        k: [
+          `Something walked in the drowned galleries. When the lower levels flooded in the Marshal's first year of command, a strider had gone into the water and never come out; the Blackwick had raised it, rotted and weed-hung, and re-fired its furnace on raw sap straight from the taps. Every step it took drank from the Ninth. The drowned strider came up out of the black water toward her, streaming, and Ulla called her beasts.`,
+        ],
+        m: [
+          `Free Gauge sappers were packing the gallery roof above the taproot with charges, Ashen Choir penitents carrying the powder, and among them Thrumhollow men who had learned their blasting in the seam she drowned. Bring the roof down, they said, and the Crystal is cut off from the root forever; let the Dominion starve the way the north was meant to. It would bury the heart. Ulla stepped into their lamplight.`,
+        ],
+      },
+      events: {
+        b: {
+          title: `The Foundling Ward`,
+          text: [
+            `Halfway down the first stair a side gallery opened into warmth, or what had been warmth. The pipes that carried heat from the taps up to the city ran through it, and someone had made a ward of it: a hundred cots in rows, and the foundlings of the ring city asleep in them in their coats. A Dominion nurse named Hester Lusby met Ulla at the door with a lamp. She had read the terms. She did not argue with them. She only showed the Speaker the pipes, which had been warm through every winter of the city's life and were now barely warm to the hand, and the three small shapes under sheets at the end of the row.`,
+            `There was a valve in the wall, a little one, iron, painted red. A quarter-turn would send the heat of Kale's opened taps through these pipes and no further. The taps were already open; it would cost the root very little more. That was what everyone who ever opened a tap had said. The nurse did not ask. She only looked at the valve, and then at Ulla.`,
+          ],
+          choices: [
+            {
+              label: `Turn the ward's valve a quarter`,
+              outcomes: [{ kind: 'order', id: 'field-surgeons' }, { kind: 'crystal', n: -2 }],
+              after: [
+                `Ulla turned it. The pipes ticked and warmed under her palm, and she felt the root give the heat as it gave everything, without complaint. Hester Lusby wept quietly into her sleeve, then went round the cots tucking blankets. Ulla went on down with her first broken term behind her, and could not wish it unbroken.`,
+              ],
+            },
+            {
+              label: `Hold to the measure`,
+              outcomes: [{ kind: 'xp', n: 20 }],
+              after: [
+                `"If I turn this one, I must turn the next," Ulla said, "and the next after that, and that is what Kale is doing below us." The nurse nodded as though she had expected it, which was worse than anger. Ulla left her the only thing she had: a promise to close the deep taps and come back. She meant to keep it.`,
+              ],
+            },
+            {
+              label: `Warm the pipes from my own body`,
+              outcomes: [{ kind: 'crystal', n: -3 }, { kind: 'order', id: 'second-wind' }],
+              after: [
+                `She laid her bark against the pipes and sang, not to the root but to the iron, giving it the warmth three hundred years had stored in her. It was not much. It was enough for one night. In the morning frost had formed on her own skin, and she understood a little better what Kale paid every day.`,
+              ],
+            },
+          ],
+        },
+        l: {
+          title: `Kesh Comes Down`,
+          text: [
+            `Near the bottom of the drained galleries a lamp came up the stair toward her, carried by a tall young Sedgekin with peat still on his boots. Kesh Low-Water of the Reedmouth clan had walked from Sedgemere when the marsh Speakers felt the deep taps open; every root in Ardenmoor had flinched at it, he said, even theirs. He had been small enough to sit in her lap when she taught him to listen. Now he looked at the glass on her knees and wrists, and his face did what faces do at a sickbed.`,
+            `He had come to bring her home. The Speakers' circle wanted her back in the reeds, where the glass would stop if she let it. Failing that, he would sing beside her at the heart, since two Speakers might do what one could not. Failing that, he would go home with whatever she gave him to carry. He was frightened and trying not to be, and he had her own trick of keeping very still while he waited.`,
+          ],
+          choices: [
+            {
+              label: `Let Kesh sing beside me`,
+              outcomes: [{ kind: 'card', id: 'coil-spore-herald' }, { kind: 'crystal', n: -2 }],
+              after: [
+                `Kesh fell in beside her without a word. His voice was young and too quick, and the root heard it and quickened a little, the way an old animal will for a calf. The Speakers' circle at Sedgemere would sit one short this winter. Ulla knew what that would cost the meres, and took him anyway.`,
+              ],
+            },
+            {
+              label: `Send him home to sing for the meres`,
+              outcomes: [{ kind: 'crystal', n: 3 }, { kind: 'xp', n: 10 }],
+              after: [
+                `"The meres need a Speaker who will be there in spring," she said. "Go home and be one." He argued, and lost, as he always had. She watched his lamp climb away up the stair until it was a spark, and then nothing, and she felt steadier for having sent someone back toward the light.`,
+              ],
+            },
+            {
+              label: `Give him my staff and my name`,
+              outcomes: [{ kind: 'remove' }, { kind: 'xp', n: 20 }],
+              after: [
+                `She put her staff in his hands. "When I am done, you are Speaker of the Ninth," she said, "whatever is left of it." Kesh held the staff as if it might break. She sent the steadiest of her beasts up with him to see him safe, and went on down with nothing in her hands at all.`,
+              ],
+            },
+          ],
+        },
+      },
+      camp: [
+        `Ulla rested in the last dry gallery above the heart, where the stone still showed the waterline of the mere, a dark band at the height of a girl's shoulder. She had waded here once, after herons. She put her palm on the band and sat a long time, listening to the taproot below, slower than she had ever heard it. Under its slowness, very faint, was a note she did not know: small, green and stubborn, like a seed turning over in the dark. She did not let herself hope. She listened.`,
+      ],
+      boss: [
+        `The heart of the Ninth lay in a cavern of frost: a column of bone-pale glass as broad as a tower, going down into the dark, with nine brass tap-wheels driven into it like nails. Four stood open. Their pipes ran up into the rock, and the sap went with them. Lieutenant Senna Kale had both hands on the fifth, and the frost had climbed her sleeves to the shoulder.`,
+        `"Speaker," she said, without turning. "I wondered when you would stand up."`,
+        `"You have opened the deep taps."`,
+        `"Four of nine. The Citadel signed your terms because it was frightened. I am not frightened. I have the grain figures. Your measure gives forty million people a hungry winter, not a cold one, and another after it." Now she turned. Her lips were blue. "I have not been warm in nine years. I breathe this root every day so the line holds. I will breathe it until I freeze, if that is the price."`,
+        `"I have heard the root in your casters' veins. It is frightened."`,
+        `"So was I. It changes nothing."`,
+        `"It is eleven years, Lieutenant. Then nothing at all."`,
+        `"Eleven harvests. In eleven years somebody cleverer than either of us finds the next answer. You would leave them nothing to find it with." Kale's eyes went to the glass on Ulla's knees. "It was yours once. You sold it. The Marshal wrote your name in her ledger."`,
+        `"Yes," said Ulla. "So it is mine to answer for."`,
+        `The frost came off the walls toward her like a tide.`,
+      ],
+      victory: [
+        `Kale went down at the foot of the fifth tap with her hand still on the wheel, frost locking her fingers to it. Her casters lay where they had fallen, breathing white. Ulla walked past them to the heart, laid both palms on the glass, and the Ninth said her name.`,
+        `Then she heard it plainly, the note she had heard in the gallery above. In the very centre of the taproot, under all that dying, something was green. A seed-knot. A root makes one only once, at the very end, and only if it is let die slowly enough. The Ninth had begun it in the autumn, when she sat down and sang. It needed time, and Kale's taps were drinking the time.`,
+        `Close the taps, and the city would go hungry this winter, as Kale said, and the seed would have its years. Open the rest, and the city would eat, and the seed would be drunk with everything else. Or the root could be paid from somewhere else.`,
+        `Ulla had three hundred years in her. A Speaker's life is a root's song held in a body, a little gathered every year. She closed the four taps one by one, and the frost on the wheels burned her hands. Then she sat down against the heart, the way she had sat at the mere's edge as a girl, and let the glass have the rest of her. She gave the Ninth her years. Enough for one hungry winter to become only a cold one. Enough for a seed to finish.`,
+        `Kale woke to warmth. She had not felt it in nine years. It came up through her frozen fingers on the wheel, out of the shape leaning on the root that was no longer quite an old woman, but grey bark and teal glass, still faintly singing. The Lieutenant looked at it a long time. Then she took her hand off the fifth tap and did not put it back.`,
+        `The hum at lamp-lighting changed that winter. People in the ring city said it had gone lower and warmer, like a voice when the speaker is very close. The lamps burned blue, but they burned. In spring the families of the nine-spoked wheel found the seed-knot broken open, and a root-tip the green of deep water pushing down through the gallery floor toward the old waterline of the mere: the first new root in Ardenmoor in living memory. The marsh Speakers came down from Sedgemere to hear it, and heard their teacher in the hum. On the mere, long ago, Ulla had been the only speaker who would answer. She had answered again, and this time nobody paid her for it.`,
+      ],
+      defeat: [
+        `Kale's rimeguard drove Ulla back up the stair to the crown, and the frost followed her and lay on the glass where she had sat all autumn. She sat there again, because she could not stand any longer. Below her the deep taps drank, and the Ninth's slow heart slowed further. But under it, as she listened, the small green note had not stopped. Something down there was still trying. Ulla waited until her knees would hold her, and then she stood, shedding glass like old ice, and started down again.`,
       ],
     },
   },

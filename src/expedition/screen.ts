@@ -586,35 +586,37 @@ export class ExpeditionScreen {
       y += 1;
     }
     // expeditions
-    drawText(g, 'CHOOSE AN EXPEDITION', 214, 12, { color: 'brassGlint', face: 'display', scale: 1.3, shadow: 'ink' });
+    drawText(g, 'CHOOSE AN EXPEDITION', 214, 9, { color: 'brassGlint', face: 'display', scale: 1.15, shadow: 'ink' });
     EXPEDITIONS.forEach((e, i) => {
-      const ex = 212, ey = 34 + i * 128, ew = 292, eh = 120;
+      // four expeditions in one column: compact panels (PLAN D42)
+      const ex = 212, ey = 28 + i * 98, ew = 292, eh = 92;
       const open = unlocked(this.profile, e.id);
       const id = open ? `expedition|${e.id}` : `locked|${i}`;
       const on = this.hover === id && open;
       const hard = this.hardPick.has(e.id) && hardOpen(this.profile, e.id);
       panel(g, ex, ey, ew, eh, { tone: on ? 'light' : open ? 'glass' : 'dark', glow: on ? (hard ? 'ember' : 'brassGlint') : undefined, studs: false });
       const chap = chapterOf(h.id, e.id).title;
-      drawText(g, fitText(chap.toUpperCase(), ew - 80, 1, 'display'), ex + 10, ey + 8, { color: open ? 'brassGlint' : 'iron', face: 'display' });
-      drawText(g, stars(e.stars), ex + ew - 10 - textWidth(stars(e.stars), 1, 'bold'), ey + 9, { color: open ? 'emberGlow' : 'iron', face: 'bold' });
-      drawText(g, e.name, ex + 10, ey + 21, { color: open ? 'brassLight' : 'iron', face: 'bold', scale: 0.95 });
-      wrapPx(e.blurb, ew - 20, 0.95).slice(0, 2).forEach((l, j) => drawText(g, l, ex + 10, ey + 34 + j * 10, { color: open ? 'steamWhite' : 'iron', scale: 0.95 }));
+      drawText(g, fitText(chap.toUpperCase(), ew - 70, 0.95, 'display'), ex + 9, ey + 7, { color: open ? 'brassGlint' : 'iron', face: 'display', scale: 0.95 });
+      drawText(g, stars(e.stars), ex + ew - 9 - textWidth(stars(e.stars), 0.95, 'bold'), ey + 8, { color: open ? 'emberGlow' : 'iron', face: 'bold', scale: 0.95 });
+      drawText(g, fitText(e.name, ew - 18, 0.95, 'bold'), ex + 9, ey + 20, { color: open ? 'brassLight' : 'iron', face: 'bold', scale: 0.95 });
+      drawText(g, fitText(e.blurb, ew - 18, 0.88), ex + 9, ey + 32, { color: open ? 'steamWhite' : 'iron', scale: 0.88 });
       const boss = e.stops.find((s) => s.kind === 'boss')!.foe!;
-      drawText(g, fitText(`${e.stops.length} stops, boss ${bossName(h.faction, boss)}.`, ew - 20, 0.9), ex + 10, ey + 56, { color: open ? 'steam' : 'iron', scale: 0.9 });
+      drawText(g, fitText(`${e.stops.length} stops, boss ${bossName(h.faction, boss)}.`, ew - 18, 0.88), ex + 9, ey + 44, { color: open ? 'steam' : 'iron', scale: 0.88 });
       const mine = this.profile.heroWon[h.id]?.includes(e.id);
       const mineHard = this.profile.hardWon[h.id]?.includes(e.id);
-      if (!open) drawText(g, `Win ${EXPEDITIONS[i - 1].name} with any hero to open it.`, ex + 10, ey + 70, { color: 'ironLight', face: 'bold' });
-      else drawText(g, fitText(mine ? `Won${mineHard ? ' on Hard too' : ''}. ${mineHard ? '' : 'A first Hard win earns a rare relic.'}` : 'A first win earns a relic.', ew - 20, 0.9), ex + 10, ey + 70, { color: mine ? 'crystalBright' : 'steam', scale: 0.9 });
-      if (open) drawText(g, hard ? 'SET OUT ON HARD' : 'CLICK TO SET OUT', ex + 10, ey + eh - 16, { color: on ? 'brassGlint' : hard ? 'emberGlow' : 'brassLight', face: 'display' });
+      const status = !open ? `Win ${EXPEDITIONS[i - 1].name} with any hero to open it.`
+        : hard ? `Hard: foes +${HARD.crystal} Crystal, a level smarter, +0|+1; XP x1.5.`
+        : mine ? `Won${mineHard ? ' on Hard too' : ''}.${mineHard ? '' : ' A first Hard win earns a rare relic.'}` : 'A first win earns a relic.';
+      drawText(g, fitText(status, ew - 18, 0.88, 'bold'), ex + 9, ey + 56, { color: !open ? 'ironLight' : hard ? 'emberGlow' : mine ? 'crystalBright' : 'steam', face: 'bold', scale: 0.88 });
+      if (open) drawText(g, hard ? 'SET OUT ON HARD' : 'CLICK TO SET OUT', ex + 9, ey + eh - 15, { color: on ? 'brassGlint' : hard ? 'emberGlow' : 'brassLight', face: 'display', scale: 0.95 });
       this.hots.push({ x: ex, y: ey, w: ew, h: eh, id });
       // R-E19: Hard mode, once any hero has won it
       if (open && hardOpen(this.profile, e.id)) {
         const hid = `hard|${e.id}`;
         const label = hard ? 'HARD: ON' : 'HARD: OFF';
         const bw = textWidth(label, 0.9, 'display') + 14;
-        button(g, label, ex + ew - bw - 8, ey + eh - 22, { w: bw, h: 15, state: hard ? 'danger' : this.hover === hid ? 'hot' : 'on' });
-        this.hots.push({ x: ex + ew - bw - 8, y: ey + eh - 22, w: bw, h: 15, id: hid });
-        if (hard) drawText(g, fitText(`Foes +${HARD.crystal} Crystal, a level smarter, +0|+1; XP x1.5.`, ew - bw - 30, 0.8), ex + 10, ey + 84, { color: 'emberGlow', scale: 0.8 });
+        button(g, label, ex + ew - bw - 8, ey + eh - 20, { w: bw, h: 15, state: hard ? 'danger' : this.hover === hid ? 'hot' : 'on' });
+        this.hots.push({ x: ex + ew - bw - 8, y: ey + eh - 20, w: bw, h: 15, id: hid });
       }
     });
     this.button(g, 'OTHER HEROES', 212, HH - 24, 'unchoose');

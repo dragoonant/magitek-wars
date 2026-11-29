@@ -285,5 +285,129 @@ export const STORY: HeroStory = {
         `Vaskor turns her back at its gates. Her collectors carry her down into the Lampwell, and the city above goes on burning crystal by the ton as though no book had ever been written. Teodor binds her hands and keeps the ledger dry. The towns are still on its pages, her own name is still at the front, and the Blind Shaft still runs down to the deep root, waiting for her. The Marshal will not have forgotten her face. Good. Agna Vell has never let a debt be forgotten, and she does not intend to let the Dominion forget this one.`,
       ],
     },
+
+    // ---------------------------------------------------------------- chapter four
+    underroot: {
+      title: `Chapter Four: Principal and Interest`,
+      intro: [
+        `Winter comes early to Vaskor, and colder than anyone living can remember. The Great Crystal drinks a third less than it did, and the ring city feels every weight of it: furnaces banked at night, trams running half their routes, bread a copper dearer on every street. The tithe carts go north each week under the Marshal's seal, as the decree promised, and the grey towns eat. The ring city, for the first time in two hundred years, does not eat quite so well.`,
+        `The Lampwell feels it first, as the Lampwell always does. The draw-houses on Lantern Row have closed for want of vapour to sell, and their tenders stand in doorways with nothing to tend. Ludo Carne tells the river quarter that Mother Vell sold their wages to pay the towns, and he is not entirely wrong. Agna lives in two rooms over a chandler's shop now. The hook by her door is empty. People still lower their eyes when she passes; they are no longer quite sure why.`,
+        `Then, on the longest night of the year, Gethin Fallow comes up out of the Blind Shaft with frost to his elbows and two fingers he will not keep, and tells her that Lieutenant Senna Kale has gone down. Kale and the last casters loyal to the old answer, and with them every holdout the settlement ruined: Carne's men, broken Citadel clerks, salvors, sappers and zealots. They have gone past the valve wheel, down the drained galleries to the heart of the Ninth Root itself, where the old engineers drove the deep taps and sealed them. Kale means to open them by her own hand. She has taken Teodor Pike, because he is the only man alive who carries the figures in his head.`,
+        `Agna puts on her coat. A debt that has been paid and is then unpaid is the worst kind there is. And Teodor has kept her books for thirty years. She does not intend to let anyone else close them.`,
+      ],
+      battles: {
+        a: [
+          `The holdouts hold the head of the Blind Shaft: Ludo Carne's collectors in soot-black coats, and beside them Citadel clerks and draw-house overseers in good wool gone shabby, men the settlement put out of work. Kale promised them the old city back. They have heard that Agna paid the towns with their wages, and none of them has ever had the chance to say so to her face. They mean to take it now.`,
+        ],
+        c: [
+          `Below the valve wheel the galleries narrow and turn green, and Sedgekin root-wardens of the Ninth stand across the way, bark-skinned and silent, their hands flat to the glass walls. They came down when they heard the root cry out under Kale's frost. They have also heard of the tunnel girl from Vaskor who showed the engineers this road, and they see no reason to let her walk it twice.`,
+        ],
+        e: [
+          `In a cavern lit by their own torches the Choir of the Deep Fire is singing: Ashen Choir penitents, and Sedgekin who would rather see the heart burn clean than be drunk dry. They are carrying oil down towards it, to end the drinking for good. Agna has spent a year arranging for the Dominion to pay. A burned heart pays nobody and starves everyone, and she will not stand aside for it.`,
+        ],
+        g: [
+          `The gallery ahead is white from wall to wall, frost thick as fleece, and Kale's rimeguard hold it: caster officers who would not stay above, their veins burning teal under the skin, with Gale Exchange gunners hired to cover them. Their breath does not steam. Somewhere beyond them Teodor is being made to read figures aloud. The rimeguard have orders to let nobody through, and they have never yet failed an order.`,
+        ],
+        i: [
+          `Where the drained galleries open onto a flooded seam, a Gale Exchange salvage barge is working by lamplight, Free Gauge hands at its pumps, stripping brass from the old engineers' workings and charging passage across the black water. Kale's people crossed an hour ago and paid well to make sure nobody follows. The barge master knows exactly who Agna is. He has simply decided she is worth less than his fee.`,
+        ],
+        k: [
+          `Forty-one years ago, the summer Agna led the engineers down, a strider fell through the gallery floor into the flooded seam and never came up. She heard it go. It stands in the water now, rust-red and streaming, with Blackwick scavengers who have lived in its hull for years working its levers, and Kale's holdouts have fed it crystal to make it walk. Agna has owed that wreck a look for a very long time.`,
+        ],
+        m: [
+          `Free Gauge sappers out of the northern pits are packing powder into the rock above the heart, with Ashen Choir fire-handlers to keep the fuses lit. Kale hired them at triple wages to break the seals if her frost will not. Some of their towns are pages in the Long Ledger; their share is coming, over thirty years, and they need the money this winter. Agna understands them perfectly. She cannot let them light it.`,
+        ],
+      },
+      events: {
+        b: {
+          title: `The Tenders at the Shaft`,
+          text: [
+            `The Lampwell knows where she is going before she reaches the Shaft, and forty people are waiting at its head in the cold. Draw-house tenders, mostly: men and women who breathed vapour for a living until the draw was cut and there was none left to breathe. Their spokesman is Harl Brisk, who ran the vats on Lantern Row for twenty years and paid her rent on time for every one of them. He does not shout. He asks her what they are supposed to eat.`,
+            `Kale's holdouts have been down the Row, Harl says. They promised that when the deep taps open, the draw-houses open with them, and wages come back by spring. Half the tenders went down after them. These forty stayed, because the Row has always waited to hear what Mother Vell says before it does anything, and they want to hear it now.`,
+            `Agna has a great many answers. Most of them are true. None of them is bread.`,
+          ],
+          choices: [
+            {
+              label: `Pay them a month's wages`,
+              outcomes: [{ kind: 'scrip', n: -25 }, { kind: 'card', id: 'under-leechoverseer' }],
+              after: [
+                `She pays every tender a month's wages out of what the Blackwick's tenth has brought in, and Harl Brisk counts it out to them himself. Then he buttons his coat and says he will come down with her, since he knows the old vat pipes better than any map. It is not loyalty, he tells her. It is a month's work, and he means to earn it.`,
+              ],
+            },
+            {
+              label: `Walk through them without a word`,
+              outcomes: [{ kind: 'crystal', n: -3 }, { kind: 'xp', n: 20 }],
+              after: [
+                `She walks through them, and they let her, because they always have. At the shaft-head somebody throws a lump of coal. It catches her above the eye, and she goes down the first ladder with blood on her collar. She does not look back. They have every right to throw it. She has every right to keep walking.`,
+              ],
+            },
+            {
+              label: `Sign them onto the tithe carts`,
+              outcomes: [{ kind: 'scrip', n: -10 }, { kind: 'order', id: 'quick-muster' }],
+              after: [
+                `She signs them onto the tithe carts on the spot, every one, at a carter's wage out of the Blackwick's tenth: hauling grain north to the towns their vapour once helped to grey. Harl Brisk reads the paper twice. "That's a fair bargain," he says, as though it surprises him. A dozen of them follow her down the first ladder anyway.`,
+              ],
+            },
+          ],
+        },
+        l: {
+          title: `The Engineers' Hut`,
+          text: [
+            `Beyond the flooded seam the gallery climbs into a dry chamber she remembers, and in it, untouched for forty-one years, stands the engineers' hut: a box of riveted plate with a stove, a drawing table, three bunks and a tin of biscuits gone to dust. She was nineteen and slept on the floor of this hut for a week. On the table, under a skin of crystal grit, lies the head engineer's day-book. She opens it before Teodor can stop her, except that Teodor is not here to stop her.`,
+            `Her own name is in it, as she knew it would be: Runner A. Vell, guide, paid in full. Beneath it is a line she has never seen, in a hand she half remembers. The girl says the root is thin past the second bend and will not bear a tap. Noted. Overruled by order of the Citadel; proceed.`,
+            `She had warned them. She had forgotten it, or made herself forget, in forty years of believing the Greying was her doing. It was not only hers. It was written down. Agna stands in the cold hut with the book in her hands and finds that, for once in her life, she does not know what a page is worth.`,
+          ],
+          choices: [
+            {
+              label: `Take the page as evidence`,
+              outcomes: [{ kind: 'scrip', n: 30 }, { kind: 'crystal', n: -2 }],
+              after: [
+                `She cuts the page out with her penknife and folds it into the Long Ledger. In a Dominion court it might win back half of what she paid. She is not sure she will ever show it to anyone. Some evidence is worth more kept than spent, and she has not yet decided which kind this is. It sits in the book like a stone.`,
+              ],
+            },
+            {
+              label: `Burn the day-book in the stove`,
+              outcomes: [{ kind: 'xp', n: 20 }, { kind: 'crystal', n: 2 }],
+              after: [
+                `She lights the old stove with the day-book, page by page, and warms her hands at it. She chose to pay that debt in full, warning or no warning, and she will not have it discounted now by one line in a dead man's hand. The hut is warm for the first time in forty-one years. She lets herself sit in it a minute.`,
+              ],
+            },
+            {
+              label: `Add the Citadel to the bill`,
+              outcomes: [{ kind: 'order', id: 'war-chest' }, { kind: 'xp', n: 10 }],
+              after: [
+                `She opens the Long Ledger to a fresh page and writes a new claim in her own hand: the Citadel, for an order given over a warning, with forty-one years of interest. Beneath it she copies the engineer's line word for word. It is not revenge. It is accounting. The Citadel will be surprised how much forty-one years comes to.`,
+              ],
+            },
+          ],
+        },
+      },
+      camp: [
+        `They rest on a ledge above the black water, close enough to the heart that the glass walls pulse faintly green, slow as a sleeper's breath. Her collectors lie in a row with their boots on. Agna does not sleep. She sits with the Long Ledger on her knees and turns its pages without reading them, because Teodor always read them aloud to her, and the silence where his voice should be is louder than the root.`,
+        `Her mother kept a pawnshop on the river before there was a Lampwell, and taught her one rule before any other. You may live on the interest. You never spend the principal, because once the principal is gone, so is everything after it. Agna was eight. It is strange, she thinks, how long it can take to understand the first thing you were ever taught.`,
+      ],
+      boss: [
+        `The heart of the Ninth Root fills a cavern as large as the Citadel's hall: a knot of green glass grown round on itself like a fist, lit faintly from within, ringed with the old engineers' brass taps, each sealed in lead. Frost has crept over half its face. Lieutenant Senna Kale stands at the largest tap with her bare hand on the seal, and the lead has gone white and brittle under her palm. Teodor Pike sits on a crate beside her, wrapped in a caster's greatcoat, with a slate of figures on his knees.`,
+        `"Mother Vell." Kale does not take her hand from the seal. "Your clerk has been very helpful. He reads figures beautifully."`,
+        `"He has always read them better than I do. Let him go, Lieutenant."`,
+        `"When I'm finished." Kale looks at her with pale, untroubled eyes. "You've seen his figures. Thirty years for the root. I've seen the ration rolls. Forty million people on a third less, through a winter like this one, and the next. The Dominion owed those people bread long before it owed your towns a single scrip. That is the senior debt, Mother. You paid the junior one out of it."`,
+        `Agna has never heard the case put better, and she says so. "And when the taps are open?"`,
+        `"The Crystal drinks full. The city eats for ten years."`,
+        `"And then?"`,
+        `"Then I'll be dead," says Kale, "and somebody wiser will think of something. Nobody wiser has come down here yet." Frost crawls another inch across the heart. "I'm not a debtor, Mother. I'm the bailiff. Stand aside."`,
+        `"I do not stand aside for bailiffs," says Agna Vell. "I employ them."`,
+      ],
+      victory: [
+        `Kale falls at the foot of the heart, and her cold breaks all at once. The frost on the cavern roof lets go and comes down over all of them like snow, soft and endless; rimefall, her casters call it, and lower their hands. She is not dead, but her lips are blue and the teal has gone out of her veins, and when Agna kneels beside her she is colder than the glass. The seal under her palm has held. Agna puts her own coat over her. A bailiff, like a debtor, is no use dead.`,
+        `Teodor sits down on his crate and weeps, quietly, for about a minute. Then he wipes his spectacles and asks for the ledger.`,
+        `They work at the heart for the rest of the night, the old woman and the old clerk, the slate between them and the root's slow light on the page. Agna does not open the taps, and she does not seal the heart off; those are only Kale's answer and the Choir's, in different coats. She does what she has done all her life with a debt too large to be paid at once. She writes a schedule. The valve wheel at the foot of the Blind Shaft will turn one notch a year, every year, from the third where she left it, until the Great Crystal draws no more from the heart of the Ninth Root than the root grows back. Interest, never principal. Thirty years to reach the line: thirty years for the Dominion to learn to eat without drinking its own foundations, for the towns to be paid, for the heart to stop shrinking. Teodor checks every figure twice. They come out even.`,
+        `When Kale wakes, Agna gives her the schedule, written fair, and the brass key to the valve house. "You are the bailiff," she says. "Then enforce it. If the city starves on it, come and tell me, and we will renegotiate. That is what a schedule is for." Kale reads it a long time with her blue fingers. Then she folds it inside her coat, against the skin, where a caster keeps the few warm things she carries. Kale has never broken her word. She will not break this.`,
+        `Before they climb, Agna takes a green lantern from a collector's pack, lights it, and hangs it on the largest of the brass taps. The Dominion's house owes. It will owe for thirty years. Nobody takes it down.`,
+        `She is very old now. Every year, on the night the first town went grey, she goes down the Blind Shaft with Teodor carrying the lamp, turns the wheel one notch, and writes it in the book, and every year the ladder is a little longer than it was. The Lampwell still calls her Whom Every House Owes, and it is truer now than when they started: every house in Ardenmoor owes her something it will be paying off for decades. She has arranged, at last, for them to pay it slowly enough to live.`,
+      ],
+      defeat: [
+        `The galleries give her back to the Lampwell half frozen, her collectors carrying her up the Blind Shaft's ladders one rung at a time. Below, the frost goes on spreading over the heart of the Ninth Root, and Teodor is still down there with his slate, reading figures to a woman who means to spend the principal. Agna sits by the chandler's stove with her hands in a bowl of warm water and does not let anyone see them shake. She has been refused before. She has never once in her life accepted a refusal as final.`,
+      ],
+    },
   },
 };

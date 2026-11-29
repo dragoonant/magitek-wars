@@ -278,5 +278,121 @@ export const STORY: HeroStory = {
         `The frost takes her legs out from under her, and the striders close the yard. The last thing Wren sees as the guard drags her through the gate is Pell being walked back into the Citadel, looking over his shoulder and shaking his head at her: not yet, not like this. She wakes on the caldera rim in the grey grass with the satchel still on her back. Down the line behind her, the pages are still up on the station boards, and the Marshal's terms are still in her pocket. Nothing is decided. Wren rubs the feeling back into her hands and starts down the rim again.`,
       ],
     },
+    underroot: {
+      title: `Chapter Four: Standing Still`,
+      intro: [
+        `The Ghost of the Line is not gone for long. Nineteen days north of Vaskor, at Coldwell Junction, the news comes up the wire the way the Marshal said it would. The ring city is rioting. The grain trains have stopped at the caldera. In the Greying there are bread queues under the station boards where Wren's pages hang, and on one of them someone has painted, in letters a yard high: GHOST'S WINTER.`,
+        `Then the worse news. Lieutenant Senna Kale did not accept the Marshal's surrender. She has taken the last loyal casters and the holdouts of every faction the survey ruined, and gone down through the drained galleries beneath Vaskor to the heart of the Ninth Root, the taproot the Great Crystal has drunk from for two hundred years. She means to open the deep taps by her own hand: draw the root so hard that the Crystal burns full and the grain moves this winter, and the eleven years become three. The deep taps were built to open only to a heart cut from the root's own grain. The root-tenders Wren gave her core to carried it down, not north, because the heart is the root's true home, and Kale caught them in the galleries and froze them where they stood. The thing Wren stole is the key.`,
+        `Pell sits on the junction bench with his ruined hand in his lap and does not try to stop her. "You ran from her at Sallow Cut because I told you to," he says. "I'm not telling you now."`,
+        `So Wren goes back south alone, down past the Citadel, down through the undercity, into galleries that were drained before the Dominion had a name. Somewhere at the bottom, a woman who has never once lied to her is turning a wheel. Whoever holds the heart decides how hard the Crystal drinks, or whether anything grows back.`,
+      ],
+      battles: {
+        a: [
+          `The stair into the galleries starts in a Blackwick cellar, and the undercity holdouts hold it for Kale: debt-men whose prices died with the survey, and Dominion deserters whose pay stopped with the grain trains. Kale has promised them wages when the taps open. Some of them have Wren's pages stuffed in their boots for warmth. They know exactly who she is, and they have been waiting.`,
+        ],
+        c: [
+          `In a gallery where the old root runs through the wall like a vein of green glass, the root-wardens of the Ninth stand across the way. The tenders Kale froze were their kin, carrying Wren's core home at Wren's asking, and they died for it. The wardens will not let the girl who sent them down any deeper. Wren does not blame them. She cannot let them stop her either.`,
+        ],
+        e: [
+          `Fire in the deep: the Choir of the Deep Fire has come down to burn the heart itself and pay the whole debt in one blaze, and Sedgekin who have given up on the root walk with them, wanting it to end clean rather than be tapped dry. They hate Kale. They would burn Wren's answer with hers. The galleries fill with smoke and singing.`,
+        ],
+        g: [
+          `The walls go white. Kale's rimeguard hold the long gallery, casters with frost climbing their sleeves and Gale Exchange riggers working ice-winches behind them. Two of them rode the train at Sallow Cut; Wren knows the scar on one man's chin, because she gave it to him. Last time she ran from this cold. Down here there is nowhere to run to.`,
+        ],
+        i: [
+          `In a drained reservoir as wide as a town, a Gale salvage barge crawls on iron tracks, stripping crystal from the dead root-galleries to sell to Kale, with Free Gauge crews from the northern line working its cutters for Exchange pay. Its factor offers Wren passage to the bottom for the price of her silence. The answer is the same as it was on the Flats.`,
+        ],
+        k: [
+          `A strider drowned in this gallery forty years ago, when the water still ran here. The Blackwick have dragged it upright, packed its chest with a borrowed heart and set it walking again as a gate on the lower stair. The drowned strider's cab streams with black water, and its core hums like hers did. Wren has stopped one of these machines before. Never one this old, or this angry.`,
+        ],
+        m: [
+          `Free Gauge sappers have come down from the northern line with Choir fuses and enough blasting powder to bring the galleries down on Kale, the taps and the heart together. They are Wren's own people. Some of them sat in the Sallow Cut cell with Pell. If they blow it, Kale is buried, and so is the root, for ever. Wren will not let them, and she is sorry for it.`,
+        ],
+      },
+      events: {
+        b: {
+          title: `The Bread Queue`,
+          text: [
+            `At the head of the galleries, in a cellar market under the ring city, a bread queue winds past a noticeboard. Wren's pages are pinned to it, a dozen of them, in a dozen hands. Somebody has drawn a ghost on one in charcoal, with a noose around its neck. The baker sold out two hours ago, and the queue has not moved.`,
+            `A woman with a baby on her hip is reading the eleven years aloud to the people behind her, slowly, because most of them cannot read. "So we starve now," a man says, "so somebody else's grandchildren don't." Someone says the Ghost is a Free Gauge girl, small, quick, with a satchel. Heads turn along the queue. Wren's satchel is on her back.`,
+            `Nobody has grabbed her yet. The crowd is hungry, frightened and very close, and the stair down to the galleries is on the far side of it.`,
+          ],
+          choices: [
+            {
+              label: `Tell them you're the Ghost`,
+              outcomes: [{ kind: 'xp', n: 20 }, { kind: 'crystal', n: -2 }],
+              after: [
+                `"It's me," she says, loud enough for the whole cellar. "I posted it. It's true." For a moment nobody moves. Then the bread queue becomes a crowd, and Wren takes a bruise for every page. But the woman with the baby keeps reading aloud through all of it, and when Wren gets clear, people are still listening.`,
+              ],
+            },
+            {
+              label: `Give the queue everything you carry`,
+              outcomes: [{ kind: 'scrip', n: -20 }, { kind: 'order' }],
+              after: [
+                `She empties her purse on the baker's counter and buys the last sack of flour from the back room at a thief's price, and the baker cuts it into the queue a handful at a time. It feeds forty people for one day. It changes nothing. She does it anyway, and goes down the stair with her pockets empty.`,
+              ],
+            },
+            {
+              label: `Tear the pages down to calm them`,
+              outcomes: [{ kind: 'order', id: 'iron-discipline' }, { kind: 'remove' }],
+              after: [
+                `She pulls her own pages off the board, every one, and stuffs them in the stove, and the cellar calms as if a window had been shut. Nobody looks at her twice. She goes down the stair with ash on her fingers, and understands the Marshal a little better than she ever wanted to.`,
+              ],
+            },
+          ],
+        },
+        l: {
+          title: `The Frozen Tenders`,
+          text: [
+            `She finds the root-tenders where Kale left them, in a side gallery above the heart: three tall Sedgekin frozen to the wall in a sheet of rime, their hands still raised as if they had been singing when the cold came. These are the ones she gave the core to at the foot of the Citadel stair. She asked them to carry it home.`,
+            `Two are dead. The third, the youngest, Orrel, opens his eyes when her lamp touches the ice. His lips move. The frost has him to the chest, and the ice is thinner over his heart, where he has been warming it from inside for days.`,
+            `Breaking him out will take hours and every scrap of lamp oil she has, and Kale is turning the wheel below. He knows the way to the heart and the shape of the taps. Wren kneels in the cold and makes herself decide.`,
+          ],
+          choices: [
+            {
+              label: `Break Orrel out of the ice`,
+              outcomes: [{ kind: 'card', id: 'coil-bloomcaller' }, { kind: 'crystal', n: -3 }],
+              after: [
+                `It takes the night, the oil and the skin off her knuckles. When he comes free he falls into her arms, and he weighs almost nothing. At dawn, if there is dawn down here, he stands, and sings once to the root in the wall, and follows her down, piping the way through the dark.`,
+              ],
+            },
+            {
+              label: `Take his word and go on`,
+              outcomes: [{ kind: 'xp', n: 15 }, { kind: 'order' }],
+              after: [
+                `She puts her ear to the ice, and he tells her through it: the master tap, the cradle where her core sits, the crack in the heart where it can go back in. "Go," he breathes. "Carry it home." She leaves him her lamp against the ice, and goes, and the dark closes behind her.`,
+              ],
+            },
+          ],
+        },
+      },
+      camp: [
+        `She rests beside a dead root-vein in the wall, and with her ear to it she can hear the heart below, a slow hum like the pumps at Thrumhollow, faltering. There are no stars and no wind. She thinks of Kale's hand on Pell's shoulder in the frost at Sallow Cut, almost gentle. Of everyone she has met on the whole length of the line, only the Lieutenant has never once lied to her. It does not make her less afraid. It makes her sure she has to go and stand in front of her.`,
+      ],
+      boss: [
+        `The heart of the Ninth Root fills a cavern bigger than the Citadel: a taproot of green glass, cracked and dim, with the Great Crystal's roots coiled around it like a fist. Iron taps are bolted into it all the way up. At the master wheel stands Lieutenant Senna Kale, frost climbing her arm to the shoulder where she has frozen her own hand to the rim to make it turn. In the cradle at the wheel's heart, humming, sits Wren's core.`,
+        `"The courier," Kale says. "I wondered which of you would come. I hoped it would be you."`,
+        `"You took Pell."`,
+        `"I took a brakeman who hit me with a coupling pin. I would take him again." The wheel moves a notch, and the heart dims. "Your pages put forty million people in a bread queue. The Marshal signed her name under yours. The Citadel folded. I have not. These taps will carry the Crystal through the winter. Then the next. Three years, perhaps four. Long enough for someone cleverer than either of us."`,
+        `"And then nothing grows anywhere, ever again."`,
+        `"Then nothing. But nobody starves this winter because a thief learned to read." Kale looks at her, pale as a candle. "You ran from me at Sallow Cut, Ashby."`,
+        `Wren unslings her empty satchel and lets it drop on the stone. "I'm not running."`,
+        `"No," says Kale, almost gently. "Couriers deliver." And the cold comes down.`,
+      ],
+      victory: [
+        `When the rimeguard break, Kale does not. She stays at the wheel with the frost past her shoulder and up her throat, turning it a notch at a time with the weight of her own body, and the heart goes dimmer with every notch. Wren reaches her as the last tap groans. The Lieutenant's face is white glass. Her eyes still move.`,
+        `Wren could leave her there. Nobody would ever know. Instead she puts her bare hands over Kale's frozen ones, the hands that rested on Pell's shoulder at Sallow Cut, and holds them until her own fingers burn with cold and Kale's come loose from the iron. Kale falls against her, light as a sack of snow. "Why," she says.`,
+        `"Somebody has to carry you up."`,
+        `Then Wren lifts her core out of the cradle. It is warm, and it knows her. For the whole length of the line she has asked one question of everything she carried: whose is it? The survey belonged to everyone, so she gave it to everyone. This is not hers, or Kale's, or the Citadel's. She climbs the taproot to the crack where the deep taps first went in and presses the core back into the green glass, and the heart takes it the way water takes a stone. A thread of light runs out from it, a hand's breadth, then a yard. It will not save Ardenmoor. It is a start.`,
+        `The wheel she does not wreck. She gives its key to the root-wardens who come down out of the dark behind her, the root's own people. "It was yours to begin with," she says. "Decide how hard it drinks. You'll hear it better than us."`,
+        `She carries Kale up every stair in the undercity on her back, and hands her, alive, to the Marshal at the gallery mouth, and walks away before either of them can thank her or arrest her. The bread queues are still there. The winter will be hard. Eleven years is time.`,
+        `Pell is still on the bench at Coldwell Junction when she comes up the line on the buffers of an empty freight. "What did you take this time?" he asks.`,
+        `"Nothing," says Wren, and sits down beside him. "I put something back."`,
+        `She runs the northern line after that, between the root-wardens in the deep and the towns of the Greying, carrying word of how far the light has spread each month, pinned under the stopped clocks. The station boards still call her the Ghost. She has stopped minding. A ghost, Pell says, is just a courier nobody has caught yet.`,
+      ],
+      defeat: [
+        `The cold closes over her like black water, and the next thing Wren knows she is lying on the upper stair with frost in her eyelashes and the rimeguard's lamps moving away below. Kale did not finish her. Kale did not need to. Far down in the dark, the master tap groans another notch, and the hum of the heart drops, slower now, like a pump about to stop. Her core is still in the cradle, turning the key against its own root. Wren breathes on her hands until they work, and goes back down.`,
+      ],
+    },
   },
 };

@@ -8,11 +8,11 @@ import { OFFERABLE, RELICS, order, relicsOfTier } from '../src/expedition/orders
 import { storyProblems } from '../src/expedition/storycheck';
 import { chapterOf, storyOf } from '../src/expedition/storyreg';
 import {
-  choices, chooseEvent, continueEvent, continueScene, depotPrice, enter, finishBattle, foeOrders, migrateRun, newRun, removeForEvent, sceneText, stop, whyNotChoice,
+  choices, chooseEvent, continueEvent, continueScene, depotPrice, enter, finishBattle, foeFaction, foeName, foeOrders, migrateRun, newRun, removeForEvent, sceneText, stop, whyNotChoice,
   type RunState,
 } from '../src/expedition/run';
 import { createGame } from '../src/engine/rules';
-import { equip, grantRelic, hardOpen, markWon, newProfile, parseProfile, relicOffer } from '../src/expedition/profile';
+import { equip, grantRelic, hardOpen, markWon, newProfile, parseProfile, relicOffer, unlocked } from '../src/expedition/profile';
 
 const begin = (...a: Parameters<typeof newRun>): RunState => { const r = newRun(...a); continueScene(r); return r; };
 
@@ -164,5 +164,29 @@ describe('spec 21 R-E16: saves from before PLAN D41', () => {
     expect(m.orders).toEqual(['forward-drill']);
     expect(m.event).toEqual({ id: 'b', result: [], chosen: null, pending: [] });
     expect(chooseEvent(m, 0)).toBeNull();
+  });
+});
+
+describe('spec 21 PLAN D42: the fourth expedition', () => {
+  it('opens once the third is won; every hero has chapter four; Kale is every hero\'s boss, the Dominion\'s own included', () => {
+    const p = newProfile();
+    markWon(p, 'storm-jax', 'rimeglass');
+    expect(unlocked(p, 'underroot')).toBe(false);
+    markWon(p, 'storm-jax', 'vaskor');
+    expect(unlocked(p, 'underroot')).toBe(true);
+    for (const h of HEROES) {
+      const r = begin(h.id, 'underroot', 4, 7);
+      const boss = stop(r, 'z');
+      expect(foeName(r, boss), h.id).toBe('Lieutenant Senna Kale');
+      expect(foeFaction(r, boss.foe!, 'boss')[0], h.id).toBe('prism'); // no alt: the Dominion fights its own lieutenant
+      expect(chapterOf(h.id, 'underroot').title, h.id).toMatch(/^Chapter Four/);
+    }
+  });
+
+  it('a first win there offers relics of the top tier', () => {
+    const p = newProfile();
+    let x = 5;
+    const rand = () => ((x = (x * 48271) % 2147483647) / 2147483647);
+    for (const id of relicOffer(p, 4, rand)) expect(order(id).tier).toBe(3);
   });
 });

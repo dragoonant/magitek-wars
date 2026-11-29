@@ -273,11 +273,128 @@ export const STORY: HeroStory = {
         `At the threshold Ebbe turned and raised his hand. "Stop singing," he said. He had never said it before. The hymn faltered, and broke, and for the first time in forty years the Ashen Choir was silent. In the silence he could hear the Great Crystal humming, like the ground at Thrumhollow, like a held breath.`,
         `He gave the hymnal to Linnet. "Write one more name," he said. "Then close it, and do not open it again. Take them home. Plant something at the Hush. It is only ash; things grow in ash." She was crying. She did not argue. That was how he knew she had understood.`,
         `The weavers carried the martyrs in first, three hundred wicker pilgrims with their names on their breasts, and stood them in rows around the Great Crystal's roots. Then Ebbe took the coal from the Choir's censer in his bare hand and walked in among them, singing. He sang alone. It was a new hymn, and no one had heard it before, and no one has sung it since. What was lent is owed. What is owed is paid. Go home.`,
-        `The fire took the wicker, and the wicker took the grafts, and the old graft-lines in the Great Crystal, where stones from a hundred villages had been fused into one, split open one by one with a sound like river ice in spring. When the light settled, a third of the Great Crystal had gone dark. It still shone. It still fed Vaskor, but less, and it drank less, and under the Greying the Underroot began, very slowly, to fill.`,
-        `There will be a hard winter in the ring city, and Corrow will spend it keeping forty million people alive on two thirds of a stone. She wrote one more line in her ledger that night, below the towns: not a town, but a name. Linnet wrote the same name in the hymnal, the last line on the last page, and closed it, and led the Choir home singing nothing at all. They say that at the Hush, where the ash is deepest, the first green came up the next spring, and that the children there are taught one hymn, which they are told never to sing near a fire. Its name is the Last Hymn. It has only three lines.`,
+        `The fire took the wicker, and the wicker took the grafts, and the old graft-lines in the Great Crystal, where stones from a hundred villages had been fused into one, split open one by one with a sound like river ice in spring. The chamber floor split with them, along the oldest graft of all, and the fire, and the Cantor in the middle of it, went down into the dark beneath the Great Crystal. When the light settled, a third of the Great Crystal had gone dark. It still shone. It still fed Vaskor, but less, and it drank less, and under the Greying the Underroot began, very slowly, to fill.`,
+        `There will be a hard winter in the ring city, and Corrow will spend it keeping forty million people alive on two thirds of a stone. She wrote one more line in her ledger that night, below the towns: not a town, but a name. Linnet wrote the same name in the hymnal, the last line on the last page, and closed it, and led the Choir home singing nothing at all. Far below the ring city, in drained galleries where no one had walked for two hundred years, something small was still burning.`,
       ],
       defeat: [
         `Corrow's striders drove the column back into the Greying, and the pilgrims scattered among the dead orchards with the wicker martyrs burning behind them where they fell. Linnet found Ebbe on his knees in the ash with his hands blistered and dragged him up by the collar. "You said none of us," she told him fiercely. "So get up. You can't leave us to do it ourselves." Behind them the Great Crystal shone on, untouched, drinking. Ebbe looked at it for a long while, then at the girl. "No," he agreed. "I cannot." He got up.`,
+      ],
+    },
+    // ------------------------------------------------------------------ chapter four
+    underroot: {
+      title: `Chapter Four: The Coal in the Dark`,
+      intro: [
+        `He woke in the dark with the coal still in his fist. Above him, very far up, a crack of teal light showed where the chamber floor had split; around him lay rubble, shards of dead graft-crystal, and the dry bones of galleries the Dominion drained two hundred years ago. His veil was gone. His hands were burned to the wrist. He was alive. He had written himself into the hymnal as its last name, and the book was closed, and he was still breathing, and he did not know what a man does after his last hymn.`,
+        `Linnet found him on the third day. She had taken the Choir out through the city gates and put it in Brother Amsel's hands, and then she had come back alone, down a Blackwick stair, with a lamp and the hymnal and a handful of weavers who came because she asked them to. "I'm sorry," she said, kneeling beside him. "I asked them softly. I learned that from you."`,
+        `She told him what the light above had cost. Vaskor was living on two thirds of a stone. The outer rings had banked their furnaces; the undercity's heat pipes ran cold; there were bread queues at the Gear Citadel and frost inside the undercity's windows. The Marshal had accepted it and was keeping forty million people alive, barely, the way she had promised. Lieutenant Senna Kale had not accepted it. She had taken the last loyal casters, and every holdout who had lost something by the burning, down to the heart of the Ninth Root, the taproot the Great Crystal drinks from, to open the deep taps by her own hand.`,
+        `"If she opens them," Linnet said, "it drinks the way it did. Everything you paid comes undone." Ebbe looked up at the crack of light for a long while. He could climb toward it, and let this be someone else's year. Instead he got to his feet, with the coal in his ruined hand, and turned down the gallery. He had told twelve hundred people that the fire would make them free. He owed it to every one of them to see what freedom cost at the bottom.`,
+      ],
+      battles: {
+        a: [
+          `The upper galleries belonged to the undercity holdouts now: Blackwick fences and Dominion deserters who had moved down into the warm rock when the heat pipes failed, and were selling the warmth by the hour to anyone who could pay. They saw an old man in a scorched shirt carrying a live coal through the dark, and every one of them knew what a coal was worth this winter. "Hand it over, grandfather," one said, almost kindly. Ebbe closed his hand.`,
+        ],
+        c: [
+          `Root-wardens of the Ninth stood across the gallery where the green glass of the root first showed through the rock: Sedgekin, tall and silent, who had come down from Sedgemere to keep watch over the dying heart. They smelled the smoke on him before they saw him. To them the man who burned the Great Crystal was the last thing that should come near the taproot, and they were right to think so. Ebbe did not try to explain. He had lost the right.`,
+        ],
+        e: [
+          `The Choir of the Deep Fire found him in a flooded hall: a cell of penitents who had heard that the Cantor burned the Great Crystal and believed the work was not finished. With them walked Sedgekin who say a dying root should be burned clean, as a mercy. They knelt when they saw him, and then rose with their torches lit. "Lead us to the heart, Cantor," their deacon said. "One more payment." It was his own sermon, and he had to fight it.`,
+        ],
+        g: [
+          `Kale's rimeguard held the long stair down, Dominion casters in grey with frost on their collars, Gale Exchange gunners hired with the last of the Citadel's silver at their backs. The walls around them were white with rime, and snow fell from the roof of the gallery where their breath had frozen into the air. Ebbe's coal hissed in it. They had been told what he was: the man who took the bread out of forty million mouths.`,
+        ],
+        i: [
+          `A Gale salvage barge lay at anchor on the black lake that fills the old pump galleries, lamps strung along its rail, Free Gauge winchmen hauling crates of dead graft-shard up out of the rubble that fell with him. The crystal he had burned was still worth money to somebody. The crew had heard there was an old man down here with a fire in his hand, and they wanted the lake clear of fire, and of him.`,
+        ],
+        k: [
+          `The drowned strider stood up to its hips in the flooded gallery, the same engine that had gone down on its knees in the gateway above, and then through the split floor after him. Blackwick strippers had got its engine running again, crudely, and they had painted a green lantern on its cab. It did not walk so much as wade. Where its searchlight found him the water steamed around his coal.`,
+        ],
+        m: [
+          `Free Gauge sappers were laying charges in the last gallery above the heart, with Choir penitents carrying the powder kegs for them, singing. Thrumhollow men, some of them: they meant to bring the roof down on Kale and her taps for good, and they did not care what else lay under it. Ebbe could hear the heart below, humming, faint, like the ground at Thrumhollow. A collapse would kill it, and the Underroot with it. He told them so. They lit the first fuse.`,
+        ],
+      },
+      events: {
+        b: {
+          title: `The Cold Rows`,
+          text: [
+            `In a gallery where the rock was still faintly warm, the undercity had come down to live. Families lay in rows on blankets along the walls, wrapped in everything they owned, their lamps turned low to save oil. There was no fire anywhere. Nobody in Vaskor could spare the crystal to make one now.`,
+            `A man got up as Ebbe passed with the coal, and stood in his way. In his arms was a girl of five or six with white patches on her cheeks where the cold had bitten. "I know you," the man said. "I saw you go into the light. My street's pipes went cold the same night. You did this." He did not shout. He held the girl out a little, so the Cantor could see her face. "Give her the fire. You owe her that much."`,
+            `Linnet looked at Ebbe. The weavers looked at the coal. It was the last of the Choir's fire, the one stone they had kept, and the deep galleries below were colder than this.`,
+          ],
+          choices: [
+            {
+              label: `Give the girl the coal's warmth tonight`,
+              outcomes: [{ kind: 'crystal', n: -3 }, { kind: 'xp', n: 15 }],
+              after: [
+                `He sat down among them and opened his hand, and the families crept close, and the coal burned down to a dull red between them through the night. By morning the white patches on the girl's cheeks had gone pink. The man did not thank him. Ebbe found he did not need him to.`,
+              ],
+            },
+            {
+              label: `Pay the stair-keepers to take them up`,
+              outcomes: [{ kind: 'scrip', n: -25 }, { kind: 'order', id: 'second-wind' }],
+              after: [
+                `He gave Linnet every coin the weavers had, and she went up the Blackwick stair with the families behind her and bought them a night in the warm halls under the Citadel's furnaces. It took her a day to come back down. When she did, she said the girl had asked who the old man with the burned hands was. "I told her a cantor," Linnet said.`,
+              ],
+            },
+            {
+              label: `Tell him it was owed, and walk on`,
+              outcomes: [{ kind: 'xp', n: 10 }, { kind: 'remove' }],
+              after: [
+                `"It was owed," Ebbe said gently, "and I would pay it again." The man looked at him as if he were something on the floor of a mine. Ebbe walked on. One of the weavers did not follow. She stayed behind with the family and wrapped the girl in her own coat, and Ebbe did not call her back.`,
+              ],
+            },
+          ],
+        },
+        l: {
+          title: `The Girl in the Ice`,
+          text: [
+            `Below the drowned galleries they came on the first of Kale's taps: a brass valve the size of a cartwheel bolted into the green glass of the root, half turned. Frozen to it, up to her waist in clear ice, was a caster in Dominion grey. She was perhaps seventeen. She was alive, and singing, very quietly, a Dominion marching song, to keep herself awake.`,
+            `"Don't," she said, when she saw the coal. "I volunteered. The Lieutenant needs this tap held open until the deep ones turn. If I let go it closes." Her lips were blue. Her veins glowed faint teal under the skin of her throat. "Forty million," she said. "That's worth one of me. You of all people know that."`,
+            `Linnet made a small sound. Ebbe stood in front of the girl in the ice for a long time. He had heard those words before, in his own voice, from four hundred throats. He had never once, in forty years, tried to talk anyone out of them.`,
+          ],
+          choices: [
+            {
+              label: `Burn her free against her will`,
+              outcomes: [{ kind: 'crystal', n: -3 }, { kind: 'card', id: 'prism-chorus-warden' }],
+              after: [
+                `He pressed the coal to the ice and held it there with his burned hand until the ice gave and the girl fell forward into his arms, sobbing with fury and cold. The tap groaned shut. She would not speak to him all that day. By nightfall she was walking beside Linnet, and when the rimeguard came she raised her hands for them.`,
+              ],
+            },
+            {
+              label: `Ask her what she wants to be free of`,
+              outcomes: [{ kind: 'fitting' }, { kind: 'xp', n: 15 }],
+              after: [
+                `He sat down on the ice and asked her about her home, and her mother, and the song. It took the whole night. Near dawn she said she did not want to die in a hole for a Lieutenant who would not learn her name. She let go of the valve herself. It closed. He thawed her out slowly, and she thanked him.`,
+              ],
+            },
+            {
+              label: `Leave her to the choice she made`,
+              outcomes: [{ kind: 'order' }, { kind: 'crystal', n: 2 }],
+              after: [
+                `"It is your fire," he said at last, "and not mine to put out." He bowed to her, the way he had once bowed to every penitent who walked past him into the flame, and went on down. Behind him she was still singing. Linnet did not speak to him until the next stair, and then only to ask if he had ever been sure.`,
+              ],
+            },
+          ],
+        },
+      },
+      camp: [
+        `They rested in a dry gallery where the root's glass ran across the ceiling like a vein, faintly green. Linnet sat with the hymnal on her knees, closed, her hand flat on the cover. "Your name's the last one in it," she said. "Should I cross it out?" Ebbe thought about the man who had sold a stone for nine carts of grain, and walked into a fire to pay for it. "No," he said. "Leave it. That man did burn. He is paid." He held his ruined hands near the coal. "I do not yet know who this one is."`,
+      ],
+      boss: [
+        `The heart of the Ninth Root filled a cavern the size of the Gear Citadel: a single trunk of green glass as thick as a tower, rising out of the dark and vanishing into the rock above, toward the Great Crystal. It still glowed, faintly, the way a coal glows when it is nearly out. Brass taps had been bolted into it all the way round, and at every tap stood a caster with frost to the elbows. Snow fell through the cavern from nowhere, softly. At the great wheel at the centre stood Lieutenant Senna Kale, both hands on the iron, ice climbing her arms to the shoulder.`,
+        `"Cantor," she said, without turning. "I saw you burn. I thought it would be the last I saw of you." Her voice was perfectly calm. "You took a third of the bread of forty million people and called it a hymn. I am putting it back. When this wheel turns, the deep taps open, and the Great Crystal drinks the way it did, and nobody starves this winter."`,
+        `"And the wheel will take the warmth out of you while it turns," Ebbe said. "And out of every one of them." "Yes," said Kale. "I asked for volunteers. They came." She looked at him then, at last, over her frozen shoulder. "You of all men should understand."`,
+        `"I understand it better than anyone alive," Ebbe said softly. "I have watched twelve hundred people walk into the fire for a thing they believed. I sang while they did it. I will not stand here and watch you walk into the ice." Kale almost smiled. "You don't get to stop being a preacher just because you've changed your sermon, Cantor." She lifted one hand from the wheel, and the snow began to fall harder.`,
+      ],
+      victory: [
+        `Kale's rimeguard broke, and her casters let go of their taps one by one and fell to their knees in the snow, and the Lieutenant herself went down against the great wheel with her hands still on it. She would not let go. The ice had her to the shoulders now, and it was still climbing, and the wheel was still turning, a finger's width at a time, drinking her.`,
+        `Ebbe knelt and put his burned hands over hers on the iron, with the coal pressed between them. "You do not have to be the one who pays," he said. He had never said those words to anyone. He said them to her now, over and over, softly, the way he had once sung the Debt Hymn, until the ice around her fingers began to soften and run. At last she let go. The wheel stopped. The deep taps stayed shut.`,
+        `Then he was alone with the heart, and the coal, and the last temptation of a man who had spent his life burning things. He could see exactly how to do it. One coal, pressed into the green glass where the frost had cracked it, and the heart of the Ninth Root would burn; the Great Crystal would starve to nothing; the debt would be paid to the last grain. And forty million people would pay it for him. "No," he said, to the heart, to himself. "Nothing more is owed." He set the coal down on the stone at the root's foot, and opened his hand, and let it go out. For the first time in forty years the Ashen Choir had no fire anywhere in the world.`,
+        `In the dark, where the frost had cracked the root's flank, something showed: a thread of new glass, green, no longer than a finger, growing. The root-wardens of the Ninth came out of the shadows to see it, and one of them broke it gently free and put it in his burned hand. "For the one you sold," she said.`,
+        `He walked home. It took him most of the spring, with Linnet beside him and the weavers behind. Ostery was as grey as ever, and the plinth in the square still had its four iron clamps, open, holding nothing. He set the green thread in them, and closed them, and sat down beside it. It will take a hundred years to grow a stone that glows in the snow. He will not see it. He waters it every morning anyway.`,
+        `Linnet took the hymnal back to the Hush, closed, and it stays closed. They say that where the ash is deepest, the first green came up that spring, and that the children there are taught one hymn, which they are told never to sing near a fire. It has only three lines, and the old man in Ostery who wrote it does not sing at all now. What was lent is owed. What is owed is paid. He is home.`,
+      ],
+      defeat: [
+        `The snow came down so thick that Ebbe could not see his own hands, and the rimeguard drove the weavers back up the stair with frost on their eyelashes. The coal in his fist shrank to a single red point. Somewhere below, the great wheel was still turning. Linnet found him by that point of light, half buried in rime, and breathed on the coal until it caught again. "Not here," she said, through chattering teeth. "You don't get to stop here, either." Above them the cold crept up the stairs. Below them the heart was still faintly green. They will come back down.`,
       ],
     },
   },

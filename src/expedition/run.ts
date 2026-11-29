@@ -188,10 +188,8 @@ export function choices(r: RunState): Stop[] {
 // ---------- foes (R-E6) ----------
 export function foeFaction(r: RunState, foe: Foe, kind: StopKind): [FactionId, FactionId] {
   const [a, b] = [foe.factions[0], foe.factions[1] ?? foe.factions[0]];
-  if (kind === 'boss' && a === r.faction) {
-    if (!foe.alt) throw new Error(`run: boss ${foe.name} needs an alt faction`);
-    return [foe.alt, foe.alt];
-  }
+  // R-E6: a boss of the hero's own faction is swapped to its alt faction; a boss with no alt fights its own side
+  if (kind === 'boss' && a === r.faction && foe.alt) return [foe.alt, foe.alt];
   return [a, b];
 }
 

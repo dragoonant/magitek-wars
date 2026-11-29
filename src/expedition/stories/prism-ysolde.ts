@@ -280,5 +280,124 @@ export const STORY: HeroStory = {
         `He is driven back out of the ring city with the Mule dragging one leg and his own striders' searchlights sweeping the grey grass behind him. Venn hides the old machine in a collapsed rail shed on the caldera rim and spends the night with his hands in its knee, mending it again, as he has mended it all the way from Thrumhollow. The notebook is safe. The Works are still sealed. Overhead the Great Crystal sings its sharp, strained note, a fraction sharper than last night. He knows the figure now, to the season. He can afford one more attempt. He cannot afford many.`,
       ],
     },
+    // ---------------------------------------------------------------- chapter four
+    underroot: {
+      title: `Chapter Four: What Grows Back`,
+      intro: [
+        `For a season the numbers were kind. Five seconds in the spring, then five and a quarter, chalked on the governor hall wall each morning under the Sovereign's standing order, where anyone could read them. Not many came to read them. Above, in the ring city, the striders still knelt in the streets where they had stopped, children climbing their legs, crews drawing half pay for machines that would never walk again. The tenement furnaces had burned low all winter. Someone chalked VENN'S WINTER across the Works gate in letters a yard high, and Venn left it there, because it was accurate.`,
+        `Then, in the first week of summer, the filament held its light for four seconds and three-quarters. The next morning, four and a half. He checked the rod, the filament, the stopwatch, the governor and his own arithmetic, twice. Everything was sound. Something below the governor was drinking.`,
+        `Lieutenant Senna Kale has not been seen since the spring, nor forty of the Citadel's casters, nor a long list of people who lost something by his balance: strider crews, Blackwick tap-men, Works fitters laid off when the engines stopped. Beneath the Works the drained galleries run down to the heart of the Ninth Root, the taproot the Great Crystal has drunk from for two hundred years. The first taps were bored there before there was any governor, any key, any Works. No lock he ever designed reaches them. Whoever holds the heart can undo in a night everything he did.`,
+        `He goes down on foot. The Mule stands in the governor hall with its chest open, and he will not take its heart out of the governor to make it walk. So for the first time in twenty-two years Tobias Venn walks into danger on his own two legs: an old man in a Works plate-apron with a sounding rod over his shoulder and a bag of tools, going to find out who has been drinking, and to argue with them in numbers.`,
+      ],
+      battles: {
+        a: [
+          `The first galleries below the Works are held by Kale's holdouts: Blackwick tap-men with acid lamps, and laid-off strider crews in legion coats, the men his balance put out of work. One of them was a fitter at the Works for eleven years and knows his old Archwright across the barricade. He shouts the number of children he has. Venn does not doubt the figure. He still cannot let them hold the stair.`,
+        ],
+        c: [
+          `The first living root shows in the gallery wall as a green seam as thick as a pump-house main, and Venn has his rod against it before he hears the staves. The root-wardens of the Ninth have guarded this root from below for two hundred years, Sedgekin in bark and peat-dark wool, while Vaskor drank from above. A Dominion engineer about to drive brass into it is the oldest enemy they have, and they do not wait to hear what the brass is for.`,
+        ],
+        e: [
+          `The Choir of the Deep Fire has carried its lamp oil further down than any pilgrim before it, Ashen Choir singers with Sedgekin who have given up on the root ever healing. They mean to burn the heart and pay the debt in one great fire, root and Crystal together. Venn has done the arithmetic on that fire. It ends with the ring city sinking into the hole where the heart used to be. He would rather they did not.`,
+        ],
+        g: [
+          `Kale's rimeguard hold the frozen gallery, casters in ice-white greatcoats, breath hanging in the lamplight, with Gale Exchange spotters calling the range. The cold off them is so fierce that the brass of his rod sticks to his glove. They know who he is; they have read the chalk on the Works gate. They are here because they believe Kale's arithmetic over his, and frankly he would like a look at it.`,
+        ],
+        i: [
+          `Halfway down, the galleries end at a black sump lake, and on it rides a Gale salvage barge: an Exchange winch-crew and Free Gauge divers grappling the bottom for crystal lost a century ago. The water is falling an inch a day as the deep taps drink, and they mean to strip the lake bed while they can. Venn notes that their winch is carrying twice its rated load. The barge is the only way across. The fare they name is his toolbag, and then him.`,
+        ],
+        k: [
+          `The sump heaves and a strider wades up out of it, black water sheeting off its plates: Pattern Four, one of the first production machines, from the year he said yes. It went down in these galleries twenty years ago. Blackwick salvagers have raised it and fitted a stolen core, and sold it to Kale. Venn knows it by the spacing of its rivets. It is the only one of his engines still walking in Vaskor, and it is walking against him.`,
+        ],
+        m: [
+          `Free Gauge sappers have come down the drainage cuts with blasting powder and Choir firebrands, meaning to bring the galleries down on the heart and bury the taps forever. Their charges are set against the wrong pillars. Venn can see it from fifty yards: they will drop the ring city's foundations along with the taps. He tries to tell them so. Sappers do not take advice from Dominion engineers.`,
+        ],
+      },
+      events: {
+        b: {
+          title: `The Green Lantern on the Works Door`,
+          text: [
+            `The collector is waiting at the foot of the Works' own stair, where Agna Vell's door has always been: a narrow man in a good coat, a green lantern in one hand and a debt-book in the other, as polite as a bank clerk. "Mother Agna's compliments, Archwright. You walked her galleries to the governor last year. She said you would owe her for them." He opens the book to a page with Venn's name already written at the top. "She'd like to settle before you go deeper. People who go down to the heart this summer don't always come back up to pay."`,
+            `The sum on the page is not money. Agna Vell wants the gauge: the drawings for the filament, the rod and the timing tables, the only instrument in Ardenmoor that can tell how long a root has left. "She's in the trade of how long," the collector says. "She'd like to be better at it." Or, he adds, she will take its worth from the Works chest, which is public money. Or he will hang the lantern on the governor hall door, and the house will owe, and everyone in the undercity will know it.`,
+          ],
+          choices: [
+            {
+              label: `Give her the gauge drawings`,
+              outcomes: [{ kind: 'card', id: 'under-fuserunner' }, { kind: 'crystal', n: -1 }],
+              after: [
+                `He draws them out for her on the collector's own paper, every tolerance, and the collector sends a fog runner down with him as a guide, by way of a receipt. By the autumn the Blackwick will be able to price every root in Ardenmoor. On the other hand, someone besides Venn will be measuring them. He finds he cannot decide whether he is sorry.`,
+              ],
+            },
+            {
+              label: `Pay her from the Works chest`,
+              outcomes: [{ kind: 'scrip', n: -25 }, { kind: 'xp', n: 10 }],
+              after: [
+                `He counts it out of the Works chest himself and signs for it, and that night he chalks it on the governor hall wall beside the morning reading, where the Sovereign's clerks will see it: paid to the Blackwick, for passage, by the Archwright. If he is going to spend public money on a smuggler, the public may as well know the figure.`,
+              ],
+            },
+            {
+              label: `Let him hang the lantern`,
+              outcomes: [{ kind: 'crystal', n: -2 }, { kind: 'xp', n: 20 }],
+              after: [
+                `The green lantern goes up on the governor hall door, over his chalked numbers, and by morning every tap-man in the undercity knows the Works owes Mother Agna. Supplies come late after that, and a fitter or two stops answering his summons. Venn decides he can live with being in debt. The gauge is the one thing in the Works he will not sell.`,
+              ],
+            },
+          ],
+        },
+        l: {
+          title: `The Rod and the Song`,
+          text: [
+            `Deep in the galleries the root runs through the walls in seams as thick as a man, green and faintly warm. At the next turning the root-wardens of the Ninth are waiting, and not to fight. An old warden named Theyl, so old her bark has gone silver, plants her staff across his path and points at the sounding rod on his shoulder.`,
+            `"Every time you drive that into the Ninth, it bleeds," she says. "A little. We have felt every reading you have taken at the governor, Archwright, every morning for a year, like a splinter. Down here at the heart it will be a nail." She does not ask him to give it up. She tells him her people have heard the Ninth's health for two hundred years without a rod, and that if he walks with them, they will tell him what they hear.`,
+            `Venn looks at the rod. Every number he trusts came out of it. He has never in his life believed anything he could not measure, and the heart is the one reading that will matter more than all the rest.`,
+          ],
+          choices: [
+            {
+              label: `Take the reading anyway`,
+              outcomes: [{ kind: 'order', id: 'forward-drill' }, { kind: 'crystal', n: -2 }],
+              after: [
+                `He drives the rod into the nearest seam and times the filament: three seconds, at the very edge of failing. Theyl closes her eyes as the brass goes in, and when he looks up the wardens have gone back into the dark without a word. He has his number. He walks on alone with it, and it is not as much company as he expected.`,
+              ],
+            },
+            {
+              label: `Put the rod away and listen`,
+              outcomes: [{ kind: 'card', id: 'coil-bloomcaller' }, { kind: 'xp', n: 10 }],
+              after: [
+                `He wraps the rod in his apron and ties it with string. Theyl sends a young reed piper with him, who plays the root's note on a reed pipe at every turning so that he can hear how it changes. It is lower than the Crystal's, and steadier, and it is very nearly the note Ansel used to hum to annoy him. Venn does not write anything down for an hour.`,
+              ],
+            },
+            {
+              label: `Teach a warden to read the gauge`,
+              outcomes: [{ kind: 'fitting' }, { kind: 'scrip', n: -10 }],
+              after: [
+                `He takes one reading, together with Theyl, her bark hand over his on the rod, and she tells him what she hears while he tells her what the filament shows. They agree to within a quarter-second. Afterwards he files the rod's point down to a needle with a fine rasp, so that it will wound less, and gives her the stopwatch.`,
+              ],
+            },
+          ],
+        },
+      },
+      camp: [
+        `He rests in a valve chamber at the foot of a shaft nobody has inspected in a century, and checks its bolts out of habit: three in nine rusted through. He finds that his knees ache in a way the Mule's never did. He is fifty-nine. He has never walked into anything without a machine of his own around him, and the dark down here is very large. The ground over a dying root gives way like rotten ice; he has seen it once, and the whole ring city stands on this one. In the quiet he can hear the root's own note under the Crystal's sharp hum, low and slow, like a held breath. He opens the notebook and writes the first entry of its kind in two years: No reading. Listened.`,
+      ],
+      boss: [
+        `He hears the heart before he sees it: the low held note, and over it the shriek of brass turning that has not turned in two hundred years. The cavern opens round a knot of green glass he puts at sixty yards across, pulsing at four beats a minute, cracked along three planes he would have chosen himself if he had ever wanted to shatter it. The old taps ring it, hand-cut wheels from before there was a Works, crude and beautiful. Three stand open. Lieutenant Senna Kale is at the fourth, frost to her elbows, a sheaf of papers pinned under a lump of ice at her feet.`,
+        `"Archwright." She nods at the papers. "The Citadel's ration tables. You'll want to check my arithmetic. I would think less of you if you didn't."`,
+        `He reads them by her lamp. They are good tables. "At your balance, two hundred and twelve thousand dead in Vaskor and the grain towns by the end of next winter," Kale says. "The Citadel will not open your valves, and you will not, so I am opening these. You taught all of us that the arithmetic is honest. It is."`,
+        `"It is honest," Venn says. "It is also incomplete. You've measured the people. Have you measured the root since you opened those taps? It is failing faster than either of us can count."`,
+        `"Then it fails, and they eat this winter, and the next. You are asking forty million people to starve for a root."`,
+        `"No," says Venn. "I'm asking you for an hour to find a third number."`,
+        `Kale looks at him for a long moment. Then she puts her hands back on the wheel. "I have no orders now, Archwright. I am doing this because I can count. Stop me if you can."`,
+      ],
+      victory: [
+        `When the rimeguard's line gives, Kale's casters back away from the heart one by one. Kale stays where she is. She has frozen herself to the fourth wheel to keep it turning, frost locking her hands to the brass, and if nobody stops her she will freeze solid there, and the tap will stand open behind her forever. Rimefall, the casters call it. Venn has never mended a person. He mends her anyway, the way he mends everything: slowly, with warm tools and the furnace lamp from his bag, a quarter-inch at a time, talking to her the whole while the way Ansel talked to the Mule, until her hands come free of the wheel and she is still alive at the end of them.`,
+        `The taps he can shut. That is only brass. The heart is another matter: three seconds from failing, cracked through, and shutting the taps stops the bleeding without closing the wound. Shut everything and the Ninth may live while Kale's two hundred thousand starve. Open everything and they eat for a winter on a root that dies under them. Kale's numbers and his cannot both be met by valves. So for the first time in his life he stops asking how to make the root give less, and asks what it would take to make it give more.`,
+        `The root-wardens know. They have always known; in two hundred years nobody asked them. A root grows where crystal is planted in it and sung to. And under the Works, in a vault to which Venn holds the only key, lies the Dominion's seed stock: first-grown crystal kept to start heart crystals, enough to start three. He brings it down the galleries himself in a hand-cart, twelve hours there and back. The wardens show him where the wounds are, and he sets the seed into them the way you set a bone, by measurement, while they sing over it all night.`,
+        `Then he goes up and opens the governor one notch. One. Enough to run the granary engines and the grain rail at full through next winter, and not a horsepower more. Kale's tables say it will save most of her two hundred thousand. His say a root that is being fed can bear it. He chalks both on the wall, the root on the left and the ration tables on the right, and every week Kale comes down with fresh tables and argues with him for an hour over a single notch. It is the most useful argument in Ardenmoor.`,
+        `The heart takes a year to answer. Then the filament holds its light for six seconds; then eight; by the second spring, eleven.`,
+        `Eleven. He stands looking at the chalk for a long while: the worst number of his life, come back meaning something else. He underlines it. Then the Master of the Works takes off his apron and climbs out of the Works into daylight for the first time in two years, and walks across the ring city, past the kneeling striders with grass grown up between the cobbles at their feet, to the Gear Citadel, to tell the Sovereign in person. Some numbers should not go by courier.`,
+      ],
+      defeat: [
+        `The rimeguard's cold drives him back up the galleries with the rod frozen to his glove and his breath coming short, and he reaches the governor hall long after midnight. In the morning the filament holds its light for four seconds and a quarter. He chalks it on the wall, under VENN'S WINTER, which someone has copied in here too. Then he sits beside the Mule's empty frame with his hands in his armpits until they work again, and does the arithmetic. Down there Kale is opening the next wheel. The heart can bear perhaps one more season of it. He can afford one more attempt, and he intends to spend it well.`,
+      ],
+    },
   },
 };

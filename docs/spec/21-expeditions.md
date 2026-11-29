@@ -16,6 +16,8 @@ against the AI. Rule ids (R-E...) are cited in code and tests. Ambiguities becom
 - **R-E3 Expeditions.** An expedition is a handmade map in `src/expedition/expeditions.ts`: stops on rows, each linked to one
   or two stops on the next row, ending in a boss. The player starts on any stop of the first row, then must follow
   links. Every battle stop names its foe (R-E6), the same every time the expedition is played.
+  There are four: The Thrumhollow Road (1 star), Across the Rimeglass (2), The Gates of Vaskor (3) and The Heart
+  of the Underroot (4, PLAN D42), the descent beneath Vaskor to the heart of the Ninth Root.
 - **R-E4 Stop kinds.** **Battle**, **Elite** (a harder battle; its reward adds a Fitting, R-E8), **Boss** (the end),
   **Rest** (repair the Crystal by 6, or remove one card; never below 12 cards), **Depot** (R-E10), **Event** (R-E11),
   **Order** (pick 1 of 3 Orders, R-E7), **Cache** (pick 1 of 3 Fittings, R-E8) and **Recruit** (R-E9).
@@ -28,7 +30,8 @@ against the AI. Rule ids (R-E...) are cited in code and tests. Ambiguities becom
   boss whose faction is the player hero's uses the expedition's other boss faction.
   Every boss also has a **second phase** for the faction it fields (an Order whose effect starts when the boss's
   Crystal is 8 or 10 or less, printed in the briefing). A boss swapped to its alt faction brings `altOrders` instead
-  of its own Orders when the expedition gives them.
+  of its own Orders when the expedition gives them. A boss with no alt faction fights its own side: the fourth
+  expedition's Lieutenant Senna Kale meets the Dominion's heroes too (PLAN D42).
 - **R-E7 Orders.** An Order is a power for the rest of the run (R-X6): it works in every later battle. Orders are
   picked 1 of 3 at Order stops and after a boss that is not the last, and bought at Depots. A run never offers an Order
   it already holds, nor a hero's innate, signature or mastery Order. The catalog is `src/expedition/orders.ts`; each Order prints everything it does.
@@ -64,9 +67,9 @@ against the AI. Rule ids (R-E...) are cited in code and tests. Ambiguities becom
   the single-battle save and from the campaign's (spec 20). The profile saves whenever XP or an unlock changes.
 
 - **R-E17 Story.** Every hero has a written quest (`src/expedition/stories/<hero>.ts`, PLAN D41): one chapter per
-  expedition, with an intro (shown when the expedition begins), a passage for every battle and elite stop (shown in
+  expedition (four: The Thrumhollow Road, Across the Rimeglass, The Gates of Vaskor, The Heart of the Underroot), with an intro (shown when the expedition begins), a passage for every battle and elite stop (shown in
   its briefing), the hero's scene for every event stop (R-E11), a camp (shown at the first rest stop), the boss
-  confrontation (shown before the boss battle), a victory and a defeat. Chapter three's victory closes the quest. The
+  confrontation (shown before the boss battle), a victory and a defeat. Chapter four's victory is the finale of the whole story; chapter three's resolves the hero's first quest and leads into the fourth. The
   journal shows every scene of the run so far. `tools/storycheck.ts` and the tests hold every story to the same
   minimum length and check every card and Order it grants.
 - **R-E18 Relics.** Relics are kept between runs and shared by every hero (the profile). A hero's first win of an

@@ -277,5 +277,118 @@ export const STORY: HeroStory = {
         `Corrow's guard drag him out of the vault with his father's crank handle still in his fist, because nobody can prise it out of it, and they put him on the road west into the Greying as a warning to winchmasters. The frost is close. He knows the count of days without a calendar; he can feel it in his shoulders like a cable under load. He sits on a grey milestone and writes Nell a letter that says only: "Not yet. Hold." Then he gets up. The gate is still there. So is he.`,
       ],
     },
+
+    underroot: {
+      title: `Chapter Four: The Governor`,
+      intro: [
+        `Kitebarrow-on-the-Hills spends its first winter on the ground learning how to be a town. The dock families dig drains and argue over plots, the guild captains sulk aboard their moored ships, and nine hundred tons of lift-crystal that will never again hold a harbour in the sky go east by rail to Vaskor's Low Ward, as Bram promised the Marshal. Every morning he walks out to anchor nine, grey to the crown now and holding nothing, and pushes his sounding rod into the hill beneath it. By midwinter, for the first time since the spring, there is a hum, faint as a kettle two rooms away. The root under the hills is coming back.`,
+        `Then the hum begins to go again.`,
+        `The news comes by tern and by rumour together. Word of what a winchmaster did with a crank in the vaults has run down every dying root in Ardenmoor, and men from grey towns have marched on Vaskor with cranks of their own. Free Gauge sappers have blown the chains on two draw-gates. The Low Ward is colder than ever, because the crystal trains are late and the sappers are cutting rails. And Lieutenant Senna Kale, who never accepted the gate he closed, has gone below the gates altogether. She has taken the last loyal casters, and every holdout who lost something by it, down the drained galleries to the heart of the Ninth Root, where every root in the east begins. She means to open the deep taps by hand and freeze them open, so that no crank in Ardenmoor can ever close one again.`,
+        `Below the deep taps, gates don't matter. If Kale opens them, the hum under the hills goes for good, and with it the fields the dock families are digging. Bram leaves Nell the town and the winches, takes his father's crank and his rod, and goes back east, and then down.`,
+      ],
+      battles: {
+        a: [
+          `Undercity holdouts block the first stair below Vaskor: Blackwick runners and Dominion furnace-men from the Low Ward, where the ovens have been cold since gate twenty-three came down and the crystal trains began running late. They have his face on a handbill: the winchmaster who shut the bread ovens. He sent them a counterweight. They have not seen it yet, and they are cold now.`,
+        ],
+        c: [
+          `Root-wardens of the Ninth stand where the gallery first meets living root, Sedgekin spear-bearers who have guarded the way to the heart since before Vaskor had walls. They have heard about the man who closes roots with a crank. To them a winch on a root is a winch on a throat, whichever way it turns, and they will not let one more machine near the heart.`,
+        ],
+        e: [
+          `The Choir of the Deep Fire walks down the gallery with censers and pitch, white veils beside Sedgekin who lost their groves to the Greying. They know his name. The Cantor told them the winchmaster heard him on the salt and brought his harbour down. They expect Bram to help them burn the heart and finish paying the debt. When he will not, they decide he was never one of theirs.`,
+        ],
+        g: [
+          `Kale's rimeguard hold the frozen gallery: casters with frost on their sleeves, and Gale Exchange crews in Kitebarrow oilskins, guild captains' men who lost their sky-harbour the day it came down on the hills and never forgave the winchmaster who lowered it. Bram knows these faces too. Most of them he has hauled up off the docks at one time or another. They will not be hauled anywhere today.`,
+        ],
+        i: [
+          `A Gale salvage barge hangs on cables in the great shaft, lowered by Kitebarrow's own guild captains with Free Gauge riggers on the winches. They are stripping the galleries of shard to buy lift-crystal and float the harbour again, over Bram's head and the town's vote. He can see from the ledge that their cables are rigged wrong. He means to tell them so, and then to stop them.`,
+        ],
+        k: [
+          `The drowned strider stands to its hips in black water where a flooded gallery meets the root, a Dominion walking engine sunk before Bram was born and raised again on Blackwick pumps to guard the undercity's claim. Its legs are chained to iron rings in the rock to keep it from toppling. Bram looks at the chains, the rings and the load on them, and starts working out which link to break.`,
+        ],
+        m: [
+          `Free Gauge sappers are setting charges on the heart's lowest taps, with Choir helpers carrying the powder. They learned from Bram that a root can be shut by hand, and they have decided a charge is quicker than a crank. Blow the taps and the heart bleeds out into the galleries in a night. They want his crank as a keepsake, and they want him to stand aside.`,
+        ],
+      },
+      events: {
+        b: {
+          title: `Gate Twenty-Three`,
+          text: [
+            `On his way down through the caldera vaults Bram passes the ring of draw-gates, and gate twenty-three is where he left it: shut, its chain slack, its brass plate reading KITEBARROW HILLS. A woman in a hospital matron's grey is sitting on its drum with a lamp. She has been waiting for him. Her name is Orla Ness, and she runs the Low Ward's fever hospital, where there has been no heat for eleven days.`,
+            `"The crystal from your harbour is on a train somewhere between here and the hills," she says, "with the rails cut in three places. I don't doubt it's coming. I have forty children in a ward with frost on the inside of the windows. Open it a quarter-turn. Just till the train comes. You've got the crank."`,
+            `He has. A quarter-turn would warm the Low Ward within the hour. It would also send a quarter of Kitebarrow's root down the gate, just as the hum under the hills is struggling back. He looks at the drum and does the sum, as winchmasters always do, and does not like either answer.`,
+          ],
+          choices: [
+            {
+              label: `Open the gate a quarter-turn`,
+              outcomes: [{ kind: 'crystal', n: -3 }, { kind: 'card', id: 'prism-pane-mender' }],
+              after: [
+                `He sets his father's crank in the spindle and turns it a quarter, and the chain takes the weight, and the gate lifts a hand's breadth. The hum in the vault rises a note. Orla Ness thanks him and runs. Her hospital fitter, a quiet man who mends pipes, stays behind and asks to come down with him. Somewhere under the hills, the hum fades again.`,
+              ],
+            },
+            {
+              label: `Buy her Blackwick crystal instead`,
+              outcomes: [{ kind: 'scrip', n: -25 }, { kind: 'crystal', n: 2 }],
+              after: [
+                `He leaves the gate shut and climbs to the nearest green lantern instead, and buys Blackwick crystal for the hospital at the undercity's price, which takes nearly everything he carried down from Kitebarrow. It will keep the ward warm for a week. It came out of some other root. He tries hard not to think about which one.`,
+              ],
+            },
+            {
+              label: `Leave it shut: the train is coming`,
+              outcomes: [{ kind: 'xp', n: 20 }, { kind: 'crystal', n: -2 }],
+              after: [
+                `"The train is coming," he says, and leaves the gate shut, and she looks at him the way the Low Ward looks at his handbill. He does not argue. Later, by lamplight, he writes the forty children into the back of his father's letter, under the grease prices, because the Marshal was right: some of it goes in his book.`,
+              ],
+            },
+          ],
+        },
+        l: {
+          title: `Ice on the Chain`,
+          text: [
+            `A cage lift hangs in a side-shaft on a single chain, sixty feet down and sixty to go, and Kale's rimeguard have frozen it there. The chain is white with frost. Inside the cage are six Free Gauge miners from the dead towns who came down after the heart with picks and hope; Kale's casters caught them halfway and left them as a warning. The chain is singing under the load. Bram knows that note. Frozen iron goes brittle, and this chain will part within the hour.`,
+            `There is a hand-winch at the shaft head, seized solid with ice. Freed, it could haul them up slowly, if someone stands at the crank with the frost biting through his gauntlets for the whole climb. Or it could pay them down quickly to the flooded gallery below: a cold swim, but alive, and on the wrong side of the water to follow anyone anywhere.`,
+            `Every minute here is a minute Kale spends at the deep taps. The miners have seen him. One of them, a boy, holds up a lamp so that Bram can see his face.`,
+          ],
+          choices: [
+            {
+              label: `Haul them up, however long it takes`,
+              outcomes: [{ kind: 'crystal', n: -3 }, { kind: 'card', id: 'storm-tailrunner' }],
+              after: [
+                `He breaks the ice off the winch with his crank handle and hauls, a link at a time, for two hours, until his hands stop feeling the crank at all. The cage comes up white and the miners climb out alive. The boy with the lamp, a handcar pumper from a grey town on the northern line, will not leave his side after that.`,
+              ],
+            },
+            {
+              label: `Pay them down to the water`,
+              outcomes: [{ kind: 'xp', n: 15 }, { kind: 'remove' }],
+              after: [
+                `He frees the brake and lets the cage down hand over hand, fast and smooth, the way you lower a load you cannot hold, and it meets the black water with a splash and six voices swearing. They will climb out on the far side, cold and alive and no use to anyone below. He does not wait to watch the boy's lamp go out of sight.`,
+              ],
+            },
+          ],
+        },
+      },
+      camp: [
+        `He rests in a dead gallery close enough to the heart that its slow beat comes up through the floor, and out of habit he pushes his rod into the glass and listens. It is the same hum as the hill under anchor nine, only deeper: the same root, the same tired heart, a hundred miles from home. He sits with his back to the wall and works grease into his father's crank by the heart-light, the way his father did on winter nights, into every groove. He thinks of Nell calling the count from winch three. He thinks about how you hold a load that nobody can stand at forever.`,
+      ],
+      boss: [
+        `The heart of the Ninth Root fills a cavern taller than Kitebarrow ever floated: a knot of green glass grown round itself for ten thousand years, beating weak and slow, with the Dominion's deep taps driven into it in a ring of brass. Lieutenant Senna Kale has frozen every one of them open. She stands at the last with her hands on its wheel and the ice climbing her arms, turning it a notch at a time, and the frost spreads from her palms down the spindle into the gear, until the whole tap is one white block that no crank will ever turn again.`,
+        `"Winchmaster." She does not look round. "I told the Marshal you would close a gate. I did not think she would let you."`,
+        `"She didn't let me. I paid for it. Nine hundred tons a year."`,
+        `"On a train with its rails cut in three places." Another notch, and the ice creeps on. "You taught every grey town in Ardenmoor that the gates turn by hand. They are coming with cranks. The sappers are coming with powder. In a year the Great Crystal starves, and forty million starve under it. So I am freezing the taps open, all of them, and myself with them if it comes to that. Nobody turns these back. Not you, not the Marshal, not the Sovereign."`,
+        `"You'll drink it dry."`,
+        `"In thirty years. Thirty years of bread." Her eyes are pale as the frost. "You brought your harbour down to save it. I am holding mine up. It is the same work."`,
+        `"It isn't," says Bram. "I let mine down slow." He takes the crank from his belt. "Step away from the wheel, Lieutenant."`,
+      ],
+      victory: [
+        `Kale falls back from the tap with the frost still climbing her, Rimefall turned on herself, too cold to stand, and Bram catches her before she hits the glass. She weighs almost nothing. Her skin burns his hands through the gauntlets. He sets her down against the heart, where its slow warmth can reach her, and goes to look at what she has done.`,
+        `Every deep tap frozen open, and the heart drinking out through all of them, beating slower. He could break the ice and shut them all, and the Great Crystal would starve in a season, and Kale would be right. He could leave them, and the heart would be dead in thirty years and the hills under Kitebarrow grey for good, and Kale would still be right. She has the sum. She has only ever had the one answer to it.`,
+        `A winchmaster has another. You do not stand at a load forever. You hang a counterweight on it.`,
+        `It takes him four days. He breaks the ice off the great tap a hand at a time with his father's crank, and from drowned chain and salvage cable and the gear of a dead lift he builds a governor: a weighted arm on the tap wheel, balanced against the heart's own swell. When the heart beats strong, the weight lifts, the tap opens, and the Great Crystal drinks. When it beats weak, the weight falls, the tap closes, and the heart rests. Nobody has to stand at it. Nobody can be bribed to turn it, or frightened, or begged at three in the morning by a matron with forty children in a cold ward. It answers only to the root. He rigs the rest of the ring the same way, tap by tap, and on the fourth night the heart's beat steadies, and stays.`,
+        `Kale watches him the whole time, wrapped in his oilskin. On the last day she asks him to show her how it is balanced, and he does. Then she asks to stay and keep it greased. He thinks of his father, and says yes.`,
+        `He comes home to Kitebarrow-on-the-Hills at the thaw. Nell meets him at anchor nine. He pushes his rod into the hill and they kneel together to listen, and the hum is there, faint as a kettle two rooms away, and this time it does not fade. They still call him Lord of Winches in the ground-floor taverns. He has built the one winch in Ardenmoor that nobody has to turn.`,
+      ],
+      defeat: [
+        `Kale's cold comes off the heart like the bottom of a winter, and Bram wakes in the gallery above with frost in his beard and his father's crank frozen to his glove. Someone has dragged him clear; he never learns who. Below him the heart beats slower than it did. He sits in the dark, pushes the rod into the glass, listens to it fail, and does the sum, and knows near enough how many days he has. Then he thaws the crank against his own chest, gets up, and goes back down. Every load has a counterweight. He only has to get there and hang it.`,
+      ],
+    },
   },
 };

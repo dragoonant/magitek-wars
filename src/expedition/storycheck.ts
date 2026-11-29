@@ -64,7 +64,7 @@ export function storyProblems(s: HeroStory, hero: string, d: Deps): string[] {
     if (!ch.title?.trim()) out.push(`${at('title')}: missing`);
     const need: [keyof typeof MIN_WORDS, string[], string][] = [
       ['intro', ch.intro, 'intro'], ['camp', ch.camp, 'camp'], ['boss', ch.boss, 'boss'], ['defeat', ch.defeat, 'defeat'],
-      [e.id === 'vaskor' ? 'finale' : 'victory', ch.victory, 'victory'],
+      [e === d.expeditions[d.expeditions.length - 1] ? 'finale' : 'victory', ch.victory, 'victory'],
     ];
     for (const [k, ps, name] of need) if (!ps || words(ps) < MIN_WORDS[k]) out.push(`${at(name)}: ${ps ? words(ps) : 0} words, needs ${MIN_WORDS[k]}`);
     const fights = e.stops.filter((x) => x.kind === 'battle' || x.kind === 'elite').map((x) => x.id);

@@ -277,11 +277,133 @@ export const STORY: HeroStory = {
         `"I knew," Maudrey Hale says. "I knew, and I could not choose between eleven years and a famine this winter, so I chose nothing, and let you choose for me. Forty-four times."`,
         `"Then choose now," says Corrow. "In brass, where it will last."`,
         `The decree is stamped before the morning bells. The Great Crystal's draw is cut by a third. Vaskor will be colder and hungrier than it has been since the Lean Winter, and the ring city will hate the Sovereign for it, and the roots will live, the survey's own arithmetic says, for thirty years and not eleven. Time enough, perhaps, to grow something better. The legions are not stood down. They are turned around.`,
-        `The Iron Tide goes out of Vaskor in spring: strider columns in red lacquer walking north into the Greying, carrying pumps, seed grain and fresh soil instead of torches, and with them every conscript who will come. The Marshal rides at their head. She has offered the Sovereign her commission and her neck; Maudrey Hale refused both and told her she would answer for the ledger the long way, by mending it.`,
-        `The ledger rides in Edda's satchel still. Line forty-four is the last line in the old account. On the next page Corrow has ruled new columns: town, date, souls returned, fields broken, reason. Edda wrote the first line herself, in her careful clerk's hand. Fennick Cross.`,
+        `The Iron Tide will go out of Vaskor in the spring: strider columns in red lacquer walking north into the Greying, carrying pumps, seed grain and fresh soil instead of torches, and with them every conscript who will come. The Marshal will ride at their head. She has offered the Sovereign her commission and her neck; Maudrey Hale refused both and told her she would answer for the ledger the long way, by mending it.`,
+        `The ledger rides in Edda's satchel still. Line forty-four is the last line in the old account. On the next page Corrow has ruled new columns: town, date, souls returned, fields broken, reason. Edda has written the first line herself, in her careful clerk's hand. Fennick Cross. It has no date yet.`,
       ],
       defeat: [
         `The column breaks at the edge of the ring city and scatters back into the grey grass, and the strider legions do not pursue; Kale holds them at the gates and lets the Marshal go, which is either mercy or a message. Corrow regathers what is left of her soldiers in the shell of a mill she burned twenty-two years ago. The ledger is safe in Edda's satchel. The survey is safe inside it. The Sovereign is still behind her brass wheel, not yet made to read either one. The Crystal drinks on, a little more each day. Corrow has eleven years to make the Citadel listen, and she does not intend to need more than one more night.`,
+      ],
+    },
+    // ---------------------------------------------------------------- chapter four
+    underroot: {
+      title: `Chapter Four: Reason Given`,
+      intro: [
+        `Winter came before the spring did. The decree held: the Great Crystal drank a third less, and Vaskor learned what that meant one street at a time. Cold furnaces in the tenement blocks. Half-loaf rations. Queues at the Citadel's ration halls that formed before dawn and were still there at dusk. Corrow walked them every morning in her Marshal's coat, because she would not have it said that she cut the draw from a warm room. People spat on the coat. Some of them had the right.`,
+        `Lieutenant Senna Kale stood at the Sovereign's shoulder all winter and said nothing. Then, two weeks before the Iron Tide was to march, she was gone, and with her forty casters, the last loyal ones, and every holdout in the ring who had lost something by the decree: officers without commands, Blackwick tap-gangs without crystal to steal, strider crews whose engines stood cold. On the Marshal's desk she left a book bound in grey cloth, its cover rimed with frost. Inside, in Kale's small exact hand, were names. Three thousand one hundred and six of them: the dead of the ration queues since the decree, each with a date and a street. On the first page she had written: "If it isn't written, it cost nothing. You told me that the first night I served on your staff."`,
+        `That same night the Great Crystal's hum rose by a hair. Below the Citadel the drained galleries run down past Agna Vell's vaults to the heart of the Ninth Root, the taproot the Crystal has drunk from for two hundred years. The oldest taps are there, bored before there was any decree to cut them, and whoever holds them decides how hard the Crystal drinks. Kale has gone down to open them by her own hand.`,
+        `The Tide can wait. Corrow takes the Second Column down, and Edda with the satchel, which holds two books now. She knows exactly what Kale believes, because Kale learned it from her. It is what Corrow believed on the Thrumhollow road, before line forty-four: that the Crystal is the only wall between forty million people and her father's winter. Kale is not wrong about the winter. That is what makes her so dangerous.`,
+      ],
+      battles: {
+        a: [
+          `Kale's holdouts hold the first galleries below the Citadel's cellars: Blackwick tap-men with acid lamps, and Dominion soldiers in legion coats with the facings cut off, men who served the old draw and lost their pay with it. Some of them served under Corrow. They have barricaded the stair with empty ration crates and chalked their families' card numbers on the slats. They will not let the Marshal who cut the draw go down to stop the only person still fighting for them.`,
+        ],
+        c: [
+          `Where the galleries meet living root, the root-wardens of the Ninth come out of the dark, Sedgekin, tall and bark-skinned, their crystal staves humming against the stone. They have kept watch over the Ninth from below for two hundred years while Vaskor drank it from above, and nobody in the ring city ever thought to look for them. A Dominion Marshal with a strider column is the last thing they will let near the heart. They do not care which side of Kale's war she is on.`,
+        ],
+        e: [
+          `The Choir of the Deep Fire has gone further down than any pilgrim before it: Ashen Choir singers, and Sedgekin who have given up on the root ever healing, carrying lamp oil in clay jars. They mean to burn the heart of the Ninth itself and pay the debt in one great fire, before Kale can drink it dry or anyone can save it. They see the Marshal's red lacquer and sing louder. Corrow has burned enough. She will not let them have this one.`,
+        ],
+        g: [
+          `Kale's rimeguard hold the frozen gallery, her casters in ice-white greatcoats, their breath hanging in the lamplight, with Gale Exchange spotters she has paid in Citadel crystal. Corrow knows half of them by name; she signed their commissions. They stand in Kale's line because Kale taught them, and Kale was taught by her. They will not break, because she taught them not to. She has to break them anyway, and try to leave them alive.`,
+        ],
+        i: [
+          `A Gale salvage barge works the black sump lake where the old galleries flooded long ago, an Exchange winch-crew with Free Gauge divers grappling for crystal that sank a century back. They have noticed the water dropping as the deep taps drink, and mean to strip the lake bed before it rises again. Their barge is the only crossing. They will sell passage to the highest bidder, and Kale has already bid.`,
+        ],
+        k: [
+          `Something rises out of the sump in a cascade of black water: a strider of the old Third Legion, sunk in these galleries twenty years ago, raised by Blackwick salvagers and fitted with a stolen core. Corrow remembers the order that sent it down here, a riot in the undercity, and that she never wrote it in the ledger, because it was not a town. Kale has bought it from the Blackwick. It walks for her now.`,
+        ],
+        m: [
+          `Free Gauge sappers have come down the old drainage cuts with blasting powder and Ashen Choir firebrands, to bring the galleries down on the heart and bury the taps forever, the Crystal with them, and the ring city's foundations if it comes to that. Some of them are Thrumhollow men. They know whose refusal saved their town. They do not trust it to last, and they will not move aside for her.`,
+        ],
+      },
+      events: {
+        b: {
+          title: `The Holdouts' Granary`,
+          text: [
+            `In a side gallery behind the holdouts' barricade, the lamps find sacks. Grain, stacked to the roof, two hundred sacks at least, every one stamped with the Citadel's ration seal. Kale's people have been stealing from the ration halls all winter and storing it down here for the day after the taps open, when Kale means to feed the city at full measure again. Edda counts the sacks twice, then sits down on one and does not speak.`,
+            `Above them, in the queues Corrow walked every morning, people are getting half a loaf. Down here, the Second Column is on hard tack and short water, the road to the heart is long and cold, and every soldier she has will need their strength before the end. Two hundred sacks is a fortnight's bread for a whole ward of the ring city. It is also a month of full rations for her column, and whatever she does not take or send away, Kale's army will eat.`,
+            `Kale's grey book is in the satchel at Edda's hip. Corrow can feel the cold of it through the leather.`,
+          ],
+          choices: [
+            {
+              label: `Send the grain back up to the queues`,
+              outcomes: [{ kind: 'remove' }, { kind: 'xp', n: 20 }],
+              after: [
+                `She details a full platoon to carry it, sack by sack, back up the galleries to the nearest ration hall, with orders to hand it out themselves and take no thanks. They will not be coming down again in time. The column goes on smaller and hungrier, and somewhere above, a ward eats bread for a fortnight. She will never know which names it kept out of Kale's book.`,
+              ],
+            },
+            {
+              label: `Feed the column and go on`,
+              outcomes: [{ kind: 'crystal', n: 4 }],
+              after: [
+                `The Second Column eats full rations for the first time since autumn, and marches the stronger for it. That night Corrow writes it in the ledger as plainly as any town: two hundred sacks, taken from the ration halls, eaten by her soldiers, reason: the road down. She does not write reason given. She is the one who gave it.`,
+              ],
+            },
+            {
+              label: `Burn it so Kale's army cannot use it`,
+              outcomes: [{ kind: 'order', id: 'opening-volley' }, { kind: 'crystal', n: -1 }],
+              after: [
+                `It is the old Marshal's order, and it comes out of her in the old Marshal's voice. The torch crews do it without a word. The smoke fills the gallery for an hour, and the holdouts beyond the next barricade smell it and know what it means. Edda watches the whole time. Afterwards Corrow writes it down, and Edda reads it over her shoulder, and neither of them says anything.`,
+              ],
+            },
+          ],
+        },
+        l: {
+          title: `The Seal at the Deep Gate`,
+          text: [
+            `The last gate before the heart is a round iron hatch, the old taps' maintenance door, and it has been sealed with frost: a skin of white ice a hand thick, grown out from the hinges, humming faintly in the lamplight. In the middle of it, with both palms flat against the iron, kneels a caster in a rimeguard greatcoat. She is perhaps eighteen. Her veins glow teal from wrist to jaw and her lips have gone blue. Kale has left her to hold the seal, and she will hold it until she dies, because she was ordered to.`,
+            `Corrow knows her. Ensign Hanne Sorl, posted to the casters last autumn; Corrow signed the commission herself. The girl turns her head, very slowly, and sees the Marshal's coat, and her eyes fill. She does not take her hands off the door.`,
+            `"Lieutenant's orders, Marshal," she whispers. "Nobody through."`,
+          ],
+          choices: [
+            {
+              label: `Order her to let go`,
+              outcomes: [{ kind: 'card', id: 'prism-chorus-warden' }, { kind: 'crystal', n: -2 }],
+              after: [
+                `"Ensign Sorl, you are relieved." The Sovereign never took the Marshal's commission, and the girl knows that voice. Her hands come off the iron and the seal cracks like a rifle shot, throwing a blast of cold down the column that blackens fingers and stops a strider's furnace dead. Hanne falls into Corrow's arms. When she can stand, she takes a place in the column's line, and will not go back up.`,
+              ],
+            },
+            {
+              label: `Thaw her slowly with a strider's furnace`,
+              outcomes: [{ kind: 'remove' }, { kind: 'crystal', n: 2 }],
+              after: [
+                `They bring the smallest strider up and bank its furnace against the hatch, and thaw the seal and the girl together through the whole night, a degree at a time, while Corrow holds her shoulders. The strider burns its last fuel doing it and is left behind, cold. Hanne Sorl keeps all ten fingers. In the morning she asks to carry Kale a message. Corrow tells her she will carry it herself.`,
+              ],
+            },
+            {
+              label: `Break the seal by force`,
+              outcomes: [{ kind: 'xp', n: 20 }, { kind: 'crystal', n: -1 }],
+              after: [
+                `Two striders put their shoulders to the hatch and the seal shatters. Hanne is thrown across the gallery. She lives; she loses two fingers on her left hand to the frost, and she does not cry out once. Corrow carries her the rest of the way herself, and writes the two fingers in the ledger that night, under her own name.`,
+              ],
+            },
+          ],
+        },
+      },
+      camp: [
+        `They rest in a pumping chamber older than the Citadel, where the walls sweat and the heart of the Ninth lights the far end of the gallery a faint, failing green. Edda asks about Kale. Corrow tells her: a girl of fifteen from the ring city's coldest ward, posted to the Marshal's staff because nobody else would keep a cadet whose hands frosted the cups. The best caster Corrow ever trained, and the most obedient soldier she ever commanded, and Corrow was proud of both. Edda asks which of the two came down here. Corrow says she thinks it is both. Then she opens Kale's book and reads it from the first name, the way she reads her own.`,
+      ],
+      boss: [
+        `The heart of the Ninth Root fills a cavern taller than the Citadel's hall: a knot of green glass as wide as a town square, cracked and veined, its light coming and going slowly, like something breathing in its sleep. The old taps ring it, brass wheels taller than a man, crusted with two hundred years of verdigris. One of them is turning. Lieutenant Senna Kale has both hands on it, and the frost has climbed her arms to the shoulder.`,
+        `"Marshal." She does not let go of the wheel. "I hoped it would be someone else who came down."`,
+        `"Lieutenant." Corrow holds up the grey book. "I've read it. Every name."`,
+        `"Then you know." Kale's voice is level, the way Corrow taught her to report. "Three thousand one hundred and six, and the winter isn't over, and next winter will be worse. You taught me the Crystal was the only wall. Then you knocked a third of it down, because you could not bear to write one more town. Every name in that book is in your ledger now, Marshal. Reason: the Marshal's refusal."`,
+        `"Yes," says Corrow. "They are."`,
+        `"I have no orders any more. The Citadel that stamped your decree is the same one that sat on the survey for fourteen months. I had to find out what I believed with nobody telling me." The wheel turns another inch under her hands. "It turns out I believe what you used to."`,
+        `"I know," Corrow says. "That's why I came myself."`,
+        `The rimeguard step out of the dark around the heart, and Kale's breath goes white.`,
+      ],
+      victory: [
+        `Kale's line breaks against the old taps, and the last of the rimeguard lay down their staves when they see their Marshal walk through them to their lieutenant. Kale has not let go of the wheel. She cannot: the frost has bound her hands to the brass. The tap stands a quarter open, and she has frozen herself to it so that it can only be shut by breaking her. The casters have a word for that last cold, the one nobody comes back from. Rimefall. She chose it with her eyes open.`,
+        `Corrow puts her own hands over Kale's on the wheel. The cold takes the skin off her palms. She does not let go either. She reads to her, there, from the grey book, name by name, street by street, the way she read the towns to the Sovereign: not to argue, only so that every name has been read aloud by the person who owes it. Somewhere past the first hundred names Kale begins to weep, and the tears freeze on her face, and the frost on her arms begins, very slowly, to give.`,
+        `When Kale's hands come free, it takes the whole column to shut the tap. The wheel has not turned closed in two hundred years. Conscripts and sergeants, strider crews, Edda, Kale's own casters, forty pairs of hands on one brass rim, a tide of them, heaving together until it closes.`,
+        `Then Corrow does what no Dominion officer has done in two hundred years. She gives the heart back. She calls the root-wardens of the Ninth out of the dark and tells them the old taps are theirs to keep shut, and that no Dominion guard will stand in this cavern again while she lives. Lines eleven and twelve were marsh villages. This does not pay for them, and she does not pretend it does. But it is the first ground the Dominion has ever returned, and she wants it written down.`,
+        `Kale she brings back up the stairs herself, both their hands bandaged. The ration halls lose a sack in four to damp and rats; Kale's casters can make cold. So Corrow gives Kale the city's granaries, to keep the grain sound with her rimeguard through the summer, so that next winter's queues are shorter. "You'll go on counting," she tells her. "Every name. And every name that isn't there because of you." Kale says it is not enough. Corrow says she knows. Nothing in the book has ever been enough.`,
+        `The Iron Tide goes out of Vaskor a fortnight late, strider columns in red lacquer walking north with pumps and seed grain, and the Marshal rides at their head. She has had the grey book bound into the black one. Three accounts in one cover now: the towns she burned, the towns returned, the queues. In the reason column, on every line, in her own hand, she no longer writes reason given. She writes the reason. Mostly it is her name.`,
+        `Every night on the road she reads it through from line one, all three parts. It takes until past midnight now, and Edda keeps the lamp. On the twentieth day out, at a crossroads of grey grass with a burned chapel and a well, Edda writes a date beside Fennick Cross.`,
+      ],
+      defeat: [
+        `The rimeguard's cold drives the column back up the galleries with frost in the strider joints and soldiers carried on stretchers, and Corrow comes out into the Citadel's cellars with her hands raw and the grey book still in Edda's satchel. Above, the ration halls are a little warmer this week. The Crystal's hum has risen another hair. She notices that the queues are shorter, and hates herself for noticing, and understands Kale a little better than she would like. The tap is still turning. She has read every name in the grey book twice now. She will go down again and read them to Kale.`,
       ],
     },
   },

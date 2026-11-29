@@ -291,5 +291,123 @@ export const STORY: HeroStory = {
         `The frost came down the cables and the striders closed the yards. The guards carried her out of the gate between them like a sack of meal, not roughly; she was an old woman, and they had mothers too. She woke on the caldera rim in the grey grass. Above the city the ring watch still hung in the updraft, eight lamps on eight cables, and one of them was still pulling hardest against its line. Hettie watched it for a long time. Then she got her bad knees under her, stood up and went back down.`,
       ],
     },
+    underroot: {
+      title: `Chapter Four: Down the Pit`,
+      intro: [
+        `It did, for nineteen days. Dov's wages came up from Vaskor in a Dominion envelope, as the Marshal had promised, and Marta Pruett carried them up Scald Hill unopened and left them on the loft table. Then the cost came up the line behind them. With the ring watch gone, the Dominion was blind over the Greying, and Free Gauge gliders came out of the grey and burned forty grain trains in a fortnight. Vaskor was going hungry. Lieutenant Kale sent out a standing order: every kite in the north was a raider. On the eleventh day a flak stand on the Thrumhollow line shot Hal Ince out of the sky over the coal sidings. He lived. He would not fly again.`,
+        `On the nineteenth day Speaker Ulla climbed Scald Hill, which no Sedgekin had done in Hettie's lifetime, and sat in the loft doorway. The Ninth Root ran from Sedgemere under Thrumhollow all the way to its heart beneath Vaskor, she said, and it was dying from the bottom up. Kale had taken the last loyal casters and the holdouts of every faction down through the drained galleries to open the deep taps by hand, and bleed the root to keep the Great Crystal full. "If she opens them, your foreman's seam is dead within the year," Ulla said, "and every family whose children you took out of the pit goes down with it."`,
+        `Hettie had never been down a pit. Her father went down one at Thrumhollow when she was eight and did not come up, and she had spent her life teaching children to fly so that they would never have to. Bea wanted to come. Hettie put the loft keys in her hand instead. "Somebody has to keep the lofts." "You're going to fly under the ground?" Bea said. "No," said Hettie. "I'm going to walk."`,
+        `Down, then: through the undercity, into galleries drained before the Dominion had a name, to the heart of the Ninth Root, where Kale waited at the wheel. Whoever held the heart decided how hard the Crystal drank, or whether anything grew back. There would be no lift down there, and no sky.`,
+      ],
+      battles: {
+        a: [
+          `The stair into the galleries began in a Blackwick cellar, and the undercity holdouts held it for Kale: debt-men, and Dominion deserters with no pay since the grain stopped. They knew the name Calloway. She was the woman who had cut the ring watch loose and left the city blind, and every empty belly in Vaskor had her face on it. Hettie did not argue. She had no answer they could eat.`,
+        ],
+        c: [
+          `Where the root ran through the gallery wall like a vein of green glass, the root-wardens of the Ninth barred the way. Hettie told them the Speaker had sent her. They did not believe that a woman from the pit towns spoke for Ulla, and after what the pit towns had done to the root, Hettie could not entirely blame them. She went through them as gently as she knew how.`,
+        ],
+        e: [
+          `Fire in the deep: the Choir of the Deep Fire had come down to burn the heart itself and pay the whole debt in one blaze, and Sedgekin who had given up on the root walked with them, wanting it to end clean. Hettie had not come all this way to watch the last warm thing under Ardenmoor burn out. She stood in their smoke and told them so.`,
+        ],
+        g: [
+          `The walls went white. Kale's rimeguard held the long gallery, casters with frost to the elbow and Gale Exchange riggers behind them on ice-winches, the same men who had cranked her fliers' cables over Vaskor. They had flak stands down here too, aimed at nothing, out of habit. Hettie, who had never once been afraid of cold air, found that she was afraid of this.`,
+        ],
+        i: [
+          `In a drained reservoir as wide as a town, a Gale salvage barge crawled on iron tracks, stripping crystal from the dead galleries to sell to Kale, with Free Gauge crews from Thrumhollow working its cutters. Hettie knew two of them; their children had flown on Scald Hill. They were paid to cut the root their own town lived on. She asked them to stop. They did not.`,
+        ],
+        k: [
+          `A strider had drowned in this gallery forty years ago, when water still ran here. The Blackwick had dragged it upright, packed its chest with a borrowed heart and set it as a gate on the lower stair. A rusted flak stand still turned on its back, tracking anything that moved, and Hettie thought of Hal over the coal sidings. The drowned strider came at her streaming black water.`,
+        ],
+        m: [
+          `Free Gauge sappers had come down from Thrumhollow with Choir fuses and blasting powder: Otto's men, sent to bring the galleries down on Kale and the taps together and cut the Ninth Root off from the Great Crystal for good. It would bury the heart, and everyone near it. Otto had always liked a quick bargain better than a slow one. Hettie meant to see he did not make this one.`,
+        ],
+      },
+      events: {
+        b: {
+          title: `The Caster's Mother`,
+          text: [
+            `At the cellar mouth a woman was sitting on an upturned bucket with a lamp in her lap, as if she had been there for days. Greta Vosk was a Dominion widow; her husband had surveyed these galleries for thirty years. Her daughter Lise, nineteen, a caster, had gone down with the Lieutenant. Casters ran cold, and Lise's hands had been grey to the wrist when she left.`,
+            `Greta knew Hettie at once. Everyone in Vaskor knew the Loftkeeper now. "You came for your children and took them home," she said. "I don't care what you've come down for. Bring mine." In a tin box at her feet were her husband's gallery maps, every stair and sump between here and the heart, worth more than anything else in the undercity this month.`,
+            `Hettie looked at her for a long time. She knew exactly what it was to wait at the top of a long fall for a child who might not come back.`,
+          ],
+          choices: [
+            {
+              label: `Promise to bring Lise up`,
+              outcomes: [{ kind: 'xp', n: 20 }],
+              after: [
+                `"I'll bring her up," Hettie said. Greta did not thank her. She gripped Hettie's wrist once, hard, the way Marta Pruett had looked at her on a platform a lifetime ago. Hettie went down the stair carrying one more promise she did not know how to keep, and it weighed more than the dark.`,
+              ],
+            },
+            {
+              label: `Let Greta come down with you`,
+              outcomes: [{ kind: 'card', id: 'prism-lampkeeper' }, { kind: 'crystal', n: -2 }],
+              after: [
+                `"Then come and look for her," Hettie said. Greta picked up her lamp and her maps and walked ahead of her down the stair without a word, a Dominion widow lighting the way for a Free Gauge loftkeeper. She knew every turning. She also slowed at every frozen shape in the dark, and Hettie waited each time.`,
+              ],
+            },
+            {
+              label: `Buy her husband's gallery maps`,
+              outcomes: [{ kind: 'scrip', n: -15 }, { kind: 'order', id: 'forward-drill' }],
+              after: [
+                `She paid the full price, and Greta took the coins without looking at them or at her. The maps were very good. Hettie learned the galleries from them by lamplight, stair by stair, and every time she unfolded them she saw the woman on the bucket, still waiting, and did not let herself fold them away.`,
+              ],
+            },
+          ],
+        },
+        l: {
+          title: `No Sky`,
+          text: [
+            `Her lamp gave out on a long stair above the heart, and for the first time in her life Hettie Calloway was in a dark without a sky in it. No stars, no wind, no up or down but the stone under her hand. She stood very still and listened, the way she listened for weather, and heard someone crying.`,
+            `He was a rimeguard caster, a boy of seventeen, curled in a niche in the wall with his own frost grown over him like a fleece. He had fallen behind on the way down and the Lieutenant had not waited. His name was Piet. He had a lamp that still worked, and he could not feel his hands, and he was too cold even to be afraid of her.`,
+            `Warming him would take hours she did not have. Leaving him would take only the will to walk away.`,
+          ],
+          choices: [
+            {
+              label: `Warm him as you warm your fliers`,
+              outcomes: [{ kind: 'card', id: 'prism-glint-scout' }, { kind: 'crystal', n: -3 }],
+              after: [
+                `She broke the rime off him, opened her coat and held him inside it against her chest, and chafed his hands between hers the way she had done for forty years of children coming down out of winter skies. It took most of the night and most of her warmth. In the morning he carried the lamp ahead of her, and would not leave her side.`,
+              ],
+            },
+            {
+              label: `Take his lamp and leave him your coat`,
+              outcomes: [{ kind: 'xp', n: 15 }, { kind: 'remove' }],
+              after: [
+                `She wrapped him in her coat, took his lamp and told him to keep moving his fingers until help came. She did not know if any would. She went on down in her shirtsleeves, colder than she had ever been, and for a long time she could hear him calling after her in the dark.`,
+              ],
+            },
+          ],
+        },
+      },
+      camp: [
+        `She rested on a landing with no sky above it and whistled the loft call very softly, just to hear something come back. The galleries returned it to her a dozen times, fainter each time, like fliers answering from a long way off. She thought of her father going down a shaft like this one with his lamp and his tin and his whistle, waving to her from the cage. She had been afraid of the dark under Thrumhollow her whole life. She was sixty-three, and still afraid, and still going down.`,
+      ],
+      boss: [
+        `The heart of the Ninth Root filled a cavern bigger than the Citadel: a taproot of green glass, cracked and dim, with the Great Crystal's roots coiled round it like a fist. Iron taps were bolted into it all the way up. At the master wheel stood Lieutenant Senna Kale, frost climbing from her hand to her throat where she had frozen herself to the rim to make it turn.`,
+        `"The Loftkeeper," Kale said. "You blinded my city."`,
+        `"You shot my boy out of the sky over his own town."`,
+        `"I shot a kite over a grain line. Since you cut your children loose, forty grain trains have burned. I can count, Calloway. The Marshal has stopped counting."`,
+        `"You froze my granddaughter's buckle so she could never get out of that harness."`,
+        `"So she could never fall. The updraft over the Crystal throws anything loose. I kept her alive on that cable for a month." The wheel moved a notch, and the heart dimmed. "Three winters fed, perhaps four. The root goes. Something else will be found. Someone always pays for the winter."`,
+        `"I know," said Hettie. "I signed for it once. I sent nine children to pay for Otto's winter."`,
+        `"Then you understand."`,
+        `"I understand. That's why I came down to stop it."`,
+        `Kale almost smiled. "You can't fly down here, Loftkeeper. There's no lift."`,
+        `"I know," Hettie said. "I walked." And the cold came down.`,
+      ],
+      victory: [
+        `The rimeguard broke, and Kale did not. She stayed at the wheel with the frost past her throat, turning it a notch at a time with the weight of her body. When Hettie reached her, the Lieutenant's face was white glass and only her eyes still moved. "If I let go," she whispered, "it closes."`,
+        `Hettie could not pry her loose. So she did the only thing she knew how to do with anything that had frozen in the air: she put her arms round Kale from behind, and held her, and chafed her hands, and talked to her the way she talked to kites and children.`,
+        `"Who feeds them?" Kale asked. "The same people who always have," Hettie said. "Farmers. Mothers. Fools with handcars. It's slower than a Crystal." "It's too slow." "It's what there is."`,
+        `Kale's hands came away from the iron at last, because there was no warmth left in them to hold on. Hettie held her until she was still, and closed her eyes, and laid her down by the wheel with her hands folded on her chest.`,
+        `Then she turned the wheel herself. Not shut. She had spent her life deciding how much line to let out, and this was the same: notch by notch, with her stiff old hands, down to a trickle. Enough that the Great Crystal still burned, low, so the ring city would be cold and hungry this winter but not dark. Little enough that the root could live.`,
+        `As the last tap eased, something touched her face. Warm air, moving. Lift. The heart, no longer bled, was warming, and its breath was rising up through the galleries towards the surface, the first lift Hettie had felt since the Flats. She followed it up, stair by stair, all night.`,
+        `At dawn she came out at the shaft-head on the caldera rim, and warm air was pouring out of the earth behind her into the cold over the Greying, a column you could see shimmer. Riding it, of course, was a kite: blue and rust, pulling sideways and up. Bea had not stayed home. Then six more rose behind her, one after another, climbing the warm air out of the pit.`,
+        `It would take a lifetime for the root to grow back, and Hettie would not see the Greying green. She went home to Scald Hill, where Hal Ince could not fly any more but could learn to build kites, and there were other ways to raise a flier. She had spent her whole life teaching children to ride warm air up out of a pit. It was the first time she had ever made any.`,
+      ],
+      defeat: [
+        `The cold came down like a lid, and the next thing Hettie knew she was lying on the upper stair with frost in her hair and the rimeguard's lamps moving away below. Kale had not finished her. Kale had not needed to. Far down in the dark the master tap groaned another notch, and the hum of the heart dropped slower, like a pump about to stop. There was still no lift, and no sky. Hettie breathed on her fingers until they would bend, got her bad knees under her, and went back down.`,
+      ],
+    },
   },
 };

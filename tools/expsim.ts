@@ -1,6 +1,6 @@
 // Hero Expeditions bench (spec 21): play many expeditions with the AI standing in for the player, report how far they get.
 //   npx tsx tools/expsim.ts [runs per hero=6] [player AI level=normal] [rank=1] [expedition=all]
-//   env: SEED=<first seed>  MIX=1 (varied routes and picks)  RELICS=<id,id>  HARD=1
+//   env: SEED=<first seed>  MIX=1 (varied routes and picks)  RELICS=<id,id>  HARD=1  HERO=<id,id> (only these heroes)
 import '../src/data/cards/index';
 import { createGame, applyAction } from '../src/engine/rules';
 import { view } from '../src/engine/view';
@@ -73,7 +73,7 @@ for (const e of EXPEDITIONS.filter((x) => !only || x.id === only)) {
   let won = 0, total = 0, xp = 0;
   const deaths: Record<string, number> = {};
   const byHero: string[] = [];
-  for (const h of HEROES) {
+  for (const h of HEROES.filter((x) => !process.env.HERO || process.env.HERO.split(',').includes(x.id))) {
     let hw = 0;
     for (let i = 0; i < per; i++) {
       const seed = Number(process.env.SEED ?? 1000) + i * 97 + h.id.length;

@@ -7,7 +7,7 @@ art direction) is our own; it is not based on any published game.
 **Play:** https://dragoonant.github.io/magitek-wars/
 
 ## What is in it
-- **Campaign:** lead one of twelve heroes through their own three-chapter story across handmade expeditions:
+- **Campaign:** lead one of twelve heroes through their own four-chapter story across four handmade expeditions:
   a growing deck, run-long Orders, card Fittings, recruits, bosses with second phases, relics kept between runs, hero
   ranks, and Hard mode (`docs/spec/21-expeditions.md`). The older map roguelike (`docs/spec/20-roguelike.md`) is
   hidden from the menu.
