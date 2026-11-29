@@ -17,7 +17,7 @@ export const STORY: HeroStory = {
     merrow: { name: 'Joss Merrow', card: 'tide-driftseer' },
     orla: { name: 'Orla Ness' },
     fitter: { name: 'Hospital Fitter', card: 'prism-pane-mender' },
-    boy: { name: 'Tam', card: 'storm-tailrunner' },
+    boy: { name: 'Tam', card: 'storm-wingcadet' },
     signalman: { name: 'Signalman', card: 'storm-signaller' },
     penitent: { name: 'Strider Penitent' },
     gatherer: { name: 'Sedgekin Gatherer', card: 'coil-snare-trapper' },
