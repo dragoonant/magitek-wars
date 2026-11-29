@@ -4,17 +4,18 @@ import { rgba } from './palette';
 
 // The title backdrop (PLAN D13): Vaskor's Gear Citadel at dusk between two cliffs, rendered with the house style
 // LoRA and snapped to the 256 x 224 grid (tools/art/snap.mjs), with the six faction leads standing on the cliff tops.
+// The leads are cut from one group picture so they share one style and one scale (PLAN D45, tools/art/build-title-cast.mjs).
 // Code adds only what a still image cannot: twinkling stars.
 
 
 /** Where each lead stands: feet on the cliff top (y), left edge x. Left group faces right, right group left. */
 export const CAST: readonly { id: string; x: number; y: number }[] = [
-  { id: 'wren', x: 5, y: 151 },
-  { id: 'ilse', x: 26, y: 151 },
-  { id: 'ulla', x: 47, y: 151 },
-  { id: 'vell', x: 193, y: 151 },
-  { id: 'ebbe', x: 210, y: 152 },
-  { id: 'dasha', x: 227, y: 151 },
+  { id: 'wren', x: 4, y: 151 },
+  { id: 'ilse', x: 25, y: 151 },
+  { id: 'ulla', x: 49, y: 151 },
+  { id: 'vell', x: 197, y: 152 },
+  { id: 'ebbe', x: 215, y: 152 },
+  { id: 'dasha', x: 234, y: 151 },
 ];
 
 interface Star { x: number; y: number; phase: number }

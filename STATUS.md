@@ -21,7 +21,8 @@ hero Campaign in the shape of Path of Champions, a deck builder and the card gal
 - **Re-skin (D12, D16, D24):** every card and hero has its Magitek Wars name and text; the Spire is printed as the
   Crystal (each nation's heart crystal) and a glyph as a tactic; the magic substance is crystal, not "gloam"
   (`docs/RESKIN.md`, audit-checked). Card ids and the spec's internal words are unchanged.
-- **Title (D13):** Vaskor at dusk with the six faction leads; menu CAMPAIGN, QUICK BATTLE, CONTINUE, DECK BUILDER,
+- **Title (D13, D45):** Vaskor at dusk with the six faction leads, redrawn together in one picture so they share one
+  style and scale, each matching their hero card (**new lineup not yet seen by the owner**); menu CAMPAIGN, QUICK BATTLE, CONTINUE, DECK BUILDER,
   CARD GALLERY, CREDITS.
 - **Quick battle (D17):** 24 premade decks, six single-faction decks and any saved legal deck, against a chosen or
   random foe deck at three AI levels. The battle screen is the **Clockface** (D37): each player is a dial (the
