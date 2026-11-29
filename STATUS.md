@@ -46,7 +46,9 @@ hero Campaign in the shape of Path of Champions, a deck builder and the card gal
   7,500-9,000 of prose), so a run reads about a third of a chapter. A chapter intro, a short scene before every battle, the
   hero's own scene at every event stop (real choices, printed outcomes, an aftermath), a camp, the boss confrontation,
   victory and defeat, and a journal (LOG) to reread the run (`src/expedition/stories/`, `tools/storycheck.ts`).
-  **New style not yet read by the owner.** Every hero
+  Every speaker's face matches the person (a card's art, or one of ten story portraits drawn for people no card
+  shows, D44, made with Gemini from our own portraits as the style reference). **New style and the ten faces not yet
+  seen by the owner.** Every hero
   starts each run with an innate Order and ranks up between runs (ranks 1-8: scrip, a signature Order, better rests, a
   signature Fitting, an extra Order, better field repairs, a mastery Order). **Relics (R-E18):** kept for good, earned
   by a hero's first win of an expedition (and first Hard win), carried in slots opened at ranks 2, 5 and 8. Every boss

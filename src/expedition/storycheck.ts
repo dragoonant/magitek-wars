@@ -2,7 +2,7 @@
 // the tests. The limits keep scenes short and boxes readable (docs/WRITING-STYLE.md).
 import type { CardDef } from '../engine/types';
 import type { Expedition } from './expeditions';
-import type { HeroStory, Line, StoryEvent, StoryOutcome } from './story';
+import { STORY_PORTRAITS, type HeroStory, type Line, type StoryEvent, type StoryOutcome } from './story';
 
 /** Boxes per scene, [fewest, most]. The finale is the last expedition's victory. */
 export const BOXES = {
@@ -96,6 +96,8 @@ export function storyProblems(s: HeroStory, hero: string, d: Deps): string[] {
   for (const [k, c] of cast) {
     if (!c.name?.trim() || c.name.length > MAX_NAME) out.push(`cast.${k}: name must be 1-${MAX_NAME} characters`);
     if (c.card !== undefined && !d.hasCard(c.card)) out.push(`cast.${k}: no card ${c.card}`);
+    if (c.portrait !== undefined && !(STORY_PORTRAITS as readonly string[]).includes(c.portrait)) out.push(`cast.${k}: no story portrait ${c.portrait}`);
+    if (c.card !== undefined && c.portrait !== undefined) out.push(`cast.${k}: a card or a portrait, not both`);
   }
   for (const e of d.expeditions) {
     const ch = s.chapters?.[e.id as keyof HeroStory['chapters']];

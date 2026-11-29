@@ -20,7 +20,7 @@ export const STORY: HeroStory = {
     ida: { name: 'Sister Ida', card: 'ember-furnacetender' },
     guard: { name: 'Pump Guard' },
     mother: { name: 'Road Mother' },
-    son: { name: 'Her Son' },
+    son: { name: 'Her Son', portrait: 'son' },
     gun: { name: 'Hired Gun' },
     tman: { name: 'Thrumhollow Man', card: 'storm-veteranrunner' },
     deacon: { name: 'Southern Deacon', card: 'ember-arcwelder' },

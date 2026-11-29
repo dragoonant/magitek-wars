@@ -13,7 +13,7 @@ export const STORY: HeroStory = {
     agna: { name: 'Mother Agna Vell', card: 'under-penn' },
     kale: { name: 'Senna Kale', card: 'prism-orrin' },
     maudrey: { name: 'Sovereign Hale', card: 'prism-oren' },
-    tilda: { name: 'Tilda' },
+    tilda: { name: 'Tilda', portrait: 'tilda' },
     brin: { name: 'Brin Tarr', card: 'prism-bracewright' },
     greta: { name: 'Greta Tarr' },
     orla: { name: 'Orla Brisk', card: 'tide-hushwateradept' },
