@@ -355,6 +355,17 @@ function press(x: number, y: number, button: number): void {
   route();
 }
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+// iPhone: a double tap zooms or scrolls the page and a pinch zooms it even with touch-action set, so the page refuses
+// them itself (the game reads pointer events, which still arrive).
+let lastTouchEnd = 0;
+document.addEventListener('touchend', (e) => {
+  const now = performance.now();
+  if (now - lastTouchEnd < 350) e.preventDefault();
+  lastTouchEnd = now;
+}, { passive: false });
+document.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+document.addEventListener('dblclick', (e) => e.preventDefault());
+for (const g of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(g, (e) => e.preventDefault());
 canvas.addEventListener('wheel', (e) => {
   const lm = liveMatch();
   if (lm) {

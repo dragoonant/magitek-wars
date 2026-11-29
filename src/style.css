@@ -1,4 +1,17 @@
-/* Base stylesheet. No text selection, callouts or tap flashes on long press (KB rule 24). */
+/* Base stylesheet. No text selection, callouts or tap flashes on long press (KB rule 24). The page never zooms,
+   scrolls or bounces under a finger: a double tap on iPhone must not move the screen. */
+html,
+body,
+main {
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+}
+
 html,
 body {
   margin: 0;
