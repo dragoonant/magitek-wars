@@ -1093,6 +1093,7 @@ export class ExpeditionScreen {
     const line = lines[i];
     const last = i === n - 1;
     const ink: Ink = o.hot ? 'emberGlow' : 'brassGlint';
+    g.wash(0, 0, HW, HH, 'ink', 0.7);
     panel(g, 20, 14, 472, 420, { glow: o.hot ? 'ember' : 'brassGlint' });
     // the whole stage presses on; the buttons drawn after it sit on top
     this.hots.push({ x: 20, y: 60, w: 472, h: 340, id: 'line-next' });
@@ -1133,7 +1134,8 @@ export class ExpeditionScreen {
       fillRound(g, nx, by - 11, nw, 18, left ? 'brassDark' : 'ironDark', 0.97, 4);
       frame(g, nx, by - 11, nw, 18, ink, 4);
       drawText(g, name, nx + 10, by - 7, { color: 'brassGlint', face: 'display', scale: 1.05 });
-      this.rich(g, line.text, bx + 16, by + 14, bw - 32, 1.25, shown, 'steamWhite', false);
+      // an inner thought, in parentheses, is drawn softer than speech
+      this.rich(g, line.text, bx + 16, by + 14, bw - 32, 1.25, shown, line.text.startsWith('(') ? 'steam' : 'steamWhite', false);
     }
     if (done && !last) {
       const bob = Math.sin(performance.now() / 160) * 1.5;

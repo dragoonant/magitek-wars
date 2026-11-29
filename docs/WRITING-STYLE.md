@@ -73,7 +73,14 @@ The six faction leads are bosses in other heroes' stories and must sound the sam
 - **Grunts and crowds**: short reports and alarm. "Strider on the ridge!", "They're breaking through!"
 
 ### The twelve heroes
-(Each writer fills two lines: how the hero talks, and one sample box.)
+- **Mother Agna Vell** (under-penn): calm, polite, unhurried; "dear"; names every price kindly, never raises her voice;
+  her thoughts read like account entries. "Then we've each brought something to the table, Captain. Let's see whose is worth more."
+- **Corva Lusk** (under-sable): quick, blunt, street-plain, sincere about her runners; short sentences; counts her dead
+  aloud and in her head. "(Five in the tin. Don't let it be six.)"
+- **Cantor Ebbe** (ember-crucible): soft, kind, certain, "friend"; from chapter two the certainty breaks into a plain
+  "No.", and in chapter four into "I don't know yet." "It was owed, friend. And I would pay it again."
+- **Brother Hask** (ember-torva): few, plain words; short honest answers, often just "No."; talks about his hands and
+  what he owes; his doubts go in his thoughts. "I'm not here to break anything. I'm here to see Wilma Fenn."
 
 ## What to avoid
 - Prose paragraphs, scenery, metaphor, "the wind tasted of iron".
