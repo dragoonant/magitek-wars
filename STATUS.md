@@ -1,4 +1,4 @@
-# Status (2026-11-28)
+# Status (2026-11-29)
 
 **Live:** https://dragoonant.github.io/magitek-wars/ is playable: battles against the AI with every deck, a
 hero Campaign in the shape of Path of Champions, a deck builder and the card gallery, with music and sound.
@@ -41,9 +41,12 @@ hero Campaign in the shape of Path of Champions, a deck builder and the card gal
   Tollhook, Oda, Hettie Calloway, Corva Lusk) and a handmade expedition (The Thrumhollow Road 1 star, Across the
   Rimeglass 2, The Gates of Vaskor 3, The Heart of the Underroot 4 (D42, boss Lieutenant Senna Kale); each opens when
   the one before is won). **Story (R-E17):** every hero has a
-  written four-chapter quest, about 7,500-9,000 words each (chapter four is the finale, D42): a chapter intro, a passage before every battle, the
+  written four-chapter quest told in **dialogue boxes** (D43, `docs/WRITING-STYLE.md`): one box at a time with the
+  speakers' faces and a name plate, BACK, SKIP and LOG; about 3,300-4,200 words a hero, every route counted (was
+  7,500-9,000 of prose), so a run reads about a third of a chapter. A chapter intro, a short scene before every battle, the
   hero's own scene at every event stop (real choices, printed outcomes, an aftermath), a camp, the boss confrontation,
-  victory and defeat, and a journal to reread the run (`src/expedition/stories/`, `tools/storycheck.ts`). Every hero
+  victory and defeat, and a journal (LOG) to reread the run (`src/expedition/stories/`, `tools/storycheck.ts`).
+  **New style not yet read by the owner.** Every hero
   starts each run with an innate Order and ranks up between runs (ranks 1-8: scrip, a signature Order, better rests, a
   signature Fitting, an extra Order, better field repairs, a mastery Order). **Relics (R-E18):** kept for good, earned
   by a hero's first win of an expedition (and first Hard win), carried in slots opened at ranks 2, 5 and 8. Every boss

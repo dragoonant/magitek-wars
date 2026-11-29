@@ -1060,8 +1060,9 @@ export class ExpeditionScreen {
     this.player(g, r, `scene:${key}:${r.scenes.length}`, t.lines, { label, title: t.title, hot, end, endId: 'scene-next' });
   }
 
-  /** The face of a speaker: a hero card's portrait, or the middle of a card's art. */
+  /** The face of a speaker: a hero card's portrait, or the middle of a card's art; '?' while unnamed. */
   private face(g: Gfx, card: string | undefined, x: number, y: number, s: number, lit: boolean, unknown: boolean, ink: Ink): void {
+    if (!card && !unknown) return; // a speaker with no face card: the name plate only
     fillRound(g, x, y, s, s, 'ink', 0.85, 4);
     const img = unknown || !card ? null : def(card).type === 'hero' ? portrait(card) : cardArt(card);
     if (img) {

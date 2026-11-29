@@ -576,7 +576,8 @@ export const STORY: HeroStory = {
               after: [
                 L('venn', `All right. The rod goes in my apron.`),
                 L('piper', `Hear it? This is the root's note. Lower than the Crystal's, and steadier.`),
-                L('venn', `(It's very nearly the note Ansel used to hum.) ...I won't write anything down for a while.`),
+                L('venn', `(It's very nearly the note Ansel used to hum.)`),
+                L('venn', `...I won't write anything down for a while.`),
               ],
             },
             {

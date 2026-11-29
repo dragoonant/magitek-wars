@@ -73,6 +73,20 @@ The six faction leads are bosses in other heroes' stories and must sound the sam
 - **Grunts and crowds**: short reports and alarm. "Strider on the ridge!", "They're breaking through!"
 
 ### The twelve heroes
+- **Marshal Ilse Corrow** (prism-tamsin): as the lead above; her doubts go in her thoughts, and her corporal Edda asks
+  the questions. "Stand them down. Corporal, line forty-four. Thrumhollow. Not burned. Reason: the Marshal's refusal."
+- **Archwright Tobias Venn** (prism-ysolde): polite, careful, apologetic; thinks in figures and says them aloud; gentle
+  with machines, hard on himself. "Nine seconds. A healthy root holds the light for forty."
+- **Cantor Ebbe**, **Captain Dasha Quill**, **Speaker Ulla**, **Mother Agna Vell** as heroes keep their lead voices above.
+- **Speaker Ulla** (coil-aruvi): slow, patient, never a contraction, short sentences with weight; the root is a living
+  person in pain; her thoughts carry her guilt over the old bargain. The roots themselves speak to her ("The Ninth
+  Root", name plate only). "I gave it my years. Enough for a hungry winter to be only a cold one."
+- **Oda, Seed-Sower** (coil-halcy): young, quick, earnest, full of contractions; "Mam"; talks aloud to her cuttings;
+  doubts herself in her thoughts, then talks herself round. "(So I'm a thief now. Well. Somebody had to do something.)"
+- **Wren Ashby** (storm-jax): quick, young, plain; rail words (sidings, points, buffers); short sentences; much doubt
+  in her thoughts; calls people by name. "I'm not running."
+- **Loftkeeper Hettie Calloway** (storm-odile): warm, firm, practical; calls the young ones "pet"; starts decisions
+  with "Right."; talks in weather and kite terms. "Right. Fingers, bend. Knees, up. Back down."
 - **Captain Dasha Quill** (tide-maren): quick and warm, "love", prices everything out loud; keeps her doubts in her
   thoughts; never jokes about her crew. "I know, Ivo. I'm not losing you to the Hall's winches. Not for sixty thousand, not for anything."
 - **Bram Tollhook** (tide-corra): slow, plain, short sentences; counts anchors, cables, tons and people; "Right.",
