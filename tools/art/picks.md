@@ -8,7 +8,7 @@ Every piece in `public/art/` with the job and seed it came from (`tools/art/jobs
 |---|---|---|
 | `art/title/backdrop.png` | `bg-dusk` seed 3106 (of 8 dusk, 8 night) | scene 256 x 224, 96 colours |
 | `art/title/emblem.png` | `emblem` seed 3804 (of 6) | sprite 40 tall, 32 colours |
-| `art/title/wren.png`, `ilse`, `ulla`, `vell`, `ebbe`, `dasha` | PLAN D45: one Gemini group picture, candidate 2 of 3 (`tools/art/jobs-title-cast.mjs`; candidate 0 gave Dasha two maps, 0 and 1 gave Ulla pointed ears) | `tools/art/build-title-cast.mjs`: cut apart, one scale, tallest 54, 32 colours |
+| `art/title/wren.png`, `ilse`, `ulla`, `vell`, `ebbe`, `dasha` | PLAN D45: one Gemini group picture at the house sprite proportion, candidate 2 of 4 (`tools/art/jobs-title-cast.mjs`; 0 came out too tall, 3 put a cross on Ebbe) | `tools/art/build-title-cast.mjs`: cut apart, one scale, tallest 48, 32 colours |
 
 ## Faction emblems (`tools/art/jobs-world.mjs`, sprite 32 tall)
 | File | Render |

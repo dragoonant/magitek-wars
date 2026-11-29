@@ -62,7 +62,7 @@ battlefields behind smoked glass and brass, not a 16-bit cartridge.
 The owner chose a reference sheet of 18 standing character sprites on a flat navy ground (2026-11-26: "here's the
 art style i want you to use"). What we take from it is **how the sprites are drawn**, measured here; none of its
 characters, costumes or creatures are reproduced, and the sheet is not used as LoRA training data (PLAN D3).
-- **Proportions:** about 2.8 head-heights; the head (hair included) is about 35% of the sprite's height; shoulders
+- **Proportions (enforced, PLAN D45):** never regular human proportions; about 2.8 head-heights; the head (hair included) is about 35% of the sprite's height; shoulders
   about 1.4 times the head's width; legs about one head long; hands and boots drawn large and solid (about a third
   of a head each) so they read at small size.
 - **Pose:** standing three-quarter view facing the viewer's left or right, feet planted, weapon or prop held at the

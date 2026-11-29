@@ -10,12 +10,12 @@ import { rgba } from './palette';
 
 /** Where each lead stands: feet on the cliff top (y), left edge x. Left group faces right, right group left. */
 export const CAST: readonly { id: string; x: number; y: number }[] = [
-  { id: 'wren', x: 4, y: 151 },
-  { id: 'ilse', x: 25, y: 151 },
-  { id: 'ulla', x: 49, y: 151 },
-  { id: 'vell', x: 197, y: 152 },
+  { id: 'wren', x: 5, y: 151 },
+  { id: 'ilse', x: 26, y: 151 },
+  { id: 'ulla', x: 47, y: 151 },
+  { id: 'vell', x: 195, y: 152 },
   { id: 'ebbe', x: 215, y: 152 },
-  { id: 'dasha', x: 234, y: 151 },
+  { id: 'dasha', x: 231, y: 151 },
 ];
 
 interface Star { x: number; y: number; phase: number }

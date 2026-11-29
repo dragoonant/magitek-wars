@@ -12,7 +12,7 @@ const sharp = require('sharp');
 /** The candidate shipped. */
 export const PICK = 2;
 /** Logical height of the tallest figure. */
-export const TALL = 54;
+export const TALL = 48;
 /** A flat colour no figure uses, painted over the ground so snap.mjs cuts cleanly around black cloth on navy. */
 const KEY = [248, 0, 248];
 const TOL = 20;
