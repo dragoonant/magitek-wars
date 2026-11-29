@@ -7,7 +7,7 @@ import { autoDeck, collectible } from '../data/decks';
 import type { Difficulty } from '../ai/ai';
 import { cardFor, eventCrystal } from '../run/events';
 import { chapterOf } from './storyreg';
-import type { Line, StoryOutcome } from './story';
+import type { Line, StoryChoice, StoryOutcome } from './story';
 import { HEROES, RANK_FIELD, RANK_REST, RANK_SCRIP, XP, hero, relicSlots, starterList } from './heroes';
 import { ORDERS, OFFERABLE, order, type RunOrder } from './orders';
 import { OFFERABLE_FITTINGS, canFit, engineFitting, fitting } from './fittings';
@@ -216,6 +216,35 @@ const BOSS_NAMES: Record<FactionId, string> = {
   storm: 'Foreman Otto Brandt', coil: 'Speaker Ulla of the Ninth Root', under: 'Mother Agna Vell', tide: 'Captain Dasha Quill',
   ember: 'Cantor Ebbe', prism: 'Marshal Ilse Corrow',
 };
+
+/** The card that speaks for a boss in battle (R-E20), by the boss's name. */
+const BOSS_CARDS: Record<string, string> = {
+  'Foreman Otto Brandt': 'storm-ness', 'Speaker Ulla of the Ninth Root': 'coil-aruvi', 'Mother Agna Vell': 'under-penn',
+  'Captain Dasha Quill': 'tide-maren', 'Cantor Ebbe': 'ember-crucible', 'Marshal Ilse Corrow': 'prism-tamsin',
+  'Lieutenant Senna Kale': 'prism-orrin',
+};
+
+/**
+ * Who speaks in the battle at hand, and the lines the story gives them (R-E20): the hero commands the player's side;
+ * a boss commands the foe's (an ordinary foe has no commander). The hero opens the first battle after an event stop
+ * with that choice's `bark`; the boss opens its battle with the `boss` line of the run's last choice.
+ */
+export function battleVoices(r: RunState): { leads: [string | null, string | null]; opening: [string | null, string | null] } {
+  const b = r.battle;
+  if (!b) throw new Error('run: no battle to speak in');
+  const boss = b.kind === 'boss' ? BOSS_CARDS[b.foeName] ?? null : null;
+  const ch = chapterOf(r.hero, r.expedition);
+  const picked = (key: string): StoryChoice | null => { const [, id, n] = key.split(':'); return ch.events[id]?.choices[Number(n)] ?? null; };
+  const isFight = (k: string) => k === 'boss' || k.startsWith('battle:');
+  // the scenes so far end with this battle's own; look back from the one before it
+  const past = r.scenes.slice(0, isFight(r.scenes[r.scenes.length - 1] ?? '') ? -1 : undefined);
+  let last: StoryChoice | null = null, fresh = true;
+  for (let i = past.length - 1; i >= 0 && !last; i--) {
+    if (past[i].startsWith('event:')) last = picked(past[i]);
+    else if (isFight(past[i])) fresh = false;
+  }
+  return { leads: [r.hero, boss], opening: [last && fresh && !boss ? last.bark : null, last && boss ? last.boss : null] };
+}
 
 const engineOrder = (o: RunOrder): Order => ({
   id: o.id, name: o.name, text: o.text,

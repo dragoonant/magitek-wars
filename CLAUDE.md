@@ -30,12 +30,14 @@ any other published game, book or show: no names, characters, places, story, car
   `src/match/` (battle screen, deck select, session, log text), `src/run/` (campaign rules and screens, spec 20),
   `src/expedition/` (the Campaign: the Path of Champions-style mode, spec 21; stories in `stories/`, checked by
   `tools/storycheck.ts`).
+- Barks (PLAN D46): what units and heroes say in battle. Lines in `src/data/barks/` (one file per faction) and on story
+  choices (`bark`, `boss`); who speaks and when in `src/match/barks.ts` (from the log only); checked by `tools/barkcheck.ts`.
 - Card names and words follow `docs/RESKIN.md` (Crystal, tactic); art pipeline in `tools/art/`, LoRA in `tools/lora/`.
 - `tests/` Vitest (rule-id tests, one behaviour test per card and hero); `tools/sim.ts` arena; `tools/runsim.ts`
   campaign bench; `tools/expsim.ts` Expeditions bench; `tools/gate.ts`. `?auto&fast` in the URL lets the AI play both seats of a battle.
 
 ## Commands
-`npm run dev` · `npm test` · `npm run typecheck` · `npm run sim -- --games 100 --a normal --b random` · `npx tsx tools/cardstats.ts` (per-card value, BALANCE B-6) · `npx tsx tools/tourney.ts` (premade band, PLAN D31) · `npm run herosim -- --games 1104 --by-deck` (how often each hero ascends) · `npm run gate`
+`npm run dev` · `npm test` · `npm run typecheck` · `npm run sim -- --games 100 --a normal --b random` · `npx tsx tools/cardstats.ts` (per-card value, BALANCE B-6) · `npx tsx tools/tourney.ts` (premade band, PLAN D31) · `npx tsx tools/barkcheck.ts` (battle lines) · `npm run herosim -- --games 1104 --by-deck` (how often each hero ascends) · `npm run gate`
 
 ## Deploy
 Push to `main` runs the gates and deploys to GitHub Pages (`.github/workflows/deploy.yml`).

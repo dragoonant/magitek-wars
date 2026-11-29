@@ -345,7 +345,7 @@ export interface LogEntry {
   tcard?: string;
   n?: number;
   m?: number;
-  /** Free detail: keyword list, end reason. */
+  /** Free detail: keyword list, end reason; `attack` lists the attackers' iids, `blocks` its pairs as blocker>attacker. */
   s?: string;
   /** Card id of the ability/glyph that caused this, when it is a consequence. */
   via?: string;

@@ -7,8 +7,10 @@ import { chooseAction } from '../src/ai/ai';
 import { canDraw } from '../src/font';
 import {
   DEPOT, FIELD_REPAIR, MIN_DECK, REST_REPAIR, buy, canRemove, choices, chooseEvent, choosePick, continueEvent, continueScene, enter, finishBattle, fit, fitTargets,
-  foeDeck, foeName, leaveDepot, newRun, removeForEvent, rest, stop, takeReward, type RunState,
+  battleVoices, foeDeck, foeName, leaveDepot, newRun, removeForEvent, rest, stop, takeReward, type RunState,
 } from '../src/expedition/run';
+import { chapterOf } from '../src/expedition/storyreg';
+import type { StoryChoice } from '../src/expedition/story';
 import { HEROES, MAX_RANK, RANK_XP, XP, hero, rankOf, rankUnlock, starterList } from '../src/expedition/heroes';
 import { ORDERS, OFFERABLE, order } from '../src/expedition/orders';
 import { FITTINGS, canFit, engineFitting, fitting } from '../src/expedition/fittings';
@@ -374,6 +376,48 @@ describe('spec 21: the hero campaign', () => {
     for (const f of FITTINGS) {
       expect(canDraw(`${f.name}: ${f.text}`.toUpperCase()), f.id).toBe(true);
       expect(Object.keys(engineFitting(f.id))).not.toContain('rarity');
+    }
+  });
+
+  it('R-E20 the story speaks in battle: the hero opens the fight after an event with that choice, the boss opens with the last one', () => {
+    for (const h of HEROES) {
+      for (const e of EXPEDITIONS) {
+        const r: RunState = begin(h.id, e.id, 5, 8);
+        let last: StoryChoice | null = null, fresh = false, bosses = 0, guard = 0;
+        while (r.phase !== 'lost' && r.phase !== 'won' && guard++ < 80) {
+          if (r.phase === 'scene') { continueScene(r); continue; }
+          if (r.phase === 'map') { const c = choices(r); go(r, (c.find((s) => s.kind === 'event') ?? c[0]).id); }
+          if ((r.phase as string) === 'scene') continue;
+          if (r.phase === 'battle') {
+            const v = battleVoices(r);
+            expect(v.leads[0]).toBe(h.id);
+            if (r.battle!.kind === 'boss') {
+              bosses += 1;
+              expect(def(v.leads[1]!).type, `${h.id} ${e.id}`).toBe('hero');
+              expect(v.opening, `${h.id} ${e.id}`).toEqual([null, last ? last.boss : null]);
+            } else {
+              expect(v.leads[1]).toBeNull();
+              expect(v.opening, `${h.id} ${e.id} ${r.at}`).toEqual([last && fresh ? last.bark : null, null]);
+            }
+            fresh = false;
+            finishBattle(r, 0, r.crystal);
+            if ((r.phase as string) === 'reward') takeReward(r, 0);
+          } else if (r.phase === 'rest') rest(r, { kind: 'repair' });
+          else if (r.phase === 'depot') leaveDepot(r);
+          else if (r.phase === 'event') {
+            const i = [0, 1, 2].find((k) => chooseEvent(r, k) === null)!;
+            last = chapterOf(h.id, e.id).events[r.event!.id].choices[i];
+            fresh = true;
+            continueEvent(r);
+            if ((r.phase as string) === 'eventRemove') removeForEvent(r, r.deck[r.deck.length - 1]);
+          }
+          if ((r.phase as string) === 'pick') choosePick(r, r.pick!.options[0] ?? null);
+          if ((r.phase as string) === 'fit') fit(r, fitTargets(r, r.fitWith!.id)[0] ?? null);
+        }
+        expect(r.phase, `${h.id} ${e.id}`).toBe('won');
+        expect(bosses).toBe(1);
+        expect(last, `${h.id} ${e.id}: the route through events met one`).not.toBeNull();
+      }
     }
   });
 

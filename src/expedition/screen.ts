@@ -17,7 +17,7 @@ import { HH, HW, Match } from '../match/board';
 import { Session } from '../match/session';
 import { cardGrid, confirmCard, grouped, lens, miniCard, scrollButtons, zoomCard } from '../cardgrid';
 import {
-  DEPOT, FACTION_NAMES, HARD, MIN_DECK, bossName, foeName, buy, canRemove, choices, chooseEvent, choosePick, continueEvent, continueScene,
+  DEPOT, FACTION_NAMES, HARD, MIN_DECK, battleVoices, bossName, foeName, buy, canRemove, choices, chooseEvent, choosePick, continueEvent, continueScene,
   deckFittings, depotPrice, describeOutcome, enter, migrateRun, exp, finishBattle, fit, fitTargets, leaveDepot, newRun, removeForEvent, rest, restRepair,
   sceneText, stop, takeReward, whyNotChoice, type RunState,
 } from './run';
@@ -259,6 +259,7 @@ export class ExpeditionScreen {
     this.match = new Match(session, `${KIND_STYLE[b.kind].name}: ${b.foeName}`);
     this.match.endLabel = 'CONTINUE';
     if (b.kind === 'boss') this.match.mood = 'tense';
+    this.match.voices = battleVoices(this.run!); // R-E20: the hero commands, a boss answers, the story's lines open
     this.savedActions = -1;
   }
 
