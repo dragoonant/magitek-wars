@@ -1,4 +1,4 @@
-// Barks (PLAN D45): the short lines units and heroes say in battle, shown as speech bubbles. Text is data: plain
+// Barks (PLAN D46): the short lines units and heroes say in battle, shown as speech bubbles. Text is data: plain
 // strings in the voices of docs/WRITING-STYLE.md. src/match/barks.ts decides who speaks and when, from the log only.
 
 /** The moments a bark can be spoken on. `sees` is pair-only: a hero reacting to a named enemy arriving. */

@@ -1,4 +1,6 @@
 // Title screen art (PLAN D13): a backdrop at the 256 x 224 aspect (8:7) and the six faction leads for the lineup.
+// The ch-* jobs are superseded by PLAN D45 (tools/art/jobs-title-cast.mjs): six separate renders came out in six different
+// proportions. Kept as the record of the D13 lineup.
 const T = 'mkw16 pixel art, ';
 const CH = 'a 16-bit game character sprite, standing, three-quarter view, plain navy background, ';
 const SC = 'a 16-bit game background scene, wide view, no characters, ';

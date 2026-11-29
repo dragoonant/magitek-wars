@@ -1,4 +1,4 @@
-// Who speaks, and when (PLAN D45). The engine's log is the only trigger, as it is for effects and sound: a BarkTrack
+// Who speaks, and when (PLAN D46). The engine's log is the only trigger, as it is for effects and sound: a BarkTrack
 // reads log entries in order and returns the bubbles each one calls for. It is display only (no rule reads it, the AI
 // never sees it), and it is a pure function of the log and the battle's seed, so a resumed battle rebuilds the same
 // lines for the log drawer. It never touches the engine's RNG.

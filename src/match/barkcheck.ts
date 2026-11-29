@@ -1,4 +1,4 @@
-// What a complete, readable set of barks is (PLAN D45), as a list of problems: used by tools/barkcheck.ts and the
+// What a complete, readable set of barks is (PLAN D46), as a list of problems: used by tools/barkcheck.ts and the
 // tests. The limits keep a bubble to two short lines; the required occasions keep every hero talking.
 import { FACTION_BARKS } from '../data/barks/index';
 import { MAX_BARK, OCCASIONS, type BarkSet, type Occasion } from '../data/barks/types';

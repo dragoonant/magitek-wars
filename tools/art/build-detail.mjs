@@ -4,7 +4,7 @@
 //   portraits  public/art/hd/portraits/<id>.webp    288 x 288 (6 x 48)
 //   fields     public/art/hd/fields/<key>.webp      1024 x 896 (4 x 256 x 224, the render's own size)
 //   emblems    public/art/hd/emblems/<key>.webp     6 x the snapped sprite, cut out with the same mask
-//   title      public/art/hd/title/backdrop.webp    4 x; the emblem and the six leads 6 x
+//   title      public/art/hd/title/backdrop.webp    4 x; the emblem 6 x (the six leads: build-title-cast.mjs)
 // Picks: the same as the pixel art (tools/art/picks.md, card-picks.txt, portrait-picks.txt).
 // usage: node tools/art/build-detail.mjs <lora-trainer art dir>   (holds cards/, portraits/, title/, world/)
 import { readFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -33,11 +33,8 @@ function need(src) {
 
 // Title, emblems and battlefields: the seeds in tools/art/picks.md.
 const TITLE = [['backdrop', 'bg-dusk', 3106]];
-const TITLE_SPRITES = [
-  ['emblem', 'emblem', 3804, 40, false], ['wren', 'ch-wren', 3301, 48, true], ['ilse', 'ch-ilse', 3201, 48, true],
-  ['ulla', 'ch-ulla', 3403, 48, true], ['vell', 'ch-vell', 3701, 48, false], ['ebbe', 'ch-ebbe', 3601, 48, false],
-  ['dasha', 'ch-dasha', 3503, 48, false],
-];
+// The six leads are not here: they are cut from one group picture (PLAN D45, tools/art/build-title-cast.mjs).
+const TITLE_SPRITES = [['emblem', 'emblem', 3804, 40, false]];
 const EMBLEMS = [['dominion', 5002], ['gauge', 5404], ['sedgekin', 5304], ['gale', 5204], ['choir', 5101], ['blackwick', 5501]];
 const FIELDS = [['vaskor', 5603], ['thrumhollow', 5702], ['sedgemere', 6002], ['kitebarrow', 5902], ['hush', 6101], ['greying', 6202], ['rimeglass', 5802]];
 

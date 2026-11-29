@@ -85,7 +85,7 @@ against the AI. Rule ids (R-E...) are cited in code and tests. Ambiguities becom
 - **R-E19 Hard mode.** Once any hero has won an expedition it can be played on Hard: every foe has 4 more Crystal (cap
   20), one AI level more and Bulwark Drill (+0|+1), and rank XP is half again.
 - **R-E20 Battle lines.** In a run's battles the lead hero commands the player's side and a boss commands the foe's
-  (an ordinary foe has no commander): they speak in bubbles (PLAN D45). Every story choice carries two lines: `bark`,
+  (an ordinary foe has no commander): they speak in bubbles (PLAN D46). Every story choice carries two lines: `bark`,
   which the hero says as the first battle after that event stop opens (not a boss battle), and `boss`, which the
   chapter's boss says as the boss battle opens, about the run's last choice; the hero then answers with their line
   for that boss, if they have one. Display only: no rule reads them. `tools/storycheck.ts` requires both on every

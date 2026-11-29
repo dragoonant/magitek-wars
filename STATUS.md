@@ -21,7 +21,9 @@ hero Campaign in the shape of Path of Champions, a deck builder and the card gal
 - **Re-skin (D12, D16, D24):** every card and hero has its Magitek Wars name and text; the Spire is printed as the
   Crystal (each nation's heart crystal) and a glyph as a tactic; the magic substance is crystal, not "gloam"
   (`docs/RESKIN.md`, audit-checked). Card ids and the spec's internal words are unchanged.
-- **Title (D13):** Vaskor at dusk with the six faction leads; menu CAMPAIGN, QUICK BATTLE, CONTINUE, DECK BUILDER,
+- **Title (D13, D45):** Vaskor at dusk with the six faction leads, redrawn together in one picture at the house
+  sprite proportion (about 2.8 heads tall) so they share one style and scale, each matching their hero card (owner:
+  "much better"). Card pictures keep their mixed proportions for now (owner's call); menu CAMPAIGN, QUICK BATTLE, CONTINUE, DECK BUILDER,
   CARD GALLERY, CREDITS.
 - **Quick battle (D17):** 24 premade decks, six single-faction decks and any saved legal deck, against a chosen or
   random foe deck at three AI levels. The battle screen is the **Clockface** (D37): each player is a dial (the
@@ -55,7 +57,7 @@ hero Campaign in the shape of Path of Champions, a deck builder and the card gal
   has a **second phase** when its Crystal runs low; **Hard mode (R-E19)** opens for any won expedition. Stops: battle,
   elite, boss, rest, depot, story event, command post (Orders), parts cache (Fittings), recruiting post. Balance R-5,
   R-6 (every hero 45-70% across expeditions one to three).
-- **Unit talk (D45, spec 21 R-E20):** units and heroes speak in battle, in speech bubbles (smoked glass, brass frame,
+- **Unit talk (D46, spec 21 R-E20):** units and heroes speak in battle, in speech bubbles (smoked glass, brass frame,
   a tail to the speaker; a commander speaks from their dial with a name). Occasions: played, attacking, blocking,
   destroyed, destroying an enemy, recalled, Ascending (the line is on the Ascension screen); and for each side's
   commander the opening, a tactic, a Crystal running low, a friendly hero lost, victory and defeat. All 24 heroes have
@@ -87,7 +89,7 @@ hero Campaign in the shape of Path of Champions, a deck builder and the card gal
   `feat/flux-studio-lora` of `dragoonant/local-ai-studio` (not merged).
 
 ## Waiting on the owner
-- Unit talk (D45): play a few battles and a Campaign chapter and say whether the bubbles are too many, too few or in the way, and whether the heroes sound like themselves. Known loose end: Foreman Brandt's town is "four hundred families" in the style guide and his lines, but "six hundred" in the two Gale Exchange stories; say which is right.
+- Unit talk (D46): play a few battles and a Campaign chapter and say whether the bubbles are too many, too few or in the way, and whether the heroes sound like themselves. Known loose end: Foreman Brandt's town is "four hundred families" in the style guide and his lines, but "six hundred" in the two Gale Exchange stories; say which is right.
 - Listen to the new ElevenLabs music and effects (D38); play-test the B-6 card changes and the retuned premades (B-7), whether heroes now ascend often enough (D32), the battles, the Campaign (D41: the twelve stories, the six new heroes, relics, boss phases and Hard mode; difficulty R-5) and the deck builder.
 - Q2 interface concept and Q5 re-skin map (`PLAN.md`), kept as built for now.
 - Flux Studio: merge `feat/flux-studio-lora` (fast-forward) and restart the studio.
@@ -98,4 +100,4 @@ hero Campaign in the shape of Path of Champions, a deck builder and the card gal
    Dasha Quill is the weakest hero and Mother Agna Vell the strongest; Hard mode is untuned. Next content: relic and
    Order art, Campaign music, a fifth chapter only if the owner wants the stories to go on.
 2. Art: a prompt pass for cards that drifted to modern-war looks, now with v3.
-3. Sound: spoken hero lines for the barks (D45 stage 4; the manifest's voice list is empty), with ElevenLabs voices if the owner wants them.
+3. Sound: spoken hero lines for the barks (D46 stage 4; the manifest's voice list is empty), with ElevenLabs voices if the owner wants them.

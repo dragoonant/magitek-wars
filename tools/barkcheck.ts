@@ -1,4 +1,4 @@
-// Bark checker (PLAN D45): every hero has its lines, every line fits its bubble, every card named is real.
+// Bark checker (PLAN D46): every hero has its lines, every line fits its bubble, every card named is real.
 //   npx tsx tools/barkcheck.ts [--silent]   (--silent also lists the units that never speak)
 import { ALL_CARDS } from '../src/data/cards/index';
 import { FACTION_BARKS } from '../src/data/barks/index';

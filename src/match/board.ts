@@ -91,7 +91,7 @@ function pathOf(a: Action): string[] {
 }
 
 
-/** The bubble setting (PLAN D45), kept in this browser. */
+/** The bubble setting (PLAN D46), kept in this browser. */
 type Talk = 'all' | 'heroes' | 'off';
 const TALK_KEY = 'magitek-wars.talk';
 const TALK_LABEL: Record<Talk, string> = { all: 'UNIT TALK: EVERYONE', heroes: 'UNIT TALK: HEROES ONLY', off: 'UNIT TALK: OFF' };
@@ -136,7 +136,7 @@ export class Match {
   /** Units summoned by a queued event: hidden until their turn, then they fly in from the hand. */
   private arrive = new Map<string, { born: number; seat: Seat }>();
   private seenLog = -1;
-  /** Barks (PLAN D45): who speaks is decided from the log alone; the bubbles on screen, one a side at a time. */
+  /** Barks (PLAN D46): who speaks is decided from the log alone; the bubbles on screen, one a side at a time. */
   private barks: BarkTrack | null = null;
   private bubbles: { bark: Bark; born: number; life: number }[] = [];
   /** Who commands each side and any campaign opening lines; a campaign battle sets it (spec 21 R-E20). */
@@ -2221,7 +2221,7 @@ export class Match {
     button(g, 'CLOSE', x + w - 10 - cw, y + 6, { h: 15, state: this.hover?.id === 'log' ? 'hot' : 'on' });
     this.hots.push({ x: x + w - 10 - cw, y: y + 6, w: cw, h: 15, id: 'log', kind: 'button' });
     rule(g, x + 10, y + 26, w - 20);
-    // what was said (PLAN D45) is printed under the event that caused it, in the speaker's side's colour
+    // what was said (PLAN D46) is printed under the event that caused it, in the speaker's side's colour
     const said = new Map<number, Bark[]>();
     for (const b of this.barkTrack().said) if (this.shows(b)) said.set(b.i, [...(said.get(b.i) ?? []), b]);
     const lines = v.log.flatMap((e, n) => [
