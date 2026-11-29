@@ -198,16 +198,22 @@ export function decide(v: GameState, seat: Seat, level: Difficulty, rnd: () => n
   const score = (c: GameState | null): number => {
     if (!c) return -Infinity;
     quiet(c);
-    return (reply ? afterEnemyAttack(c, seat) : evaluate(c, seat)) + noise();
+    return reply ? afterEnemyAttack(c, seat) : evaluate(c, seat);
   };
   const baseline = hold ? (reply ? afterEnemyAttack(hold, seat) : evaluate(hold, seat)) : -Infinity;
 
   let best: Action = { type: 'pass' };
   let bestGain = W.eps;
   const mayAttack = acts.some((a) => a.type === 'declare');
+  // A play that leaves the board no better than holding the card (a mass buff with no allies, a this-round buff
+  // with no fight to use it in, a heal at full Integrity) is never made: the Recruit misjudges how much a play
+  // is worth, but it does not throw a card away for nothing.
+  const wasted = new Set<Action>();
   for (const a of acts) {
     if (a.type === 'pass' || a.type === 'concede' || a.type === 'declare') continue;
-    let gain = score(sim(base, a)) - baseline;
+    const real = score(sim(base, a)) - baseline;
+    if (real <= -W.card + W.eps) { wasted.add(a); continue; }
+    let gain = real + noise();
     if (a.type === 'play') {
       const hc = v.players[seat].hand.find((h) => h.iid === a.iid);
       // Develop before attacking: a unit played now can attack this round (R-U3).
@@ -230,7 +236,7 @@ export function decide(v: GameState, seat: Seat, level: Difficulty, rnd: () => n
   if (level === 'easy' && best.type === 'play' && v.phase === 'main' && rnd() < 0.2) return { type: 'pass' }; // and sometimes dawdles
   if (level === 'easy' && best.type === 'pass' && rnd() < 0.15) {
     // The Apprentice sometimes fires off whatever it can.
-    const plays = acts.filter((a) => a.type === 'play');
+    const plays = acts.filter((a) => a.type === 'play' && !wasted.has(a));
     if (plays.length) return plays[Math.floor(rnd() * plays.length)];
   }
   return best;
