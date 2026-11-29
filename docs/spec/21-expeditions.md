@@ -66,12 +66,17 @@ against the AI. Rule ids (R-E...) are cited in code and tests. Ambiguities becom
 - **R-E16 Saving.** The run saves after every stop and every battle move (KB rule 22) in its own slot, separate from
   the single-battle save and from the campaign's (spec 20). The profile saves whenever XP or an unlock changes.
 
-- **R-E17 Story.** Every hero has a written quest (`src/expedition/stories/<hero>.ts`, PLAN D41): one chapter per
-  expedition (four: The Thrumhollow Road, Across the Rimeglass, The Gates of Vaskor, The Heart of the Underroot), with an intro (shown when the expedition begins), a passage for every battle and elite stop (shown in
-  its briefing), the hero's scene for every event stop (R-E11), a camp (shown at the first rest stop), the boss
-  confrontation (shown before the boss battle), a victory and a defeat. Chapter four's victory is the finale of the whole story; chapter three's resolves the hero's first quest and leads into the fourth. The
-  journal shows every scene of the run so far. `tools/storycheck.ts` and the tests hold every story to the same
-  minimum length and check every card and Order it grants.
+- **R-E17 Story.** Every hero has a written quest (`src/expedition/stories/<hero>.ts`, PLAN D41, D43): one chapter per
+  expedition (four: The Thrumhollow Road, Across the Rimeglass, The Gates of Vaskor, The Heart of the Underroot), with
+  an intro (played when the expedition begins), a scene for every battle and elite stop (played before its briefing),
+  the hero's scene for every event stop (R-E11), a camp (played at the first rest stop), the boss confrontation
+  (played before the boss battle), a victory and a defeat. Chapter four's victory is the finale of the whole story;
+  chapter three's resolves the hero's first quest and leads into the fourth. A scene is **dialogue boxes**
+  (docs/WRITING-STYLE.md), shown one at a time with the speaker's face and name: a press shows the whole box, the next
+  press the next box; BACK, SKIP (to the last box) and LOG (the journal: every scene of the run so far, as who said
+  what). An event's choices appear under its last box. `tools/storycheck.ts` and the tests hold every story to the
+  same limits (boxes per scene, characters per box, words per chapter, speakers in the cast) and check every card and
+  Order it grants.
 - **R-E18 Relics.** Relics are kept between runs and shared by every hero (the profile). A hero's first win of an
   expedition earns a pick of 1 of 3 relics not yet owned, of the tier its stars give (1-3); a hero's first Hard win
   earns a tier 3 pick. Ranks 2, 5 and 8 each open a relic slot; relics are equipped on the expedition pick and work

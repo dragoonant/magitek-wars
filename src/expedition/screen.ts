@@ -22,6 +22,7 @@ import {
   sceneText, stop, takeReward, whyNotChoice, type RunState,
 } from './run';
 import { chapterOf, storyOf } from './storyreg';
+import { heroKey, type Line } from './story';
 import { HEROES, MAX_RANK, hero, rankUnlock, relicSlots, type RunHero } from './heroes';
 import { order } from './orders';
 import { fitting } from './fittings';
@@ -116,6 +117,11 @@ export class ExpeditionScreen {
   private page = 0;
   private pages = 1;
   private pageKey = '';
+  /** The dialogue player (PLAN D43): which scene, which box, when the box began, whether it is shown in full. */
+  private li = { key: '', i: 0, t0: 0, full: false };
+  /** What the current scene's last box leads to (a press id), or null when choices follow it; its box count. */
+  private lineEnd: string | null = null;
+  private lineN = 0;
   private journalOpen = false;
   /** The relic picker for the chosen hero (R-E18). */
   private relicsOpen = false;
@@ -278,9 +284,11 @@ export class ExpeditionScreen {
   // ---------- input ----------
   key(code: string): void {
     if (this.match) { this.match.key(code); return; }
-    const paging = this.journalOpen || this.run?.phase === 'scene';
-    if (paging && (code === 'ArrowRight' || code === 'Enter' || code === 'Space')) { this.press(this.journalOpen ? 'jr-next' : 'scene-next'); return; }
-    if (paging && code === 'ArrowLeft') { this.press('page-prev'); return; }
+    const fwd = code === 'ArrowRight' || code === 'Enter' || code === 'Space';
+    if (this.journalOpen && fwd) { this.press('jr-next'); return; }
+    if (this.journalOpen && code === 'ArrowLeft') { this.press('page-prev'); return; }
+    if (this.lineN && !this.journalOpen && fwd) { this.press('line-next'); return; }
+    if (this.lineN && !this.journalOpen && code === 'ArrowLeft') { this.press('line-prev'); return; }
     if (code === 'Escape' && this.journalOpen) { this.journalOpen = false; return; }
     if (code === 'Escape' && this.relicsOpen) { this.relicsOpen = false; return; }
     if (code === 'Escape') {
@@ -392,9 +400,17 @@ export class ExpeditionScreen {
     if (k === 'stop') { enter(r, v); this.foeDeckOpen = false; this.save(); return; }
     if (k === 'fight') { this.startBattle(); this.save(); return; }
     if (k === 'foedeck') { this.foeDeckOpen = !this.foeDeckOpen; return; }
+    // the dialogue player (PLAN D43): a press finishes the box being typed, then moves to the next box
+    if (k === 'line-next') {
+      if (!this.li.full) { this.li.full = true; return; }
+      if (this.li.i + 1 < this.lineN) { this.li = { ...this.li, i: this.li.i + 1, t0: performance.now(), full: false }; return; }
+      if (this.lineEnd) this.press(this.lineEnd);
+      return;
+    }
+    if (k === 'line-prev') { if (this.li.i > 0) this.li = { ...this.li, i: this.li.i - 1, full: true }; return; }
+    if (k === 'line-skip') { this.li = { ...this.li, i: Math.max(0, this.lineN - 1), full: true }; return; }
     if (k === 'scene-next') {
       if (r.phase !== 'scene') return;
-      if (this.page + 1 < this.pages) { this.page += 1; return; }
       continueScene(r);
       this.save();
       return;
@@ -440,6 +456,7 @@ export class ExpeditionScreen {
     if (this.match) { this.match.draw(g, t); return; }
     this.hots = [];
     this.spots = [];
+    this.lineN = 0;
     const r = this.run;
     if (!r) {
       if (this.chosen) this.drawExpeditions(g, hero(this.chosen));
@@ -1033,29 +1050,136 @@ export class ExpeditionScreen {
     for (const l of pages[this.page]) drawText(g, l.text, x, y + l.y, { color: 'steamWhite', scale });
   }
 
-  /** Page buttons under a paged text: BACK when not on the first page, and the caller's forward button. */
-  private pageButtons(g: Gfx, y: number, nextId: string, lastLabel: string, lastId: string): void {
-    const last = this.page + 1 >= this.pages;
-    if (this.pages > 1) drawTextCentred(g, `page ${this.page + 1} of ${this.pages}`, HW / 2, y + 4, { color: 'ironLight', scale: 0.85 });
-    if (this.page > 0) this.button(g, 'BACK', 34, y, 'page-prev');
-    const label = last ? lastLabel : 'NEXT';
-    this.button(g, label, 478 - (textWidth(label, 1, 'display') + 16), y, last ? lastId : nextId);
-  }
-
-  /** A story scene (R-E17): the chapter intro, a camp, the boss confrontation, victory or defeat. */
+  /** A story scene (R-E17): the chapter intro, a battle, a camp, the boss confrontation, victory or defeat. */
   private drawScene(g: Gfx, r: RunState): void {
     const key = r.scene!.key;
     const t = sceneText(r, key);
-    panel(g, 20, 14, 472, 420, { glow: key === 'boss' || key === 'defeat' ? 'ember' : 'brassGlint' });
-    const pt = portrait(key === 'boss' ? this.bossPortrait(r) ?? r.hero : r.hero);
-    if (pt) this.pic(g, pt, 32, 24, 44, 44, key === 'boss' ? 'ember' : 'brassGlint');
+    const hot = key === 'boss' || key === 'defeat';
     const label = key === 'intro' ? `${exp(r).name}${r.hard ? ', hard' : ''}` : chapterOf(r.hero, r.expedition).title;
-    drawText(g, fitText(label.toUpperCase(), 390, 0.85, 'display'), 86, 26, { color: 'steam', face: 'display', scale: 0.85 });
-    drawText(g, fitText(t.title, 390, 1.5, 'display'), 86, 40, { color: key === 'boss' || key === 'defeat' ? 'emberGlow' : 'brassGlint', face: 'display', scale: 1.5, shadow: 'ink' });
-    rule(g, 30, 74, 452);
-    this.paged(g, 36, 84, 440, 314, t.paras, `scene:${key}:${r.scenes.length}`);
-    const last = key === 'boss' ? 'TO BATTLE' : key === 'victory' || key === 'defeat' ? 'CONTINUE' : key === 'camp' ? 'MAKE CAMP' : 'SET OUT';
-    this.pageButtons(g, 408, 'page-next', last, 'scene-next');
+    const end = key === 'boss' || key.startsWith('battle') ? 'TO BATTLE' : key === 'victory' || key === 'defeat' ? 'CONTINUE' : key === 'camp' ? 'MAKE CAMP' : 'SET OUT';
+    this.player(g, r, `scene:${key}:${r.scenes.length}`, t.lines, { label, title: t.title, hot, end, endId: 'scene-next' });
+  }
+
+  /** The face of a speaker: a hero card's portrait, or the middle of a card's art. */
+  private face(g: Gfx, card: string | undefined, x: number, y: number, s: number, lit: boolean, unknown: boolean, ink: Ink): void {
+    fillRound(g, x, y, s, s, 'ink', 0.85, 4);
+    const img = unknown || !card ? null : def(card).type === 'hero' ? portrait(card) : cardArt(card);
+    if (img) {
+      const un = clipRound(g, x, y, s, s, 4);
+      if (def(card!).type === 'hero') drawPic(g, img, x, y, s, s);
+      else drawPic(g, img, x, y, s, s, { x: 8, y: 0, w: 48, h: 48 });
+      un();
+    } else drawTextCentred(g, unknown ? '?' : '', x + s / 2, y + s / 2 - 14, { color: 'ironLight', face: 'display', scale: 3 });
+    if (!lit) g.wash(x, y, s, s, 'ink', 0.55);
+    frame(g, x, y, s, s, lit ? ink : 'ironDark', 4, lit);
+  }
+
+  /**
+   * The dialogue player (PLAN D43, docs/WRITING-STYLE.md): one box at a time under the two speakers' faces, the hero on
+   * the left. A press shows the whole box, the next press the next box; past the last box it presses `endId`, or, with
+   * `choices`, the last box stays and the choices take the stage.
+   */
+  private player(
+    g: Gfx, r: RunState, key: string, lines: Line[],
+    o: { label: string; title: string; hot?: boolean; end?: string; endId: string | null; choices?: (y: number) => void; result?: string },
+  ): void {
+    if (key !== this.li.key) this.li = { key, i: 0, t0: performance.now(), full: false };
+    const story = storyOf(r.hero);
+    const me = heroKey(story);
+    const n = lines.length;
+    this.lineN = n;
+    this.lineEnd = o.endId;
+    const i = Math.min(this.li.i, n - 1);
+    const line = lines[i];
+    const last = i === n - 1;
+    const ink: Ink = o.hot ? 'emberGlow' : 'brassGlint';
+    panel(g, 20, 14, 472, 420, { glow: o.hot ? 'ember' : 'brassGlint' });
+    // the whole stage presses on; the buttons drawn after it sit on top
+    this.hots.push({ x: 20, y: 60, w: 472, h: 340, id: 'line-next' });
+    drawText(g, fitText(o.label.toUpperCase(), 300, 0.85, 'display'), 34, 24, { color: 'steam', face: 'display', scale: 0.85 });
+    drawText(g, fitText(o.title, 300, 1.4, 'display'), 34, 36, { color: o.hot ? 'emberGlow' : 'brassGlint', face: 'display', scale: 1.4, shadow: 'ink' });
+    this.button(g, 'LOG', 478 - (textWidth('LOG', 1, 'display') + 16), 24, 'journal');
+    if (!last) this.button(g, 'SKIP', 478 - (textWidth('LOG', 1, 'display') + 16) - (textWidth('SKIP', 1, 'display') + 22), 24, 'line-skip');
+    rule(g, 30, 60, 452);
+    const full = this.li.full;
+    const said = 'card' in line ? line.card : line.text;
+    const shown = full ? said.length : Math.min(said.length, Math.floor((performance.now() - this.li.t0) * 0.065));
+    if (shown >= said.length) this.li.full = true;
+    const done = this.li.full;
+    if (o.choices && last && done) {
+      o.choices(70);
+    } else {
+      // the stage: the hero on the left; on the right whoever else spoke last (or speaks next)
+      const who = (l: Line | undefined) => (l && 'who' in l ? l : null);
+      let other: { who: string; as?: string } | null = null;
+      for (let j = i; j >= 0 && !other; j--) { const w = who(lines[j]); if (w && w.who !== me) other = w; }
+      for (let j = i + 1; j < n && !other; j++) { const w = who(lines[j]); if (w && w.who !== me) other = { who: w.who, as: w.as }; }
+      const speaking = who(line)?.who ?? null;
+      const S = 176;
+      this.face(g, story.cast[me].card, 40, 74, S, speaking === me, false, ink);
+      if (other) this.face(g, story.cast[other.who]?.card, 472 - S - 0, 74, S, speaking === other.who, !!other.as, ink);
+    }
+    // the box
+    const bx = 32, by = 290, bw = 448, bh = 74;
+    fillRound(g, bx, by, bw, bh, 'ink', 0.9, 6);
+    frame(g, bx, by, bw, bh, 'brassDark', 6);
+    if ('card' in line) {
+      this.rich(g, line.card, bx + 16, by + 12, bw - 32, 1.15, shown, 'steam', true);
+    } else {
+      const left = line.who === me;
+      const name = line.as ?? story.cast[line.who]?.name ?? line.who;
+      const nw = textWidth(name, 1.05, 'display') + 20;
+      const nx = left ? bx + 10 : bx + bw - 10 - nw;
+      fillRound(g, nx, by - 11, nw, 18, left ? 'brassDark' : 'ironDark', 0.97, 4);
+      frame(g, nx, by - 11, nw, 18, ink, 4);
+      drawText(g, name, nx + 10, by - 7, { color: 'brassGlint', face: 'display', scale: 1.05 });
+      this.rich(g, line.text, bx + 16, by + 14, bw - 32, 1.25, shown, 'steamWhite', false);
+    }
+    if (done && !last) {
+      const bob = Math.sin(performance.now() / 160) * 1.5;
+      drawText(g, '▼', bx + bw - 18, by + bh - 14 + bob, { color: 'brassGlint', scale: 0.9 });
+    }
+    if (o.result && last && done) drawTextCentred(g, fitText(o.result, 440, 0.95, 'bold'), HW / 2, by + bh + 8, { color: 'crystalBright', face: 'bold', scale: 0.95 });
+    if (i > 0) this.button(g, 'BACK', 34, 408, 'line-prev');
+    drawTextCentred(g, `${i + 1} / ${n}`, HW / 2, 412, { color: 'ironLight', scale: 0.85 });
+    if (last && done && o.end && o.endId) this.button(g, o.end, 478 - (textWidth(o.end, 1, 'display') + 16), 408, o.endId);
+  }
+
+  /**
+   * Draw a box's words wrapped to `w`, showing only the first `shown` characters (the typewriter). A term written
+   * <Like This> is drawn in crystal teal without its marks (docs/WRITING-STYLE.md).
+   */
+  private rich(g: Gfx, text: string, x: number, y: number, w: number, scale: number, shown: number, color: Ink, centred: boolean): void {
+    const words: { t: string; hi: boolean }[] = [];
+    let hi = false;
+    for (const raw of text.split(/\s+/).filter(Boolean)) {
+      const open = raw.includes('<');
+      const t = raw.replace(/[<>]/g, '');
+      if (open) hi = true;
+      words.push({ t, hi });
+      if (raw.includes('>')) hi = false;
+    }
+    const sp = textWidth(' ', scale);
+    const lines: { t: string; hi: boolean }[][] = [[]];
+    let lw = 0;
+    for (const wd of words) {
+      const ww = textWidth(wd.t, scale);
+      if (lw && lw + sp + ww > w) { lines.push([]); lw = 0; }
+      lines[lines.length - 1].push(wd);
+      lw += (lw ? sp : 0) + ww;
+    }
+    let left = shown;
+    lines.forEach((ln, li) => {
+      const full = ln.map((d) => d.t).join(' ');
+      let cx = centred ? x + (w - textWidth(full, scale)) / 2 : x;
+      for (const d of ln) {
+        if (left <= 0) return;
+        const part = d.t.slice(0, left);
+        drawText(g, part, cx, y + li * 11.5 * scale, { color: d.hi ? 'crystalBright' : color, scale });
+        left -= d.t.length + 1;
+        cx += textWidth(d.t, scale) + sp;
+      }
+    });
   }
 
   /** The face of the boss in this battle: the hero card that bears its name. */
@@ -1066,16 +1190,18 @@ export class ExpeditionScreen {
     return allCards().find((c) => c.type === 'hero' && name.startsWith(c.name))?.id ?? null;
   }
 
-  /** The chapter so far (R-E17): every scene this run has shown, in order. */
+  /** The chapter so far (R-E17): every scene this run has shown, in order, as a log of who said what. */
   private drawJournal(g: Gfx, r: RunState): void {
     g.wash(0, 0, HW, HH, 'ink', 0.55);
     this.hots.push({ x: 0, y: 0, w: HW, h: HH, id: 'journal-bg' });
     panel(g, 20, 14, 472, 420, { glow: 'brassGlint' });
     drawText(g, 'JOURNAL', 34, 24, { color: 'brassGlint', face: 'display', scale: 1.4 });
-    drawText(g, fitText(chapterOf(r.hero, r.expedition).title, 330, 0.95), 140, 28, { color: 'steam', scale: 0.95 });
+    drawText(g, fitText(chapterOf(r.hero, r.expedition).title, 260, 0.95), 140, 28, { color: 'steam', scale: 0.95 });
     rule(g, 30, 46, 452);
+    const cast = storyOf(r.hero).cast;
+    const said = (l: Line): string => ('card' in l ? l.card : `${l.as ?? cast[l.who]?.name ?? l.who}: ${l.text}`).replace(/[<>]/g, '');
     const keys = r.scenes.filter((k, i) => !(k.startsWith('event:') && k.split(':').length === 2 && r.scenes[i + 1]?.startsWith(`${k}:`)));
-    const paras = keys.flatMap((k) => { const t = sceneText(r, k); return [`— ${t.title} —`, ...t.paras]; });
+    const paras = keys.flatMap((k) => { const t = sceneText(r, k); return [`— ${t.title} —`, ...t.lines.map(said)]; });
     this.paged(g, 36, 56, 440, 342, paras, `journal:${r.scenes.length}`);
     if (this.page + 1 < this.pages) this.button(g, 'NEXT', 478 - (textWidth('NEXT', 1, 'display') + 16), 408, 'jr-next');
     if (this.page > 0) this.button(g, 'BACK', 34, 408, 'page-prev');
@@ -1083,43 +1209,37 @@ export class ExpeditionScreen {
     this.button(g, 'CLOSE', 478 - (textWidth('CLOSE', 1, 'display') + 16), 20, 'journal-close');
   }
 
-  /** The hero's own scene at an event stop (R-E17): the text, then the choices with everything they do; then the aftermath. */
+  /** The hero's own scene at an event stop (R-E17): the boxes, then the choices with everything they do; then the aftermath. */
   private drawEvent(g: Gfx, r: RunState): void {
     const e = r.event;
     if (!e) return;
     const ev = chapterOf(r.hero, r.expedition).events[e.id];
-    panel(g, 20, 14, 472, 420, { glow: 'brassGlint' });
-    const pt = portrait(r.hero);
-    if (pt) this.pic(g, pt, 32, 24, 44, 44, 'brassGlint');
-    drawText(g, fitText(chapterOf(r.hero, r.expedition).title.toUpperCase(), 390, 0.85, 'display'), 86, 26, { color: 'steam', face: 'display', scale: 0.85 });
-    drawText(g, fitText(ev.title, 390, 1.5, 'display'), 86, 40, { color: 'brassGlint', face: 'display', scale: 1.5, shadow: 'ink' });
-    rule(g, 30, 74, 452);
+    const label = chapterOf(r.hero, r.expedition).title;
     if (e.chosen !== null) {
       const c = ev.choices[e.chosen];
-      drawText(g, fitText(`You chose: ${c.label}`, 440, 1, 'bold'), 36, 84, { color: 'brassLight', face: 'bold' });
-      this.paged(g, 36, 102, 440, 270, c.after, `after:${e.id}`);
-      if (e.result.length) drawText(g, fitText(e.result.join(' · '), 440, 0.95, 'bold'), 36, 382, { color: 'crystalBright', face: 'bold', scale: 0.95 });
-      this.pageButtons(g, 408, 'page-next', 'CONTINUE', 'ev-continue');
+      this.player(g, r, `after:${e.id}:${r.scenes.length}`, [{ card: `You chose: ${c.label}.` }, ...c.after], {
+        label, title: ev.title, end: 'CONTINUE', endId: 'ev-continue', result: e.result.join(' · ') || undefined,
+      });
       return;
     }
-    const n = ev.choices.length;
-    const choicesH = n * 34 + 6;
-    this.paged(g, 36, 84, 440, 314 - choicesH, ev.text, `event:${e.id}`);
-    const lastPage = this.page + 1 >= this.pages;
-    if (!lastPage) { this.pageButtons(g, 408, 'page-next', 'NEXT', 'page-next'); return; }
-    if (this.page > 0) this.button(g, 'BACK', 34, 408, 'page-prev');
-    ev.choices.forEach((c, i) => {
-      const y = 404 - choicesH + i * 34;
+    this.player(g, r, `event:${e.id}:${r.scenes.length}`, ev.lines, { label, title: ev.title, endId: null, choices: (top) => this.eventChoices(g, r, ev.choices, top) });
+  }
+
+  /** An event's choices, each with everything it does printed under it (open information). */
+  private eventChoices(g: Gfx, r: RunState, cs: { label: string; outcomes: import('./story').StoryOutcome[] }[], top: number): void {
+    drawTextCentred(g, 'WHAT DO YOU DO?', HW / 2, top + 8, { color: 'brassGlint', face: 'display', scale: 1.1 });
+    cs.forEach((c, i) => {
+      const y = top + 30 + i * 40;
       const why = whyNotChoice(r, i);
       const id = `ev-choice|${i}`;
       const on = this.hover === id && !why;
-      fillRound(g, 32, y, 448, 30, why ? 'ironNight' : on ? 'brassDark' : 'ironDark', 0.92, 5);
-      if (on) highlight(g, 32, y, 448, 30, 'brass', 0.8);
-      frame(g, 32, y, 448, 30, why ? 'ironDark' : on ? 'brassGlint' : 'brassDark', 5, on);
-      drawText(g, fitText(c.label, 430, 1, 'bold'), 42, y + 5, { color: why ? 'iron' : 'brassGlint', face: 'bold' });
-      drawText(g, fitText(why ?? c.outcomes.map((o) => describeOutcome(r, o)).join(' · '), 430, 0.9), 42, y + 18, { color: why ? 'emberGlow' : 'crystalBright', scale: 0.9 });
-      this.hots.push({ x: 32, y, w: 448, h: 30, id });
-      for (const o of c.outcomes) if (o.kind === 'card') this.spot(32, y, 448, 30, o.id);
+      fillRound(g, 32, y, 448, 34, why ? 'ironNight' : on ? 'brassDark' : 'ironDark', 0.94, 5);
+      if (on) highlight(g, 32, y, 448, 34, 'brass', 0.8);
+      frame(g, 32, y, 448, 34, why ? 'ironDark' : on ? 'brassGlint' : 'brassDark', 5, on);
+      drawText(g, fitText(c.label, 430, 1.1, 'bold'), 42, y + 5, { color: why ? 'iron' : 'brassGlint', face: 'bold', scale: 1.1 });
+      drawText(g, fitText(why ?? c.outcomes.map((o) => describeOutcome(r, o)).join(' · '), 430, 0.95), 42, y + 20, { color: why ? 'emberGlow' : 'crystalBright', scale: 0.95 });
+      this.hots.push({ x: 32, y, w: 448, h: 34, id });
+      for (const o of c.outcomes) if (o.kind === 'card') this.spot(32, y, 448, 34, o.id);
     });
   }
 
@@ -1130,9 +1250,8 @@ export class ExpeditionScreen {
     const boss = b.kind === 'boss';
     const bossId = boss ? this.bossPortrait(r) : null;
     const bossPic = boss && bossId && !this.foeDeckOpen ? portrait(bossId) : null;
-    // R-E17: the hero's own passage for this fight (the boss had its scene already)
-    const passage = !boss && r.at && !this.foeDeckOpen ? (chapterOf(r.hero, r.expedition).battles[r.at] ?? []) : [];
-    const passLines = passage.flatMap((p) => wrapPx(p, 440, 0.95)).slice(0, 12);
+    // R-E17: the fight's own scene played before the briefing; the briefing is the facts
+    const passLines: string[] = [];
     const orders = b.orders.map(order);
     const orderLines = this.foeDeckOpen ? [] : orders.flatMap((o) => wrapPx(`${o.rarity === 'phase' ? 'Second phase, ' : ''}${o.name}: ${o.text}`, 440, 0.95));
     // the facts start under the header, the boss's face and the passage; the buttons under the facts and Orders

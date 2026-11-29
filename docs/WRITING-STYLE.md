@@ -1,0 +1,100 @@
+# Writing style (PLAN D43)
+
+The owner, after reading the first full Campaign story (PLAN D41, about 8,000 words a hero of literary prose in a paged
+reader): "the story is too long now, and the style is terrible to read." The reference is our sister project, Grand
+Sortie, whose script the owner approved after rejecting two drafts there (one all quips, one clipped "prestige drama").
+This file adapts its style guide to Magitek Wars. Nothing from any published game, book or show is reused.
+
+The story is **dialogue in boxes**, one box at a time, with the speaker's portrait and name plate. Not prose. Nobody
+narrates scenery; people talk.
+
+## The register
+- **Natural, contraction-heavy spoken English.** "I can't", "we're", "you'd better". People talk the way people do
+  when they are tired, scared or in a hurry.
+- **People say what they feel and what is happening.** Scared? They say so. Something strange? "What is that thing?"
+  No subtext games, no clever turns of phrase, no metaphor, no description of the light on the brass.
+- **Sincere.** Resolve, thanks, grief and loyalty are said outright and meant: "I won't leave him there.",
+  "Thank you. I mean it.", "If you hadn't come, we'd all be under the water." Nobody is ironic about the war.
+- **Serious, grounded stakes** (docs/WORLD.md): towns, wages, debts, the dying roots. Warm people in a hard war. A
+  light remark is answered straight in the next box, and the scene moves on.
+- **Every voice is different.** A reader should know who is talking from one box with the name hidden.
+- British spelling, as the cards use (harbour, colour). Game words follow docs/RESKIN.md: a nation's **Crystal**, the
+  substance **crystal**, **tactics**, **crystalwork**.
+
+## The box
+- One box is **one to three short sentences**, three lines on screen at most (160 characters, the checker enforces it).
+  One thought per box. Anything longer becomes two boxes, or a second speaker asks the obvious question.
+- **Reaction boxes are a tool, used often:** "...", "...!", "What!?", "Kh...!", "Tch.", "Wait-- Wren!"
+- Under real shock a stutter doubles the first sound: "Th-That's the pump house!" Use it rarely; these are adults.
+- Ellipsis is three dots. An interruption is "--". "!!" for a shout, never more. Surprise is "!?".
+- **Inner thoughts go in parentheses**, in the same plain voice. They carry the doubt and the hook:
+  "(Eleven years. If Venn's right, Thrumhollow doesn't have eleven.)"
+- A speaker nobody has met yet is shown as "???" (`L('ulla', `...`, '???')`) until they give their name.
+- Ranks and names are used in address: "Foreman.", "Marshal Corrow.", "Hey, Wren!"
+- A term the hero hears for the first time is written `<Like This>` once (the reader shows it in crystal teal).
+- **Narration cards** (`card(...)`) are for a place and a time, or two plain sentences of what happened between
+  scenes. At most two in a scene, usually one at the start.
+
+## How each scene is built
+| Scene | Boxes | Shape |
+|---|---|---|
+| Chapter intro | 6-12 | A card (place, time). Someone reports or asks; the hero says what they are here to do and why, as an answer to a question. One doubt, one reassurance, one inner thought. A line to set out on. Chapter one's intro sets up the whole quest. |
+| Before a battle | 2-4 | The foe is sighted or speaks; someone asks who they are; the hero says why this fight is in the way, and calls it. |
+| Event | 4-9, then 2-3 choices | The problem is said plainly by the person who has it. The hero's dilemma in one thought. The choices are what the hero does. |
+| After a choice | 2-4 | What that choice did, said by the people it touched. |
+| Camp | 3-7 | Two people at a fire. One worry or one memory, said outright. One thought. |
+| Boss | 5-10 | The boss names themselves and what they want. The hero says what they want. One exchange about the thing between them. A last word, and the fight. |
+| Victory | 5-10 | Relief. The boss's last line. One question nobody can answer yet. The hook into the next chapter. Chapter four's (the finale, 8-14) settles the hero's story. |
+| Defeat | 2-4 | Down, not done. Someone says so. The hero means to come back. |
+
+- **Exposition is always a question and an answer between two people, never a speech.** "Why the pumps?" "Because if
+  they stop, the lower town floods by morning."
+- A scene of four or more boxes has at least two speakers.
+- The routes differ, so every battle scene must make sense on its own after the chapter intro.
+- A whole chapter is at most 1,500 words, every route and choice counted; a player reads about a third of that.
+
+## Who talks, and how
+The six faction leads are bosses in other heroes' stories and must sound the same everywhere.
+- **Foreman Otto Brandt** (Free Gauge): plain, weary, short sentences, talks about his town and his people first. Calls
+  people "son", "lass" or by name. Never threatens without a reason. "I've got four hundred families on those pumps."
+- **Speaker Ulla of the Ninth Root** (Sedgekin): slow, patient, no contractions, speaks of the root as someone alive
+  and hurting. Short sentences with weight. "The root is dying. I can hear it. You cannot."
+- **Captain Dasha Quill** (Gale Exchange): quick, warm, mercenary, prices everything out loud, likes people she is
+  about to sell. "Nothing personal, love. Everyone pays at the Flats."
+- **Cantor Ebbe** (Ashen Choir): soft, gentle, kind to the person in front of him, utterly certain. Says "friend".
+  "It isn't cruelty, friend. It's a debt, and we're paying it."
+- **Marshal Ilse Corrow** (Dominion): clear orders in full sentences; states the cost and owns it. Tired, never cruel.
+  "Forty million people eat because of that Crystal. I've read every name in my ledger."
+- **Mother Agna Vell** (Blackwick): calm, polite, transactional; every favour has a price and she names it kindly.
+  "Sit down, dear. Let's talk about what you owe."
+- **Lieutenant Senna Kale** (Dominion): cold, exact, loyal, no contractions, reports rather than feels; her one
+  admission of feeling lands hard. "Orders are orders. I will carry them out."
+- **The hero**: each story writer adds their heroes here (section below).
+- **Grunts and crowds**: short reports and alarm. "Strider on the ridge!", "They're breaking through!"
+
+### The twelve heroes
+(Each writer fills two lines: how the hero talks, and one sample box.)
+
+## What to avoid
+- Prose paragraphs, scenery, metaphor, "the wind tasted of iron".
+- A joke in every line, wry understatement, lines that try to sound cool.
+- Clipped military fragments for effect. Speeches. Characters who all sound equally dry.
+- Writing the reward into a choice label (the game prints outcomes beside it).
+- Anything recognisable from a published game: names, places, lines, plot beats. The owner's banned words
+  (tabletop-kb rule 23) never appear: Spire, Boiler, glyph, gloam, mana, spell, magitek, esper.
+
+## A sample (an illustration, not part of any story)
+```ts
+boss: [
+  card(`The pump house at the bottom of Thrumhollow. The floor shakes with every stroke.`),
+  L('brandt', `That's far enough. You know who I am?`, '???'),
+  L('hero', `Foreman Otto Brandt. You're the one tolling the road.`),
+  L('brandt', `Aye. And every scrip of it keeps these pumps running. Stop them and the lower town floods by morning.`),
+  L('hero', `Then why sell the line to the Dominion?`),
+  L('brandt', `Because they pay for the coal, son. Nobody else does.`),
+  L('hero', `...You really believe that's the only way.`),
+  L('brandt', `I've got four hundred families on those pumps. I'll do what I have to.`),
+  L('hero', `(He's not lying. That's what makes this hard.)`),
+  L('hero', `Then so will I. Stand aside, Foreman!`),
+],
+```

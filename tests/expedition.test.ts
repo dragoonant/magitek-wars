@@ -15,8 +15,10 @@ import { FITTINGS, canFit, engineFitting, fitting } from '../src/expedition/fitt
 import { EXPEDITIONS, expedition, rows } from '../src/expedition/expeditions';
 import { addXp, heroRank, markWon, newProfile, parseProfile, toNextRank, unlocked } from '../src/expedition/profile';
 
-const firstBattle = (r: RunState): void => enter(r, choices(r).find((s) => s.kind === 'battle')!.id);
+const firstBattle = (r: RunState): void => go(r, choices(r).find((s) => s.kind === 'battle')!.id);
 /** A run past its chapter intro (R-E17), on the map. */
+/** Enter a stop; a fight's own scene (PLAN D43) is read through to its briefing. */
+const go = (r: RunState, id: string): void => { enter(r, id); if (r.phase === 'scene' && r.scene!.key.startsWith('battle:')) continueScene(r); };
 const begin = (...a: Parameters<typeof newRun>): RunState => { const r = newRun(...a); continueScene(r); return r; };
 
 describe('spec 21: the hero campaign', () => {
@@ -151,7 +153,7 @@ describe('spec 21: the hero campaign', () => {
     const r = begin('coil-aruvi', 'thrumhollow', 4);
     r.at = 'e';
     r.visited = ['a', 'c', 'e'];
-    enter(r, 'g');
+    go(r, 'g');
     expect(r.battle!.kind).toBe('elite');
     finishBattle(r, 0, 12);
     expect(r.offer!.bundles.every((b) => b.length === 3)).toBe(true);
@@ -188,7 +190,7 @@ describe('spec 21: the hero campaign', () => {
     const r = begin('tide-maren', 'thrumhollow', 8);
     r.at = 'b';
     r.visited = ['a', 'b'];
-    enter(r, 'd');
+    go(r, 'd');
     expect(r.phase).toBe('pick');
     expect(r.pick!.kind).toBe('order');
     expect(r.pick!.options.length).toBe(3);
@@ -199,7 +201,7 @@ describe('spec 21: the hero campaign', () => {
     // never offered again
     for (let i = 0; i < 20; i++) {
       r.phase = 'map'; r.at = 'b';
-      enter(r, 'd');
+      go(r, 'd');
       expect(r.pick!.options).not.toContain(pick);
       choosePick(r, null);
     }
@@ -209,7 +211,7 @@ describe('spec 21: the hero campaign', () => {
     const r = begin('storm-jax', 'thrumhollow', 5);
     r.at = 'e';
     r.visited = ['a', 'c', 'e'];
-    enter(r, 'h');
+    go(r, 'h');
     expect(r.pick!.kind).toBe('recruit');
     expect(r.pick!.options.length).toBe(2);
     expect(r.pick!.options).not.toContain('storm-jax');
@@ -221,7 +223,7 @@ describe('spec 21: the hero campaign', () => {
     expect(r.deck.filter((x) => x === id).length).toBe(2);
     // both heroes are drawn early (R-X4) and the recruit's faction joins the faction bundle
     r.at = 'i'; r.phase = 'map';
-    enter(r, 'k');
+    go(r, 'k');
     expect(r.battle!.setup.gear![0].early).toEqual(['storm-jax', id]);
     finishBattle(r, 0, 10);
     const facs = new Set(r.offer!.bundles[1].map((c) => def(c).faction));
@@ -358,7 +360,7 @@ describe('spec 21: the hero campaign', () => {
     const r = begin('ember-crucible', 'rimeglass', 6);
     r.at = 'k';
     r.visited = ['a', 'c', 'e', 'g', 'i', 'j', 'k'];
-    enter(r, 'z');
+    go(r, 'z');
     expect(r.scene).toEqual({ key: 'boss', then: 'battle' }); // R-E17: the boss is met in a scene first
     continueScene(r);
     finishBattle(r, 0, 3);
@@ -380,7 +382,7 @@ describe('spec 21: the hero campaign', () => {
     let guard = 0;
     while (r.phase !== 'lost' && r.phase !== 'won' && guard++ < 40) {
       if (r.phase === 'scene') { continueScene(r); continue; }
-      if (r.phase === 'map') enter(r, choices(r)[0].id);
+      if (r.phase === 'map') go(r, choices(r)[0].id);
       if ((r.phase as string) === 'scene') continue;
       if (r.phase === 'battle') {
         const s = createGame(r.battle!.setup);

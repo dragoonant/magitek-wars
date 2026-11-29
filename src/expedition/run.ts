@@ -7,7 +7,7 @@ import { autoDeck, collectible } from '../data/decks';
 import type { Difficulty } from '../ai/ai';
 import { cardFor, eventCrystal } from '../run/events';
 import { chapterOf } from './storyreg';
-import type { StoryOutcome } from './story';
+import type { Line, StoryOutcome } from './story';
 import { HEROES, RANK_FIELD, RANK_REST, RANK_SCRIP, XP, hero, relicSlots, starterList } from './heroes';
 import { ORDERS, OFFERABLE, order, type RunOrder } from './orders';
 import { OFFERABLE_FITTINGS, canFit, engineFitting, fitting } from './fittings';
@@ -270,9 +270,8 @@ export function enter(r: RunState, id: string): void {
     r.battle = battleFor(r, s);
     r.phase = 'battle';
     r.log.push(`${row}: battle with ${r.battle.foeName}.`);
-    // R-E17: a boss is met in a scene first; other fights carry their passage in the briefing
-    if (s.kind === 'boss') showScene(r, 'boss', 'battle');
-    else r.scenes.push(`battle:${s.id}`);
+    // R-E17: every fight is met in a scene first (the boss in its confrontation), then the briefing
+    showScene(r, s.kind === 'boss' ? 'boss' : `battle:${s.id}`, 'battle');
   } else if (s.kind === 'rest') {
     r.phase = 'rest';
     r.log.push(`${row}: a rest stop.`);
@@ -342,21 +341,25 @@ export function continueScene(r: RunState): void {
   r.scene = null;
 }
 
-/** The title and paragraphs of a scene key (also every journal entry). */
-export function sceneText(r: RunState, key: string): { title: string; paras: string[] } {
+/** The title and dialogue boxes of a scene key (also every journal entry). An event's boxes run on through the choice. */
+export function sceneText(r: RunState, key: string): { title: string; lines: Line[] } {
   const ch = chapterOf(r.hero, r.expedition);
   const [k, a, b] = key.split(':');
   switch (k) {
-    case 'intro': return { title: ch.title, paras: ch.intro };
-    case 'camp': return { title: 'Camp', paras: ch.camp };
-    case 'boss': { const b = exp(r).stops.find((x) => x.kind === 'boss')!; return { title: foeName(r, b), paras: ch.boss }; }
-    case 'victory': return { title: 'Victory', paras: ch.victory };
-    case 'defeat': return { title: 'Defeat', paras: ch.defeat };
-    case 'battle': return { title: stop(r, a).foe?.name ?? 'Battle', paras: ch.battles[a] ?? [] };
+    case 'intro': return { title: ch.title, lines: ch.intro };
+    case 'camp': return { title: 'Camp', lines: ch.camp };
+    case 'boss': { const b = exp(r).stops.find((x) => x.kind === 'boss')!; return { title: foeName(r, b), lines: ch.boss }; }
+    case 'victory': return { title: 'Victory', lines: ch.victory };
+    case 'defeat': return { title: 'Defeat', lines: ch.defeat };
+    case 'battle': {
+      const ls = ch.battles[a];
+      if (!ls) throw new Error(`run: ${r.hero} has no scene for ${r.expedition} battle ${a}`);
+      return { title: stop(r, a).foe?.name ?? 'Battle', lines: ls };
+    }
     case 'event': {
       const ev = ch.events[a];
       const c = b !== undefined ? ev.choices[Number(b)] : undefined;
-      return { title: ev.title, paras: c ? [...ev.text, `You chose: ${c.label}.`, ...c.after] : ev.text };
+      return { title: ev.title, lines: c ? [...ev.lines, { card: `You chose: ${c.label}.` }, ...c.after] : ev.lines };
     }
     default: throw new Error(`run: unknown scene ${key}`);
   }

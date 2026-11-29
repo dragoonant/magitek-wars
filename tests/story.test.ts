@@ -14,15 +14,19 @@ import {
 import { createGame } from '../src/engine/rules';
 import { equip, grantRelic, hardOpen, markWon, newProfile, parseProfile, relicOffer, unlocked } from '../src/expedition/profile';
 
+/** Enter a stop; a fight's own scene (PLAN D43) is read through to its briefing. */
+const go = (r: RunState, id: string): void => { enter(r, id); if (r.phase === 'scene' && r.scene!.key.startsWith('battle:')) continueScene(r); };
 const begin = (...a: Parameters<typeof newRun>): RunState => { const r = newRun(...a); continueScene(r); return r; };
 
 describe('spec 21 R-E17: every hero has a full story', () => {
-  it('every playable hero has a complete, checked story in three chapters', () => {
+  it('every playable hero has a complete, checked story in four chapters of dialogue boxes', () => {
     for (const h of HEROES) {
       const s = storyOf(h.id);
       expect(storyProblems(s, h.id, { expeditions: EXPEDITIONS, offerable: OFFERABLE, hasCard, def }), h.id).toEqual([]);
       for (const ch of Object.values(s.chapters)) {
-        for (const p of [ch.title, ...ch.intro, ...ch.camp, ...ch.boss, ...ch.victory, ...ch.defeat]) expect(canDraw(p), p.slice(0, 40)).toBe(true);
+        const ls = [...ch.intro, ...ch.camp, ...ch.boss, ...ch.victory, ...ch.defeat, ...Object.values(ch.battles).flat(),
+          ...Object.values(ch.events).flatMap((e) => [...e.lines, ...e.choices.flatMap((c) => c.after)])];
+        for (const p of [ch.title, ...ls.map((l) => ('card' in l ? l.card : l.text))]) expect(canDraw(p), p.slice(0, 40)).toBe(true);
       }
     }
   });
@@ -30,23 +34,27 @@ describe('spec 21 R-E17: every hero has a full story', () => {
   it('a run opens on its chapter intro, then the map; the journal keeps every scene shown', () => {
     const r = newRun('storm-jax', 'thrumhollow', 4);
     expect(r.phase).toBe('scene');
-    expect(sceneText(r, 'intro').paras).toEqual(chapterOf('storm-jax', 'thrumhollow').intro);
+    expect(sceneText(r, 'intro').lines).toEqual(chapterOf('storm-jax', 'thrumhollow').intro);
     continueScene(r);
     expect(r.phase).toBe('map');
     enter(r, 'a');
+    // PLAN D43: every fight opens on its own scene, then the briefing
+    expect(r.scene).toEqual({ key: 'battle:a', then: 'battle' });
     expect(r.scenes).toEqual(['intro', 'battle:a']);
-    expect(sceneText(r, 'battle:a').paras).toEqual(chapterOf('storm-jax', 'thrumhollow').battles.a);
+    expect(sceneText(r, 'battle:a').lines).toEqual(chapterOf('storm-jax', 'thrumhollow').battles.a);
+    continueScene(r);
+    expect(r.phase).toBe('battle');
   });
 
   it('the first rest stop opens with the camp scene; the boss is met in a scene; victory closes the chapter', () => {
     const r = begin('coil-halcy', 'thrumhollow', 5);
     r.at = 'h'; r.visited = ['a', 'c', 'f', 'h'];
-    enter(r, 'i');
+    go(r, 'i');
     expect(r.scene).toEqual({ key: 'camp', then: 'rest' });
     continueScene(r);
     expect(r.phase).toBe('rest');
     r.phase = 'map'; r.at = 'k';
-    enter(r, 'z');
+    go(r, 'z');
     expect(r.scene).toEqual({ key: 'boss', then: 'battle' });
     continueScene(r);
     finishBattle(r, 0, 9);
@@ -57,7 +65,7 @@ describe('spec 21 R-E17: every hero has a full story', () => {
     for (const h of HEROES) {
       const r = begin(h.id, 'rimeglass', 9);
       r.at = 'a'; r.visited = ['a'];
-      enter(r, 'c');
+      go(r, 'c');
       expect(r.phase).toBe('event');
       const ev = chapterOf(h.id, 'rimeglass').events.c;
       ev.choices.forEach((c, i) => {
@@ -92,7 +100,7 @@ describe('spec 21 R-E18: relics', () => {
     expect(r.scrip).toBe(15 + 25);
     expect(depotPrice(r, 15)).toBe(10);
     expect(depotPrice(r, 5)).toBe(5);
-    enter(r, 'a');
+    go(r, 'a');
     const s = createGame(r.battle!.setup);
     expect(s.players[0].orders!.map((o) => o.id)).toContain('rel-iron-ledger');
     expect(s.players[0].orders!.map((o) => o.id)).not.toContain('rel-toll-token');
@@ -127,7 +135,7 @@ describe('spec 21 R-E19 and R-E6: Hard mode and boss phases', () => {
     expect(hardOpen(p, 'thrumhollow')).toBe(true);
     const easy = begin('ember-torva', 'thrumhollow', 3);
     const hard = begin('ember-torva', 'thrumhollow', 3, 1, { hard: true });
-    enter(easy, 'a'); enter(hard, 'a');
+    go(easy, 'a'); go(hard, 'a');
     expect(hard.battle!.setup.startSpire![1]).toBe(Math.min(20, easy.battle!.setup.startSpire![1] + 4));
     expect(easy.battle!.level).toBe('easy');
     expect(hard.battle!.level).toBe('normal');
