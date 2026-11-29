@@ -92,15 +92,102 @@ export const HEROES: RunHero[] = [
     id: 'under-penn', faction: 'under',
     plan: 'Bleeds the enemy Crystal a point at a time with tactics and drains.',
     starter: {
-      'under-penn': 3, 'under-skimtop': 2, 'under-skimclerk': 2, 'under-fuserunner': 2, 'under-siphontap': 2,
-      'under-bagman': 2, 'under-leechwiresurgeon': 2, 'under-protectionfee': 2, 'under-kneecapper': 2, 'under-tollrat': 1, 'under-backalleyenforcer': 2, 'under-interestcollector': 2,
+      'under-penn': 3, 'under-skimtop': 2, 'under-bleeddry': 2, 'under-fuserunner': 2, 'under-siphontap': 2,
+      'under-bagman': 2, 'under-leechwiresurgeon': 2, 'under-protectionfee': 2, 'under-snuffedfuse': 2, 'under-hostiletakeover': 1,
+      'under-backalleyenforcer': 2, 'under-interestcollector': 2,
     },
     pool: [
-      'under-bleeddry', 'under-streettax', 'under-foreclosure', 'under-noticeserver', 'under-debtassessor', 'under-snuffedfuse',
-      'under-chainoverload', 'under-taplinecolossus', 'under-vaultpawnbroker', 'under-leechoverseer', 'under-hostiletakeover',
+      'under-skimclerk', 'under-streettax', 'under-foreclosure', 'under-tollrat', 'under-debtassessor', 'under-kneecapper',
+      'under-chainoverload', 'under-taplinecolossus', 'under-vaultpawnbroker', 'under-leechoverseer', 'under-noticeserver',
       'under-grudgekeeper',
     ],
     innateOrder: 'inn-collections', signatureOrder: 'sig-ledger-ink', signatureFitting: 'sig-ledger-seal', masteryOrder: 'mst-bleed-ledger',
+  },
+  // ---------- the second six (PLAN D41) ----------
+  {
+    id: 'prism-ysolde', faction: 'prism',
+    plan: 'Builds a wall of Plated engines that mend each other between blows.',
+    starter: {
+      'prism-ysolde': 3, 'prism-glasswarden': 2, 'prism-lampkeeper': 2, 'prism-bracewright': 2, 'prism-pane-mender': 2,
+      'prism-crystal-bulwark': 2, 'prism-lightwall-oath': 2, 'prism-patch-the-pane': 1, 'prism-aegis-colossus': 2,
+      'prism-field-glazing': 2, 'prism-spire-keeper': 2, 'prism-tier-pikeman': 2,
+    },
+    pool: [
+      'prism-sentinel-lens', 'prism-mirror-ward', 'prism-hold-the-line', 'prism-vault-captain', 'prism-lens-battery',
+      'prism-skylens-bastion', 'prism-spire-mantle', 'prism-crystal-dawn', 'prism-tier-sovereign', 'prism-gilded-phalanx',
+      'prism-chorus-warden', 'prism-tierguard',
+    ],
+    innateOrder: 'inn-annealed-plates', signatureOrder: 'sig-survey-lenses', signatureFitting: 'sig-calibrated-frame', masteryOrder: 'mst-master-works',
+  },
+  {
+    id: 'ember-torva', faction: 'ember',
+    plan: 'Charges in with Vanguard brawlers and wins the fights he picks.',
+    starter: {
+      'ember-torva': 3, 'ember-ashrunner': 2, 'ember-ringcrier': 2, 'ember-pitbrawler': 2, 'ember-overdrive': 2,
+      'ember-hotrivets': 2, 'ember-furnacebrute': 2, 'ember-pitpromoter': 2, 'ember-slaggladiator': 2, 'ember-pyrelancer': 2,
+      'ember-titlebout': 1, 'ember-pitboss': 2,
+    },
+    pool: [
+      'ember-cheapshot', 'ember-clearthering', 'ember-forgemarshal', 'ember-foundrytitan', 'ember-moltenwarden', 'ember-slagbolt',
+      'ember-heatlance', 'ember-arcwelder', 'ember-meltdowngolem', 'ember-fuseguard', 'ember-rivethurler', 'ember-boilercolossus',
+    ],
+    innateOrder: 'inn-trial-by-ember', signatureOrder: 'sig-bare-knuckles', signatureFitting: 'sig-scorched-wraps', masteryOrder: 'mst-ember-penitent',
+  },
+  {
+    id: 'tide-corra', faction: 'tide',
+    plan: 'Hauls his own units back to replay them, and the foe\'s off the field.',
+    starter: {
+      'tide-corra': 3, 'tide-wardtender': 2, 'tide-eddycourier': 2, 'tide-tidemarkreader': 2, 'tide-lockkeeper': 2,
+      'tide-stillwaterbailiff': 2, 'tide-pearlsentinel': 2, 'tide-weirgolem': 2, 'tide-sluicegatebehemoth': 2, 'tide-backwash': 2,
+      'tide-heldbreath': 2, 'tide-floodwallcolossus': 1,
+    },
+    pool: [
+      'tide-homewardcurrent', 'tide-pulloftheweir', 'tide-readthecurrent', 'tide-sluicesweep', 'tide-lockhound', 'tide-slipunder',
+      'tide-undertowsprite', 'tide-gateleviathan', 'tide-backflowlancer', 'tide-lockandrelease', 'tide-turnofthelocks', 'tide-mirroreel',
+    ],
+    innateOrder: 'inn-haul-away', signatureOrder: 'sig-counterweight', signatureFitting: 'sig-snatch-hook', masteryOrder: 'mst-lord-of-winches',
+  },
+  {
+    id: 'coil-halcy', faction: 'coil',
+    plan: 'Sows Glass Saplings everywhere and grows them into a forest.',
+    starter: {
+      'coil-halcy': 3, 'coil-furrow-hand': 2, 'coil-seed-drill': 2, 'coil-sprout-tender': 2, 'coil-grove-keeper': 2,
+      'coil-quickening-rain': 2, 'coil-thorn-volley': 2, 'coil-seed-thresher': 2, 'coil-bloomcaller': 2, 'coil-transplant': 2,
+      'coil-sow-the-rooftops': 1, 'coil-crownmaw': 2,
+    },
+    pool: [
+      'coil-compost-heap', 'coil-bloomwood-shepherd', 'coil-ridge-howler', 'coil-spore-herald', 'coil-verdant-surge', 'coil-overgrowth',
+      'coil-grafting', 'coil-scent-of-blood', 'coil-horncrown', 'coil-canopy-titan', 'coil-rootling', 'coil-sap-engine',
+    ],
+    innateOrder: 'inn-seedbed', signatureOrder: 'sig-greenhouse', signatureFitting: 'sig-bark-mantle', masteryOrder: 'mst-old-forest',
+  },
+  {
+    id: 'storm-odile', faction: 'storm',
+    plan: 'Launches a sky full of kites and lifts every one of them higher.',
+    starter: {
+      'storm-odile': 3, 'storm-signalkite': 2, 'storm-ribbonkite': 2, 'storm-wingcadet': 2, 'storm-railglider': 2,
+      'storm-windrigger': 2, 'storm-skirmishkite': 2, 'storm-gyrekite': 2, 'storm-galecourier': 2, 'storm-closeechelon': 2,
+      'storm-glidetutor': 2, 'storm-flightdrill': 1,
+    },
+    pool: [
+      'storm-aeriecarrier', 'storm-squadcaller', 'storm-gliderdrop', 'storm-thunderkite', 'storm-steepdive', 'storm-updraft',
+      'storm-tailwind', 'storm-mastlookout', 'storm-cyclonebarge', 'storm-tempestliner', 'storm-dispatcher', 'storm-jetstream',
+    ],
+    innateOrder: 'inn-loft-drills', signatureOrder: 'sig-thermals', signatureFitting: 'sig-loft-silks', masteryOrder: 'mst-mother-lofts',
+  },
+  {
+    id: 'under-sable', faction: 'under',
+    plan: 'Spends her own runners without pity, and every one that falls costs the foe.',
+    starter: {
+      'under-sable': 3, 'under-fuserunner': 2, 'under-pullplug': 2, 'under-burnoutrunner': 2, 'under-ratwrangler': 2,
+      'under-pitaccountant': 2, 'under-makeexample': 2, 'under-furnacehand': 2, 'under-wiremarket': 2, 'under-kneecapper': 2,
+      'under-backalleyenforcer': 2, 'under-leechharvest': 1,
+    },
+    pool: [
+      'under-blisterrat', 'under-syndicatebroker', 'under-vaultpawnbroker', 'under-powdercourier', 'under-grudgekeeper', 'under-lightsout',
+      'under-backalleylesson', 'under-persuasionengine', 'under-mainlinedynamo', 'under-blackgatejuggernaut', 'under-noticeserver', 'under-acidbath',
+    ],
+    innateOrder: 'inn-runners-toll', signatureOrder: 'sig-rat-runs', signatureFitting: 'sig-fences-edge', masteryOrder: 'mst-queen-runs',
   },
 ];
 
@@ -131,17 +218,19 @@ export function rankOf(xp: number): number {
 export function rankUnlock(h: RunHero, rank: number, names: { order: (id: string) => string; fitting: (id: string) => string }): string {
   switch (rank) {
     case 1: return `Starter deck and the innate Order ${names.order(h.innateOrder)}`;
-    case 2: return 'Start every run with 15 scrip';
+    case 2: return 'Start every run with 15 scrip, and a relic slot';
     case 3: return `Signature Order: ${names.order(h.signatureOrder)}`;
     case 4: return 'Rest stops repair 3 more';
-    case 5: return `Signature Fitting on the hero: ${names.fitting(h.signatureFitting)}`;
+    case 5: return `Signature Fitting on the hero: ${names.fitting(h.signatureFitting)}, and a second relic slot`;
     case 6: return 'Start with one more common Order, at random';
     case 7: return 'Won battles repair 2 more';
-    case 8: return `Mastery Order: ${names.order(h.masteryOrder)}`;
+    case 8: return `Mastery Order: ${names.order(h.masteryOrder)}, and a third relic slot`;
     default: throw new Error(`run: no rank ${rank}`);
   }
 }
 
 export const RANK_SCRIP = 15;
+/** R-E18: relic slots open at ranks 2, 5 and 8. */
+export const relicSlots = (rank: number): number => (rank >= 8 ? 3 : rank >= 5 ? 2 : rank >= 2 ? 1 : 0);
 export const RANK_REST = 3;
 export const RANK_FIELD = 2;

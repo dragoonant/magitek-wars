@@ -3,8 +3,8 @@
   "music": [
     { "id": "music/title", "duration": 120, "bpm": 72, "key": "D minor", "loop": true,
       "prompt": "instrumental, slow solemn brass chorale over a deep pulsing steam engine rhythm, distant church bells, low strings, a smoky industrial city at dusk, sixteen-bit era game title theme, cinematic, clean mix" },
-    { "id": "music/calm", "duration": 150, "bpm": 88, "key": "A minor", "loop": true,
-      "prompt": "instrumental, gentle accordion and plucked mandolin over soft brushed snare, warm tuba bass, travelling music for a march across a moor, thoughtful and steady, loopable, clean mix" },
+    { "id": "music/calm", "duration": 150, "bpm": 96, "key": "G minor", "loop": true,
+      "prompt": "instrumental, a conquering empire's army on the march: a proud, menacing minor-key march theme on massed horns, trombones and tubas, a relentless snare drum cadence and pounding timpani, the tramp of thousands of iron boots, anvil strikes and steam-engine pistons as percussion, low strings driving underneath, grand, martial and unstoppable, overworld map music, loopable, clean mix" },
     { "id": "music/battle", "duration": 150, "bpm": 132, "key": "E minor", "loop": true,
       "prompt": "instrumental, driving military snare and timpani, urgent staccato strings, bold trumpet and horn melody, clanking anvil percussion, steam whistle accents, heroic card battle music, loopable, clean mix" },
     { "id": "music/tense", "duration": 120, "bpm": 112, "key": "C minor", "loop": true,

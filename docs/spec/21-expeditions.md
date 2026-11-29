@@ -1,13 +1,14 @@
-# Magitek Wars: Hero Expeditions (spec 21)
+# Magitek Wars: the Campaign (spec 21; built as Hero Expeditions)
 
-Hero Expeditions (PLAN D33, D34) is its own mode on the title menu, beside the roguelike campaign of spec 20, which
-stays as it is. It follows the shape of Path of Champions: you lead one hero on a
+The Campaign (PLAN D33, D34, D41) is the first entry on the title menu. It was built as "Hero Expeditions" beside the
+map roguelike of spec 20; since D41 it is the campaign and the spec 20 mode is hidden (its code and saves are kept).
+It follows the shape of Path of Champions: you lead one hero on a
 handmade expedition, grow a deck, an arsenal of Orders and Fittings along the way, and the hero keeps a rank between
 runs. Only the mechanics are borrowed; every name, card, map and word is ours. The battles are the spec 10 battles
 against the AI. Rule ids (R-E...) are cited in code and tests. Ambiguities become `RULING:` lines.
 
 ## Run (R-E)
-- **R-E1 Start.** The player picks one of the six heroes (the faction leads of WORLD) and an expedition they have
+- **R-E1 Start.** The player picks one of the twelve heroes (the six faction leads of WORLD and a second hero of each faction, PLAN D41) and an expedition they have
   unlocked (R-E14). The run has a seed; every random choice in the run comes from it, so a run replays.
 - **R-E2 Starter deck.** Each hero has a hand-built 24-card starter in `src/expedition/heroes.ts`: 3 copies of the hero and
   21 cards of the hero's faction that feed the hero's level condition. No tokens. In every battle of the run the
@@ -25,6 +26,9 @@ against the AI. Rule ids (R-E...) are cited in code and tests. Ambiguities becom
   foe deck is the curve-built deck for those factions (`autoDeck`), with its other cards in an order fixed by the
   expedition and stop, cut to the deck size; a boss keeps every hero copy, other foes keep one hero (two copies). A
   boss whose faction is the player hero's uses the expedition's other boss faction.
+  Every boss also has a **second phase** for the faction it fields (an Order whose effect starts when the boss's
+  Crystal is 8 or 10 or less, printed in the briefing). A boss swapped to its alt faction brings `altOrders` instead
+  of its own Orders when the expedition gives them.
 - **R-E7 Orders.** An Order is a power for the rest of the run (R-X6): it works in every later battle. Orders are
   picked 1 of 3 at Order stops and after a boss that is not the last, and bought at Depots. A run never offers an Order
   it already holds, nor a hero's innate, signature or mastery Order. The catalog is `src/expedition/orders.ts`; each Order prints everything it does.
@@ -36,9 +40,12 @@ against the AI. Rule ids (R-E...) are cited in code and tests. Ambiguities becom
   copies of itself and two copies each of the first two cards of its starter. Its faction then joins the reward
   bundles (R-E12). Only the run's lead hero earns rank (R-E13).
 - **R-E10 Depot.** Offers 3 cards (15 scrip; 30 for a hero), 1 Fitting (25), 1 Order (40) and a repair of 5 (20).
-- **R-E11 Events.** An event stop draws one of the scenes in `src/run/events.ts`: two or three choices, each printing
-  everything it does. A choice with a scrip price is refused without the scrip. An event never takes the Crystal below
-  1 and never removes a card below the 12-card minimum. Random cards are never heroes or tokens.
+  Relic discounts lower every price, never below 5.
+- **R-E11 Events.** An event stop is the lead hero's own story scene for that stop (R-E17): two or three choices,
+  each printing everything it does beside it (scrip gained or paid, Crystal, a named or random card, a card removed, an
+  Order, a Fitting, rank XP). A choice with a scrip price is refused without the scrip. After the pick its aftermath is
+  shown; a card to remove, then a Fitting to pick, follow. An event never takes the Crystal below 1 and never removes a
+  card below the 12-card minimum or the lead hero.
 - **R-E12 Rewards.** Winning a battle gives scrip (battle 10, elite 25, boss 50), rank XP (R-E13) and a choice of one
   of three **bundles**, or none: a **hero bundle** from the lead hero's reward pool, a **faction bundle** from the
   run's factions (the lead's and any recruit's) and a **wild bundle** from any faction. A bundle holds 2 cards after a
@@ -47,14 +54,28 @@ against the AI. Rule ids (R-E...) are cited in code and tests. Ambiguities becom
 - **R-E13 Hero rank.** Each hero keeps XP between runs (the profile, R-E15). A won battle gives 10 XP (elite 20, boss
   40); winning the expedition gives 30 more per star. XP earned in a lost run is kept. Ranks need 0, 30, 80, 150, 250,
   380, 540 and 750 XP (rank 1 to 8). Each rank unlocks, for every later run with that hero:
-  1: the hero's **innate Order**, its own power in every run (like a champion's; BALANCE R-4). 2: start with 15 scrip. 3: start with the hero's signature Order. 4: rests repair 3 more. 5: the hero's signature
-  Fitting on the hero card. 6: start with one more Order, picked at random from the common Orders. 7: field repairs
-  2 more. 8: start with the hero's mastery Order.
+  1: the hero's **innate Order**, its own power in every run (like a champion's; BALANCE R-4). 2: start with 15 scrip and a relic slot (R-E18). 3: start with the hero's signature Order. 4: rests repair 3 more. 5: the hero's signature
+  Fitting on the hero card and a second relic slot. 6: start with one more Order, picked at random from the common Orders. 7: field repairs
+  2 more. 8: start with the hero's mastery Order and a third relic slot.
 - **R-E14 Expeditions unlocked.** The first expedition is open; each later one opens once any hero wins the one before.
 - **R-E15 Briefing.** Before a battle the player sees the foe's name, factions, deck size, Crystal, AI level and
   Orders, and can look at the foe's whole deck (open information); a boss gets an introduction.
 - **R-E16 Saving.** The run saves after every stop and every battle move (KB rule 22) in its own slot, separate from
   the single-battle save and from the campaign's (spec 20). The profile saves whenever XP or an unlock changes.
+
+- **R-E17 Story.** Every hero has a written quest (`src/expedition/stories/<hero>.ts`, PLAN D41): one chapter per
+  expedition, with an intro (shown when the expedition begins), a passage for every battle and elite stop (shown in
+  its briefing), the hero's scene for every event stop (R-E11), a camp (shown at the first rest stop), the boss
+  confrontation (shown before the boss battle), a victory and a defeat. Chapter three's victory closes the quest. The
+  journal shows every scene of the run so far. `tools/storycheck.ts` and the tests hold every story to the same
+  minimum length and check every card and Order it grants.
+- **R-E18 Relics.** Relics are kept between runs and shared by every hero (the profile). A hero's first win of an
+  expedition earns a pick of 1 of 3 relics not yet owned, of the tier its stars give (1-3); a hero's first Hard win
+  earns a tier 3 pick. Ranks 2, 5 and 8 each open a relic slot; relics are equipped on the expedition pick and work
+  for the whole run, like Orders (R-X6) or as changes to the march (starting scrip, field repairs, rest repairs,
+  depot discounts).
+- **R-E19 Hard mode.** Once any hero has won an expedition it can be played on Hard: every foe has 4 more Crystal (cap
+  20), one AI level more and Bulwark Drill (+0|+1), and rank XP is half again.
 
 ## Engine support
 - **R-X3 Starting Crystal** (spec 20) is used here too.
