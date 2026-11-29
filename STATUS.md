@@ -7,7 +7,7 @@ hero Campaign in the shape of Path of Champions, a deck builder and the card gal
 - Public repo `dragoonant/magitek-wars`; push to `main` runs typecheck, tests and build, then deploys to Pages.
   Licence: all rights reserved (PLAN D19).
 - **Engine (PLAN D4):** Annals of Scrivenearth's engine, AI and card data (300 cards, 24 heroes, 6 factions), copied at
-  8b4ebac, plus one setup field for runs (`startSpire`, R-X3). `npm run gate` passes: 498 tests, the card audit (332
+  8b4ebac, plus one setup field for runs (`startSpire`, R-X3). `npm run gate` passes: 559 tests, the card audit (332
   faces), the mutation pass, the AI bench and the build.
 - **Balance (D30, D31; BALANCE B-6, B-7):** eight overvalued cards toned down (Ironclad Sentry 1|2 Plated, Junior
   Ledger-Hand costs 2, Launch Chief 6, Cantor Ebbe ascends later and smaller, and four more), then every premade
@@ -53,6 +53,18 @@ hero Campaign in the shape of Path of Champions, a deck builder and the card gal
   has a **second phase** when its Crystal runs low; **Hard mode (R-E19)** opens for any won expedition. Stops: battle,
   elite, boss, rest, depot, story event, command post (Orders), parts cache (Fittings), recruiting post. Balance R-5,
   R-6 (every hero 45-70% across expeditions one to three).
+- **Unit talk (D44, spec 21 R-E20):** units and heroes speak in battle, in speech bubbles (smoked glass, brass frame,
+  a tail to the speaker; a commander speaks from their dial with a name). Occasions: played, attacking, blocking,
+  destroyed, destroying an enemy, recalled, Ascending (the line is on the Ascension screen); and for each side's
+  commander the opening, a tactic, a Crystal running low, a friendly hero lost, victory and defeat. All 24 heroes have
+  full sets, 50 story companions and officers have their own, and the rank and file share nine pools by faction and
+  tribe: 983 lines. Beasts, effigies, kites and uncrewed machines stay silent (66 units). **248 pair lines:** two
+  people who know each other from the stories say something meant for the other, and are answered (every campaign
+  hero has one for each boss they face). **Campaign lines:** all 208 story choices carry what the hero says of the
+  choice as the next battle opens and what the chapter's boss says of it as the boss battle opens. A hero always
+  speaks when played, destroyed or Ascending; other lines come up about one time in three. The lines are printed in
+  the LOG drawer too; MENU has UNIT TALK: everyone, heroes only, off. Text only, no voices. Driven by the log
+  (`src/match/barks.ts`), checked by `tools/barkcheck.ts`. **Not yet read or seen by the owner.**
 - **Old campaign (D18, spec 20):** the map roguelike is hidden from the menu since D41; its code, tests and save slot
   remain.
 - **Zoom (D36):** every card on the Campaign and Expeditions screens opens large from its lens, a right-click or a long press; heroes show both faces.
@@ -73,6 +85,7 @@ hero Campaign in the shape of Path of Champions, a deck builder and the card gal
   `feat/flux-studio-lora` of `dragoonant/local-ai-studio` (not merged).
 
 ## Waiting on the owner
+- Unit talk (D44): play a few battles and a Campaign chapter and say whether the bubbles are too many, too few or in the way, and whether the heroes sound like themselves. Known loose end: Foreman Brandt's town is "four hundred families" in the style guide and his lines, but "six hundred" in the two Gale Exchange stories; say which is right.
 - Listen to the new ElevenLabs music and effects (D38); play-test the B-6 card changes and the retuned premades (B-7), whether heroes now ascend often enough (D32), the battles, the Campaign (D41: the twelve stories, the six new heroes, relics, boss phases and Hard mode; difficulty R-5) and the deck builder.
 - Q2 interface concept and Q5 re-skin map (`PLAN.md`), kept as built for now.
 - Flux Studio: merge `feat/flux-studio-lora` (fast-forward) and restart the studio.
@@ -83,4 +96,4 @@ hero Campaign in the shape of Path of Champions, a deck builder and the card gal
    Dasha Quill is the weakest hero and Mother Agna Vell the strongest; Hard mode is untuned. Next content: relic and
    Order art, Campaign music, a fifth chapter only if the owner wants the stories to go on.
 2. Art: a prompt pass for cards that drifted to modern-war looks, now with v3.
-3. Sound: hero voice lines (the manifest's voice list is empty), with ElevenLabs voices if the owner wants them.
+3. Sound: spoken hero lines for the barks (D44 stage 4; the manifest's voice list is empty), with ElevenLabs voices if the owner wants them.

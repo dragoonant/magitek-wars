@@ -17,6 +17,8 @@ import { cardArt, field, isMissing } from './art';
 import { END_REASONS, KEYWORD_HELP, lineText, targetPrompt } from './text';
 import type { Session } from './session';
 import { playEvent } from '../audio/audio';
+import { BarkTrack, leadOf, type Bark } from './barks';
+import { drawBubble } from './bubble';
 import { Fx, type BoltStyle, type Pt } from './fx';
 import { bigCard, cardGrid, grouped, scrollButtons, type GridHot, type GridItem } from '../cardgrid';
 
@@ -89,6 +91,19 @@ function pathOf(a: Action): string[] {
 }
 
 
+/** The bubble setting (PLAN D44), kept in this browser. */
+type Talk = 'all' | 'heroes' | 'off';
+const TALK_KEY = 'magitek-wars.talk';
+const TALK_LABEL: Record<Talk, string> = { all: 'UNIT TALK: EVERYONE', heroes: 'UNIT TALK: HEROES ONLY', off: 'UNIT TALK: OFF' };
+function readTalk(): Talk {
+  try {
+    const v = localStorage.getItem(TALK_KEY);
+    return v === 'heroes' || v === 'off' ? v : 'all';
+  } catch {
+    return 'all'; // no storage: everyone talks
+  }
+}
+
 export class Match {
   /** Hand card armed for play, and the targets clicked so far. */
   private armed: { iid: string; path: string[] } | null = null;
@@ -121,6 +136,13 @@ export class Match {
   /** Units summoned by a queued event: hidden until their turn, then they fly in from the hand. */
   private arrive = new Map<string, { born: number; seat: Seat }>();
   private seenLog = -1;
+  /** Barks (PLAN D44): who speaks is decided from the log alone; the bubbles on screen, one a side at a time. */
+  private barks: BarkTrack | null = null;
+  private bubbles: { bark: Bark; born: number; life: number }[] = [];
+  /** Who commands each side and any campaign opening lines; a campaign battle sets it (spec 21 R-E20). */
+  voices: { leads: [string | null, string | null]; opening?: [string | null, string | null] } | null = null;
+  /** Which speakers get a bubble: everyone, heroes only, or nobody. Remembered in this browser. */
+  private talk: Talk = readTalk();
   /** My hand as last seen, and cards still on their way into it (hidden until the frame they land). */
   private knownHand = new Set<string>();
   private incoming = new Map<string, number>();
@@ -223,8 +245,8 @@ export class Match {
   }
 
   /** Read-only snapshot for end-to-end checks: what is clickable and where. */
-  debug(): { hots: Hot[]; armed: string | null; next: string[]; buttons: string[]; note: string } {
-    return { hots: [...this.hots], armed: this.armed?.iid ?? null, next: [...this.nextChoices()], buttons: this.buttons().filter((b) => b.enabled).map((b) => b.id), note: this.note };
+  debug(): { hots: Hot[]; armed: string | null; next: string[]; buttons: string[]; note: string; said: number; bubbles: string[] } {
+    return { hots: [...this.hots], armed: this.armed?.iid ?? null, next: [...this.nextChoices()], buttons: this.buttons().filter((b) => b.enabled).map((b) => b.id), note: this.note, said: this.barks?.said.length ?? 0, bubbles: this.bubbles.filter((b) => b.born <= this.lastT).map((b) => b.bark.text) };
   }
 
   // ---------- input ----------
@@ -346,6 +368,11 @@ export class Match {
     if (id.startsWith('pgrid|')) { this.peek = this.peek === id.slice(6) ? null : id.slice(6); return; }
     if (this.menu) {
       if (id === 'm-resume') this.menu = false;
+      else if (id === 'm-talk') {
+        this.talk = this.talk === 'all' ? 'heroes' : this.talk === 'heroes' ? 'off' : 'all';
+        if (this.talk === 'off') this.bubbles = [];
+        try { localStorage.setItem(TALK_KEY, this.talk); } catch { /* no storage: the choice lasts this battle */ }
+      }
       else if (id === 'm-title') { this.menu = false; this.exit = 'title'; }
       else if (id === 'm-concede' && this.s.phase !== 'over') { this.menu = false; this.session.apply({ type: 'concede' }); }
       return;
@@ -691,6 +718,7 @@ export class Match {
     this.drawDial(g, v, 1, t);
     this.drawDial(g, v, 0, t);
     this.fx.draw(g, t, HW, HH);
+    this.drawBubbles(g, v, t);
     g.ctx.restore();
     if (v.phase === 'over') this.drawOver(g, v);
     this.drawButtons(g);
@@ -1717,6 +1745,67 @@ export class Match {
     }
   }
 
+  /** The battle's bark track: commanders from the campaign when it names them, else each deck's lead hero. */
+  private barkTrack(): BarkTrack {
+    if (!this.barks) {
+      const su = this.session.setup;
+      this.barks = new BarkTrack({
+        seed: su.seed,
+        leads: this.voices?.leads ?? [leadOf(su.decks[0]), leadOf(su.decks[1])],
+        crystal: su.startSpire ?? [20, 20],
+        opening: this.voices?.opening,
+      });
+    }
+    return this.barks;
+  }
+
+  private shows(b: Bark): boolean {
+    return this.talk === 'all' || (this.talk === 'heroes' && def(b.card).type === 'hero');
+  }
+
+  /**
+   * Put barks on screen from effect frame `at`. One bubble a side: a new one cuts the old one short, and an answer
+   * waits for the line it answers. Returns how long the next event should wait so a line can be read (an exchange
+   * holds the board a little; a single bubble does not). Nothing shows in fast self-play.
+   */
+  private bubble(said: Bark[], at: number): number {
+    if (this.delay === 0) return 0;
+    let wait = 0, born = at;
+    for (const bark of said) {
+      if (!this.shows(bark)) continue;
+      if (bark.order === 1) born += 50;
+      const life = 110 + bark.text.length * 2;
+      for (const old of this.bubbles) if (old.bark.seat === bark.seat && old.born + old.life > born - 8) old.life = Math.max(1, born - 8 - old.born);
+      this.bubbles.push({ bark, born, life });
+      if (bark.order === 1) wait = 50;
+    }
+    return wait;
+  }
+
+  /** The bubbles: over a unit's card (below a foe's, above mine), or beside a dial with the commander's name. */
+  private drawBubbles(g: Gfx, v: GameState, t: number): void {
+    this.bubbles = this.bubbles.filter((b) => t - b.born < b.life);
+    if (this.fx.cutInAt(t)) return; // an Ascension has the screen, and shows its own line
+    for (const b of this.bubbles) {
+      const age = t - b.born;
+      if (age < 0) continue;
+      const k = b.bark;
+      const alpha = Math.min(1, age / 5, (b.life - age) / 10);
+      const pop = Math.min(1, age / 7);
+      const ink: Ink = k.seat === 0 ? 'brassLight' : 'emberGlow';
+      const p = k.unit ? this.pos.get(k.unit) : undefined;
+      if (p) {
+        // my units speak upward into the lane, the foe's downward into it, so no card's name or numbers are covered
+        const y = k.seat === 0 ? p[1] - SLOT.h / 2 + 3 : p[1] + SLOT.h / 2 - 3;
+        drawBubble(g, { x: p[0], y, above: k.seat === 0, text: k.text, ink, pop, alpha, screenW: HW });
+      } else if (!k.unit) {
+        const dial = k.seat === 0 ? MY_DIAL : FOE_DIAL;
+        const name = face(v, k.seat, k.card).name.split(',')[0];
+        drawBubble(g, { x: HW / 2 + dial.r * 0.7, y: k.seat === 0 ? dial.y - dial.r * 0.7 : dial.y + dial.r * 0.7, above: k.seat === 0, text: k.text, name, ink, pop, alpha, screenW: HW });
+      }
+    }
+  }
+
   /** Where a player's cards come from: the middle of their hand. */
   private sideOrigin(seat: Seat): Pt {
     return seat === 0 ? [HW / 4, HAND_Y + 40] : [HW / 2 - FOE_DIAL.r - 60, 14];
@@ -1737,6 +1826,10 @@ export class Match {
     // cards that joined my hand since the last look, in hand order, for the draw effect
     const newHand = v.players[0].hand.filter((h) => !this.knownHand.has(h.iid)).map((h) => h.iid);
     this.knownHand = new Set(v.players[0].hand.map((h) => h.iid));
+    const first = v.log.length - fresh.length;
+    const track = this.barkTrack();
+    // a resumed battle: read what was said before, without showing it, so the log drawer and the pair lines agree
+    for (let i = track.read; i < first; i++) track.feed(v.log[i], i);
     if (fresh.length === 0) return;
     const fx = this.fx;
     const base = Math.min(Math.max(t, this.fxEnd), t + 90);
@@ -1767,11 +1860,15 @@ export class Match {
       fx.bolt(from, to, look ? look.ink : ink, b, 14, undefined, look ? look.style : style);
       return 14;
     };
-    for (const e of fresh) {
+    for (const [n, e] of fresh.entries()) {
       let b = base + d;
       const sound = b;
       let gap = 2;
       let p: Pt | undefined;
+      const said = track.feed(e, first + n);
+      // an Ascension shows its line on the Ascension screen; everything else is a bubble
+      const quote = e.k === 'ascend' ? said.find((x) => x.occ === 'ascend')?.text ?? '' : '';
+      const talkGap = this.bubble(said.filter((x) => x.occ !== 'ascend'), b + (e.k === 'summon' ? 14 : 0));
       switch (e.k) {
         case 'cast': {
           this.castBy.set(e.card!, e.seat ?? 0);
@@ -1958,7 +2055,7 @@ export class Match {
           fx.rise(x, (u && pos(u.iid)?.[1]) ?? 200, ['brassGlint', 'brassLight', 'steamWhite'], 30, b, 50);
           // the whole screen gives way to the hero (PLAN D40)
           fx.flashScreen('brassGlint', 0.45, b + 8, 12);
-          fx.cutIn('ASCENDS', this.name(e.card!, e.seat ?? 0), () => cardArt(e.card!, true, true) ?? cardArt(e.card!, true) ?? cardArt(e.card!, false), e.seat === 0 ? 'brassGlint' : 'emberGlow', b + 10, 100, e.seat === 1);
+          fx.cutIn('ASCENDS', this.name(e.card!, e.seat ?? 0), () => cardArt(e.card!, true, true) ?? cardArt(e.card!, true) ?? cardArt(e.card!, false), e.seat === 0 ? 'brassGlint' : 'emberGlow', b + 10, 100, e.seat === 1, this.talk === 'off' ? '' : quote);
           fx.shake(4, b + 10, 22);
           if (u) fx.flash(x - sg.w / 2, (pos(u.iid)?.[1] ?? 200) - SLOT.h / 2, sg.w, SLOT.h, 'brassGlint', b + 110, 30);
           gap = 112;
@@ -2064,7 +2161,7 @@ export class Match {
       }
       if (sound <= t) playEvent(e, 0);
       else window.setTimeout(() => playEvent(e, 0), (sound - t) * (1000 / 60));
-      d += gap;
+      d += Math.max(gap, talkGap);
     }
     this.fxEnd = base + d;
   }
@@ -2124,8 +2221,15 @@ export class Match {
     button(g, 'CLOSE', x + w - 10 - cw, y + 6, { h: 15, state: this.hover?.id === 'log' ? 'hot' : 'on' });
     this.hots.push({ x: x + w - 10 - cw, y: y + 6, w: cw, h: 15, id: 'log', kind: 'button' });
     rule(g, x + 10, y + 26, w - 20);
-    const lines = v.log.flatMap((e) => wrapPx(lineText(e, (id) => face(this.s, e.seat ?? 0, id).name), w - 26)
-      .map((text, i): { text: string; ink: Ink; head: boolean } => ({ text, head: i === 0 && e.k === 'round', ink: e.k === 'round' ? 'brassLight' : e.seat === 1 ? 'steam' : 'steamWhite' })));
+    // what was said (PLAN D44) is printed under the event that caused it, in the speaker's side's colour
+    const said = new Map<number, Bark[]>();
+    for (const b of this.barkTrack().said) if (this.shows(b)) said.set(b.i, [...(said.get(b.i) ?? []), b]);
+    const lines = v.log.flatMap((e, n) => [
+      ...wrapPx(lineText(e, (id) => face(this.s, e.seat ?? 0, id).name), w - 26)
+        .map((text, i): { text: string; ink: Ink; head: boolean } => ({ text, head: i === 0 && e.k === 'round', ink: e.k === 'round' ? 'brassLight' : e.seat === 1 ? 'steam' : 'steamWhite' })),
+      ...(said.get(n) ?? []).flatMap((b) => wrapPx(`${face(this.s, b.seat, b.card).name.split(',')[0]}: "${b.text}"`, w - 34)
+        .map((text, i): { text: string; ink: Ink; head: boolean } => ({ text: i === 0 ? text : `  ${text}`, head: false, ink: b.seat === 0 ? 'brassLight' : 'emberGlow' }))),
+    ]);
     const rows = Math.floor((h - 58) / 10);
     this.drawerScroll = Math.min(this.drawerScroll, Math.max(0, lines.length - rows));
     const start = Math.max(0, lines.length - rows - this.drawerScroll);
@@ -2157,10 +2261,10 @@ export class Match {
   }
 
   private drawMenu(g: Gfx): void {
-    const w = 210, h = 100, x = (HW - w) / 2, y = 150;
+    const w = 210, h = 126, x = (HW - w) / 2, y = 138;
     g.wash(0, 0, HW, HH, 'ink', 0.45);
     panel(g, x, y, w, h);
-    const items: [string, string][] = [['m-resume', 'RESUME'], ['m-title', 'SAVE AND QUIT TO TITLE'], ['m-concede', 'CONCEDE THIS BATTLE']];
+    const items: [string, string][] = [['m-resume', 'RESUME'], ['m-talk', TALK_LABEL[this.talk]], ['m-title', 'SAVE AND QUIT TO TITLE'], ['m-concede', 'CONCEDE THIS BATTLE']];
     items.forEach(([id, label], i) => {
       const yy = y + 14 + i * 26;
       button(g, label, x + 14, yy, { w: w - 28, h: 19, state: id === 'm-concede' ? 'danger' : this.hover?.id === id ? 'hot' : 'on' });

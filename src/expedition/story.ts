@@ -33,6 +33,12 @@ export interface StoryChoice {
   outcomes: StoryOutcome[];
   /** What happens next, played after the pick. */
   after: Line[];
+  /**
+   * Battle lines about this choice (R-E20, PLAN D44), shown as speech bubbles: `bark` is what the hero says as the
+   * next battle opens; `boss` is what the chapter's boss says of it as the boss battle opens. One short sentence each.
+   */
+  bark: string;
+  boss: string;
 }
 
 export interface StoryEvent {

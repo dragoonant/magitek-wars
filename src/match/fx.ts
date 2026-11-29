@@ -22,7 +22,7 @@ interface Shard { img: HTMLImageElement; sx: number; sy: number; sw: number; sh:
 interface Rune { x: number; y: number; r: number; ink: Ink; born: number; life: number }
 interface ScreenFlash { ink: Ink; a: number; born: number; life: number }
 /** A full-screen moment: a hero ascending, shown large over a darkened board. */
-interface CutIn { title: string; sub: string; art: () => HTMLImageElement | null; ink: Ink; born: number; life: number; fromRight: boolean }
+interface CutIn { title: string; sub: string; quote: string; art: () => HTMLImageElement | null; ink: Ink; born: number; life: number; fromRight: boolean }
 interface Slash { x: number; y: number; born: number; life: number; ink: Ink; angle: number; len: number }
 interface Float { x: number; y: number; text: string; ink: Ink; born: number; scale: number }
 interface Flash { x: number; y: number; w: number; h: number; ink: Ink; born: number; life: number }
@@ -97,9 +97,14 @@ export class Fx {
   /** While true (a hit pause), particles and pieces hold still. */
   frozen = false;
 
+  /** True while an Ascension holds the screen: speech bubbles wait under it. */
+  cutInAt(t: number): boolean {
+    return this.cutIns.some((c) => t >= c.born && t - c.born < c.life);
+  }
+
   /** A hero's Ascension across the whole screen (PLAN D40). */
-  cutIn(title: string, sub: string, art: () => HTMLImageElement | null, ink: Ink, born: number, life = 96, fromRight = false): void {
-    this.cutIns.push({ title, sub, art, ink, born, life, fromRight });
+  cutIn(title: string, sub: string, art: () => HTMLImageElement | null, ink: Ink, born: number, life = 96, fromRight = false, quote = ''): void {
+    this.cutIns.push({ title, sub, quote, art, ink, born, life, fromRight });
   }
 
   /** A card flying from one rectangle to another (x, y, w, h), face up (img) or as a back; it may burn or dissolve. */
@@ -650,6 +655,8 @@ export class Fx {
       }
       drawTextCentred(g, c.title, w / 2 - slide * 0.5, bandY + 5, { color: c.ink, face: 'display', scale: 2.2, glow: c.ink, outline: 'ink' });
       drawTextCentred(g, c.sub, w / 2 + slide * 0.5, bandY + 31, { color: 'steamWhite', face: 'bold', scale: 1.1, outline: 'ink' });
+      // what the hero says as they Ascend (PLAN D44), under the band once it has settled
+      if (c.quote && age > 16) drawTextCentred(g, `"${c.quote}"`, w / 2, bandY + bandH + 9, { color: 'steamWhite', scale: 1.25, outline: 'ink', alpha: Math.min(1, (age - 16) / 10) });
       ctx.restore();
       if (age === 4 || age === 18) this.burst(w / 2, bandY - h * 0.25, [c.ink, 'steamWhite', 'brassGlint'], 30, t, { speed: 4, life: 40, size: 2, grav: 0.05 });
       if (age % 3 === 0) this.rise(w / 2 + (this.rnd() - 0.5) * w * 0.6, h, [c.ink, 'steamWhite'], 2, t, 20);

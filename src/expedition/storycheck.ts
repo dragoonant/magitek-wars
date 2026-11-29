@@ -3,6 +3,7 @@
 import type { CardDef } from '../engine/types';
 import type { Expedition } from './expeditions';
 import type { HeroStory, Line, StoryEvent, StoryOutcome } from './story';
+import { lineProblems } from '../match/barkcheck';
 
 /** Boxes per scene, [fewest, most]. The finale is the last expedition's victory. */
 export const BOXES = {
@@ -81,6 +82,9 @@ function eventProblems(s: HeroStory, ev: StoryEvent, where: string, d: Deps): st
     if (!c.label.trim() || c.label.length > MAX_LABEL) out.push(`${w}: label must be 1-${MAX_LABEL} characters`);
     if (c.outcomes.length < 1 || c.outcomes.length > 3) out.push(`${w}: needs 1 to 3 outcomes`);
     out.push(...linesProblems(s, c.after, BOXES.after, `${w} after`));
+    // R-E20: the choice is spoken of in battle, in a bubble
+    out.push(...lineProblems(c.bark, `${w} bark`), ...lineProblems(c.boss, `${w} boss`));
+    if (c.bark && c.bark === c.boss) out.push(`${w}: bark and boss are the same line`);
     for (const o of c.outcomes) out.push(...outcomeProblems(o, w, d));
   });
   return out;

@@ -100,6 +100,32 @@ The six faction leads are bosses in other heroes' stories and must sound the sam
 - **Brother Hask** (ember-torva): few, plain words; short honest answers, often just "No."; talks about his hands and
   what he owes; his doubts go in his thoughts. "I'm not here to break anything. I'm here to see Wilma Fenn."
 
+## Barks: what units say in battle (PLAN D44)
+A bark is one speech bubble over a card or beside a dial (`src/data/barks/<faction>.ts`, checked by
+`npx tsx tools/barkcheck.ts`). Everything above still holds: the same voices, plain and sincere, said outright.
+- **One short sentence, sometimes two.** At most 64 characters (two lines of a bubble). It is read in two seconds
+  while the player is thinking about something else.
+- **It says what the speaker is doing or feeling right now**, in their own words: arriving, charging, holding,
+  falling. Not a slogan and not a joke. "You'll not get by me, son." "Keep the pumps... running..."
+- **It must be true whenever it is said.** A stock line cannot name a place, an enemy, a time of day or a story event:
+  the card is played in every battle, in every campaign and in quick battles. Only a pair line may name the other
+  person, and only a campaign line (`bark`, `boss` on a story choice) may speak of the story.
+- **A name plate is not shown over a unit**, so a line never depends on knowing who said it; a commander at the dial
+  has one.
+- **Variants differ in what they say**, not only in wording: two or three for the common occasions.
+- **A hero's death line** is their last breath: a reaction sound or a few words to someone. Never a speech.
+- **No game numbers** (power, health, Charge, damage): every number on screen comes from the engine.
+- **Pair lines** are for two people who know each other in the stories, or plainly would (a marshal and her
+  lieutenant, a foreman and his courier, a creditor and anyone). The first says something only they would say to that
+  person; the `reply` answers it straight, in the other's voice. Both stand without the story: they hint at a history,
+  they do not retell it. An enemy pair uses `vs`, a friendly one `with`.
+- **Campaign lines** sit on each story choice: `bark` is the hero, opening the next battle, about what they just did;
+  `boss` is the chapter's boss, opening the boss battle, about that same choice ("You gave my pickets your bread.
+  It changes nothing."). The boss has heard what the hero did; they answer it in character.
+- **Who has a voice:** every hero (a full set); the story's named companions and a few officers (a set of their own);
+  the rank and file by faction and tribe (a shared pool). Beasts, effigies, kites and uncrewed machines do not speak.
+- Rank-and-file pools are "grunts and crowds": short reports and alarm, in the faction's working words.
+
 ## What to avoid
 - Prose paragraphs, scenery, metaphor, "the wind tasted of iron".
 - A joke in every line, wry understatement, lines that try to sound cool.

@@ -1080,7 +1080,7 @@ export function applyAction(s: GameState, a: Action): Result {
       if (p.extraAttacks > 0) p.extraAttacks -= 1; else p.canAttack = false;
       s.acted[seat] += 1;
       bump(s, seat, 'attackersDeclared', s.combat.pairs.length);
-      log(s, { k: 'attack', seat, n: s.combat.pairs.length });
+      log(s, { k: 'attack', seat, n: s.combat.pairs.length, s: s.combat.pairs.map((pr) => pr.att).join(',') });
       s.phase = 'block';
       for (const pr of s.combat.pairs) {
         const u = findUnit(s, pr.att);
@@ -1138,7 +1138,7 @@ export function applyAction(s: GameState, a: Action): Result {
 
 function lockBlocks(s: GameState): void {
   const c = s.combat!;
-  log(s, { k: 'blocks', seat: other(c.attacker), n: c.pairs.filter((pr) => pr.blk).length });
+  log(s, { k: 'blocks', seat: other(c.attacker), n: c.pairs.filter((pr) => pr.blk).length, s: c.pairs.filter((pr) => pr.blk).map((pr) => `${pr.blk}>${pr.att}`).join(',') });
   s.phase = 'combat';
   s.priority = c.attacker; // R-B4: the attacker acts first in the combat window
   s.passes = 0;
