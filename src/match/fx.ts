@@ -655,7 +655,7 @@ export class Fx {
       }
       drawTextCentred(g, c.title, w / 2 - slide * 0.5, bandY + 5, { color: c.ink, face: 'display', scale: 2.2, glow: c.ink, outline: 'ink' });
       drawTextCentred(g, c.sub, w / 2 + slide * 0.5, bandY + 31, { color: 'steamWhite', face: 'bold', scale: 1.1, outline: 'ink' });
-      // what the hero says as they Ascend (PLAN D44), under the band once it has settled
+      // what the hero says as they Ascend (PLAN D45), under the band once it has settled
       if (c.quote && age > 16) drawTextCentred(g, `"${c.quote}"`, w / 2, bandY + bandH + 9, { color: 'steamWhite', scale: 1.25, outline: 'ink', alpha: Math.min(1, (age - 16) / 10) });
       ctx.restore();
       if (age === 4 || age === 18) this.burst(w / 2, bandY - h * 0.25, [c.ink, 'steamWhite', 'brassGlint'], 30, t, { speed: 4, life: 40, size: 2, grav: 0.05 });

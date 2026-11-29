@@ -133,24 +133,24 @@ export const ember: FactionBarks = {
         { on: 'play', with: 'ember-crucible', text: `All of them singing, Cantor. I counted.`, reply: `Thank you, Amsel. Give them the first line.` },
       ],
     },
-    // Ash Gatherer: warm, steady, tends the hurt and keeps what is left; "love". (Sister Wenna in Hask's story.)
+    // Ash Gatherer: warm, steady, tends the hurt and keeps what is left; "love".
     'ember-scrapreclaimer': {
       play: [`I'll gather what's left. Somebody should.`, `Don't mind me. I've brought salve and a basket.`],
       attack: [`I'm coming too. Don't argue.`],
       block: [`Leave them be! They're hurt!`],
       die: [`Somebody... gather mine...`],
       pairs: [
-        { on: 'play', with: 'ember-torva', text: `Hold still, love. Let me see those knuckles.`, reply: `They're whole, Wenna. They always are.` },
+        { on: 'play', with: 'ember-torva', text: `Hold still, love. Let me see those knuckles.`, reply: `They're whole, Sister. They always are.` },
       ],
     },
-    // Ash Novice: new to the veil, earnest, a little frightened. (Brother Tam in Hask's story.)
+    // Ash Novice: new to the veil, earnest, a little frightened.
     'ember-kilnhand': {
       play: [`I've taken the veil. I'm ready.`, `I'll carry the censer. I won't drop it.`],
       attack: [`I'm not afraid of the fire!`],
       block: [`I'll hold! ...I think I'll hold!`],
       die: [`It's... warm...`],
       pairs: [
-        { on: 'play', with: 'ember-torva', text: `Brother! I've got the censer!`, reply: `Good. Stay behind me, Tam.` },
+        { on: 'play', with: 'ember-torva', text: `Brother! I've got the censer!`, reply: `Good. Stay behind me, lad.` },
       ],
     },
     // Abbess of Brands: commanding, sure of signs, used to being obeyed. (Abbess Sorrel in Hask's story.)

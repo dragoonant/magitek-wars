@@ -24,7 +24,7 @@ export const prism: FactionBarks = {
         { on: 'open', vs: 'tide-maren', text: `I'm not for sale, Captain. Neither is the book.`, reply: `I'd never sell you, love. Only where you'll be.` },
         { on: 'open', vs: 'under-penn', text: `I owe a great deal, Mother Vell. None of it to you.`, reply: `Debts move about, dear. They usually move to me.` },
         { on: 'open', vs: 'prism-orrin', text: `Lieutenant. I taught you this. I'll answer for that too.`, reply: `You taught me well, Marshal. That is the difficulty.` },
-        { on: 'play', with: 'prism-rank-drummer', text: `Corporal Strand. Is the ledger with you?`, reply: `Under my coat, Marshal. Same as every day.` },
+        { on: 'play', with: 'prism-range-warden', text: `Corporal Strand. Is the ledger with you?`, reply: `Under my coat, Marshal. Same as every day.` },
         { on: 'play', with: 'prism-oren', text: `Sovereign. You'll see what your decrees cost today.`, reply: `That's why I came, Marshal. Don't spare me.` },
         { on: 'sees', vs: 'storm-jax', text: `That's Ashby, the courier. Watch the flanks. She's fast.` },
         { on: 'allyDown', with: 'prism-orrin', text: `Senna! ...Carry her back. Carefully.` },
@@ -51,7 +51,7 @@ export const prism: FactionBarks = {
         { on: 'open', vs: 'tide-maren', text: `It's a measurement, Captain. It isn't for sale.`, reply: `Measurements sell best of all, love.` },
         { on: 'open', vs: 'under-penn', text: `There isn't a tenth to spare, Mother Vell. I've checked.`, reply: `Then check again, dear. Figures do move.` },
         { on: 'open', vs: 'prism-orrin', text: `Your arithmetic is honest, Lieutenant. It's incomplete.`, reply: `Then complete it, Archwright. I will not wait long.` },
-        { on: 'play', with: 'prism-facet-initiate', text: `Tilda, hold the lamp for me, would you?`, reply: `Got it. And I brought the big spanner.` },
+        { on: 'play', with: 'prism-facet-initiate', text: `Apprentice, hold the lamp for me, would you?`, reply: `Got it. And I brought the big spanner.` },
         { on: 'play', with: 'prism-bracewright', text: `Brin. Your brother would have liked this part.`, reply: `He'd have hummed all the way through it, sir.` },
         { on: 'sees', vs: 'coil-grove-keeper', text: `A root-warden. I'll keep my rod out of the ground.`, reply: `See that you do, old man.` },
         { on: 'kill', vs: 'prism-aegis-colossus', text: `I drew that strider. I'm sorry, crew.` },
@@ -111,25 +111,25 @@ export const prism: FactionBarks = {
         { on: 'allyDown', with: 'prism-tamsin', text: `Ilse-- no. I let her carry all of it.` },
       ],
     },
-    // Legion Drummer: young, earnest, keeps the step and asks questions. (Corporal Edda Strand in Corrow's story.)
+    // Legion Drummer: young, earnest, keeps the step and asks questions.
     'prism-rank-drummer': {
       play: [`Drum's tight. Give me the beat and I'll keep it.`, `Drummer on the line! Listen for the step!`],
       attack: [`Advance beat! Left, left, keep the step!`],
       block: [`I'll keep drumming. You keep standing!`],
       die: [`Somebody... pick up the sticks...`],
       pairs: [
-        { on: 'play', with: 'prism-tamsin', text: `Marshal, may I ask you something after this?`, reply: `You always do, Edda. Ask.` },
+        { on: 'play', with: 'prism-tamsin', text: `Marshal, may I ask you something after this?`, reply: `You always do, Drummer. Ask.` },
         { on: 'sees', vs: 'prism-orrin', text: `It's Lieutenant Kale! The ground's freezing under us!` },
       ],
     },
-    // Rivet Apprentice: a smith's girl, eager, practical. (Tilda in Venn's story.)
+    // Rivet Apprentice: a smith's girl, eager, practical.
     'prism-facet-initiate': {
       play: [`I've got my spanner. Where's it loose?`, `Apprentice here! I can hold a lamp and set a rivet.`],
       attack: [`I'm going! Don't let me stop and think!`],
       block: [`I set that plate myself. You're not breaking it!`],
       die: [`I wasn't... finished yet...`],
       pairs: [
-        { on: 'play', with: 'prism-ysolde', text: `Archwright! I've got the plate off already.`, reply: `Well done, Tilda. Now let's see the damage.` },
+        { on: 'play', with: 'prism-ysolde', text: `Archwright! I've got the plate off already.`, reply: `Well done. Now let's see the damage.` },
       ],
     },
     // Brace Fitter: a rail-shed fitter, friendly, talks to engines like people. (Brin Tarr in Venn's story.)

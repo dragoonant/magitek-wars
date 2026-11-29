@@ -1,4 +1,4 @@
-// Every bark, by card id, and the shared pools by "<faction>:<tribe>" (PLAN D44). One file per faction, as the cards.
+// Every bark, by card id, and the shared pools by "<faction>:<tribe>" (PLAN D45). One file per faction, as the cards.
 import type { BarkSet, FactionBarks } from './types';
 import { prism } from './prism';
 import { ember } from './ember';

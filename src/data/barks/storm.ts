@@ -139,10 +139,10 @@ export const storm: FactionBarks = {
       block: [`Red lamp! Stop right there!`],
       die: [`Lamp's... going out...`],
       pairs: [
-        { on: 'play', with: 'storm-jax', text: `Mam says I'm to carry your word back north.`, reply: `You will. Stay behind me till I've got one.` },
+        { on: 'play', with: 'storm-jax', text: `I'm to carry your word back up the line.`, reply: `You will. Stay behind me till I've got one.` },
       ],
     },
-    // Satchel Dropper: a bold young flier who wants off the tether. (Bea Calloway in Hettie's story.)
+    // Satchel Dropper: a bold young flier who wants off the tether.
     'storm-galecourier': {
       play: [`I'm up! Tell me where to drop it!`, `Satchel's full. Give me something to aim at.`],
       attack: [`Dropping now! Heads down below!`, `Straight down the middle. Watch me!`],
@@ -150,7 +150,7 @@ export const storm: FactionBarks = {
       die: [`Kh--! My line... I'm falling...!`],
       kill: [`Got him! Did you see that?`],
       pairs: [
-        { on: 'play', with: 'storm-odile', text: `Cut the line, Gran! I'm ready!`, reply: `Not yet, pet. ...Right. Go on, then.` },
+        { on: 'play', with: 'storm-odile', text: `Cut the line, Loftkeeper! I'm ready!`, reply: `Not yet, pet. ...Right. Go on, then.` },
         { on: 'sees', vs: 'tide-maren', text: `The white ship! I'm not going in a net again!` },
       ],
     },

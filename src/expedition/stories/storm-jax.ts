@@ -31,7 +31,7 @@ export const STORY: HeroStory = {
     gunner: { name: 'Strider Gunner' },
     pointsman: { name: 'Thrumhollow Guard' },
     tender: { name: 'Root-Tender', card: 'coil-grove-keeper' },
-    ida: { name: 'Ida Tolley', card: 'storm-signaller' },
+    ida: { name: 'Ida Tolley', portrait: 'ida' },
     holdout: { name: 'Holdout', card: 'under-noticeserver' },
     warden: { name: 'Root-Warden' },
     choir: { name: 'Deep Fire Singer', card: 'ember-kilnhand' },

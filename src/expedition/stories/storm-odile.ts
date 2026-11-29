@@ -7,7 +7,7 @@ export const STORY: HeroStory = {
   quest: `Nine of Loftkeeper Hettie Calloway's young fliers have vanished on the Vaskor run, her granddaughter Bea the last of them. Hettie signed the contract that sent them, so at sixty-three she is flying after them herself.`,
   cast: {
     hettie: { name: 'Hettie', card: 'storm-odile' },
-    bea: { name: 'Bea Calloway', card: 'storm-galecourier' },
+    bea: { name: 'Bea Calloway', portrait: 'bea' },
     otto: { name: 'Otto Brandt', card: 'storm-ness' },
     ulla: { name: 'Speaker Ulla', card: 'coil-aruvi' },
     quill: { name: 'Captain Quill', card: 'tide-maren' },

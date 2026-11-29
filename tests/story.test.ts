@@ -6,6 +6,8 @@ import { EXPEDITIONS } from '../src/expedition/expeditions';
 import { HEROES, relicSlots } from '../src/expedition/heroes';
 import { OFFERABLE, RELICS, order, relicsOfTier } from '../src/expedition/orders';
 import { storyProblems } from '../src/expedition/storycheck';
+import { existsSync } from 'node:fs';
+import { STORY_PORTRAITS } from '../src/expedition/story';
 import { chapterOf, storyOf } from '../src/expedition/storyreg';
 import {
   choices, chooseEvent, continueEvent, continueScene, depotPrice, enter, finishBattle, foeFaction, foeName, foeOrders, migrateRun, newRun, removeForEvent, sceneText, stop, whyNotChoice,
@@ -28,6 +30,15 @@ describe('spec 21 R-E17: every hero has a full story', () => {
           ...Object.values(ch.events).flatMap((e) => [...e.lines, ...e.choices.flatMap((c) => c.after)])];
         for (const p of [ch.title, ...ls.map((l) => ('card' in l ? l.card : l.text))]) expect(canDraw(p), p.slice(0, 40)).toBe(true);
       }
+    }
+  });
+
+  it('PLAN D44: every story portrait has its pixel and full-detail files and is somebody\'s face', () => {
+    const used = HEROES.flatMap((h) => Object.values(storyOf(h.id).cast).map((c) => c.portrait).filter(Boolean));
+    for (const id of STORY_PORTRAITS) {
+      expect(existsSync(`public/art/portraits/story-${id}.png`), id).toBe(true);
+      expect(existsSync(`public/art/hd/portraits/story-${id}.webp`), id).toBe(true);
+      expect(used, id).toContain(id);
     }
   });
 

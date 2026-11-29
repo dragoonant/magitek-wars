@@ -30,7 +30,7 @@ any other published game, book or show: no names, characters, places, story, car
   `src/match/` (battle screen, deck select, session, log text), `src/run/` (campaign rules and screens, spec 20),
   `src/expedition/` (the Campaign: the Path of Champions-style mode, spec 21; stories in `stories/`, checked by
   `tools/storycheck.ts`).
-- Barks (PLAN D44): what units and heroes say in battle. Lines in `src/data/barks/` (one file per faction) and on story
+- Barks (PLAN D45): what units and heroes say in battle. Lines in `src/data/barks/` (one file per faction) and on story
   choices (`bark`, `boss`); who speaks and when in `src/match/barks.ts` (from the log only); checked by `tools/barkcheck.ts`.
 - Card names and words follow `docs/RESKIN.md` (Crystal, tactic); art pipeline in `tools/art/`, LoRA in `tools/lora/`.
 - `tests/` Vitest (rule-id tests, one behaviour test per card and hero); `tools/sim.ts` arena; `tools/runsim.ts`

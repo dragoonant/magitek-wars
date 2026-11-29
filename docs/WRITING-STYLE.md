@@ -100,7 +100,7 @@ The six faction leads are bosses in other heroes' stories and must sound the sam
 - **Brother Hask** (ember-torva): few, plain words; short honest answers, often just "No."; talks about his hands and
   what he owes; his doubts go in his thoughts. "I'm not here to break anything. I'm here to see Wilma Fenn."
 
-## Barks: what units say in battle (PLAN D44)
+## Barks: what units say in battle (PLAN D45)
 A bark is one speech bubble over a card or beside a dial (`src/data/barks/<faction>.ts`, checked by
 `npx tsx tools/barkcheck.ts`). Everything above still holds: the same voices, plain and sincere, said outright.
 - **One short sentence, sometimes two.** At most 64 characters (two lines of a bubble). It is read in two seconds

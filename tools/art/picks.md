@@ -52,3 +52,21 @@ snaps it into `public/art/portraits/`.
 The same picks as above, smoothly resized instead of snapped (`tools/art/build-detail.mjs`): cards 384 x 288, portraits
 288 x 288, battlefields and the title backdrop 1024 x 896, emblems and title figures 6 x their sprite, cut out with the
 sprite's mask. `tests/detail-art.test.ts` checks every pixel file has one at an exact multiple of its size.
+
+## Story portraits (`tools/art/jobs-story-portraits.mjs`, 48 x 48, 32 colours; PLAN D44)
+Gemini `gemini-3-pro-image`, 1024 x 1024, with four of our hero portraits (storm-jax, under-sable, coil-halcy,
+storm-odile, full detail) as the style reference; the subjects are in the jobs file. Two candidates a face (`<id>-0`,
+`<id>-1`); the picks are `PICKS` in `tools/art/build-story-portraits.mjs`, which crops the central 922 px and writes
+`public/art/portraits/story-<id>.png` and `public/art/hd/portraits/story-<id>.webp`. The renders are not kept in the repo.
+| Face | Pick | Why |
+|---|---|---|
+| tilda | 1 | both good; this one's apron reads better |
+| son | 1 | the grey cloth on his shoulder shows |
+| pim | 1 | the other had a lighter ground than every portrait |
+| moth | 1 | |
+| nessa | 1 | |
+| wynn | 0 | |
+| margery | 1 | her soldier's medal shows |
+| fenna | 1 | |
+| ida | 1 | |
+| bea | 0 | |

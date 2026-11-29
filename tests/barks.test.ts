@@ -1,4 +1,4 @@
-// Barks (PLAN D44): who speaks and when is decided from the log alone, the same way every time; the lines are complete.
+// Barks (PLAN D45): who speaks and when is decided from the log alone, the same way every time; the lines are complete.
 import { describe, expect, it } from 'vitest';
 import './helpers';
 import { ALL_CARDS } from '../src/data/cards/index';

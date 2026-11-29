@@ -79,7 +79,7 @@ export const coil: FactionBarks = {
         { on: 'open', vs: 'prism-orrin', text: `You're not having them, Lieutenant!`, reply: `I hold a Crown order. I will take them.` },
         { on: 'play', with: 'coil-spore-herald', text: `Mam? Sing with me. Just this once.`, reply: `I'm here, love. I'll sing.` },
         { on: 'play', with: 'coil-aruvi', text: `Speaker Ulla! I, um. I took some cuttings.`, reply: `I know, child. Plant them well.` },
-        { on: 'play', with: 'coil-grove-keeper', text: `Margery! Would you watch these for me?`, reply: `Go on, pet. I'll not let them dry.` },
+        { on: 'play', with: 'coil-grove-keeper', text: `Keeper! Would you watch these for me?`, reply: `Go on, pet. I'll not let them dry.` },
         { on: 'sees', vs: 'under-penn', text: `That lantern... She wants my cuttings, doesn't she?`, reply: `Only at a fair price, dear.` },
       ],
     },
@@ -132,18 +132,17 @@ export const coil: FactionBarks = {
         { on: 'play', with: 'coil-aruvi', text: `I'm with you, Speaker. I'll sing beside you.`, reply: `Your voice is too quick, Kesh. Slower.` },
       ],
     },
-    // Dawn Tender: an old seedbed keeper, patient, a little dry. (Old Keeper Wynn in Oda's story.)
+    // Dawn Tender: an old seedbed keeper, patient, a little dry.
     'coil-sprout-tender': {
       play: [`Old hands, wet moss. That's all it takes.`, `Don't mind me. I'm only here for the seedbed.`],
       attack: [`I'd sooner be watering. Go on, then.`],
       block: [`Mind the bed! Step somewhere else!`],
       die: [`Keep the moss wet... child...`],
       pairs: [
-        { on: 'play', with: 'coil-halcy', text: `A cutting needs more than soil, child.`, reply: `I know, Wynn. I'm starting to know.` },
+        { on: 'play', with: 'coil-halcy', text: `A cutting needs more than soil, child.`, reply: `I know, Keeper. I'm starting to know.` },
       ],
     },
-    // Seedbed Warden: a keeper who carries the water and doesn't leave. (Margery Thorne in Oda's story; the Wheel
-    // Elder who blames Ulla in hers.)
+    // Seedbed Warden: a keeper who carries the water and doesn't leave.
     'coil-grove-keeper': {
       play: [`I'll keep them. That's what I do.`, `Water's carried. Now, who needs watching?`],
       attack: [`Off the beds! Go on, out!`],
@@ -151,18 +150,18 @@ export const coil: FactionBarks = {
       die: [`Somebody else... carry the water...`],
       kill: [`That's what comes of trampling.`],
       pairs: [
-        { on: 'play', with: 'coil-halcy', text: `Let me get my bonnet, pet. I'm coming.`, reply: `Thank you, Margery. They need a keeper.` },
+        { on: 'play', with: 'coil-halcy', text: `Let me get my bonnet, pet. I'm coming.`, reply: `Thank you. They need a keeper.` },
         { on: 'play', vs: 'coil-aruvi', text: `So you came back, Speaker. Late.`, reply: `I cannot argue with you. I am late.` },
       ],
     },
-    // Peat Planter: proud, blunt, from an old planting family. (Fenna of the Wheel in Oda's story.)
+    // Peat Planter: proud, blunt, from an old planting family.
     'coil-furrow-hand': {
       play: [`One in the peat. It'll take.`, `My mothers planted before me. I plant now.`],
       attack: [`Spades up! Off our ground!`],
       block: [`You won't pass. Not over this row.`],
       die: [`It's planted... that's enough...`],
       pairs: [
-        { on: 'play', with: 'coil-halcy', text: `What now, sower?`, reply: `Dig, Fenna. I'll hand you the slips.` },
+        { on: 'play', with: 'coil-halcy', text: `What now, sower?`, reply: `Dig, please. I'll hand you the slips.` },
       ],
     },
     // Reed Piper: a boy with a reed pipe, scared and brave about it. (The piper boy in Oda's story.)

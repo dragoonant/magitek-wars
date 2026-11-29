@@ -22,7 +22,7 @@ import {
   sceneText, stop, takeReward, whyNotChoice, type RunState,
 } from './run';
 import { chapterOf, storyOf } from './storyreg';
-import { heroKey, type Line } from './story';
+import { heroKey, type CastMember, type Line } from './story';
 import { HEROES, MAX_RANK, hero, rankUnlock, relicSlots, type RunHero } from './heroes';
 import { order } from './orders';
 import { fitting } from './fittings';
@@ -1061,14 +1061,16 @@ export class ExpeditionScreen {
     this.player(g, r, `scene:${key}:${r.scenes.length}`, t.lines, { label, title: t.title, hot, end, endId: 'scene-next' });
   }
 
-  /** The face of a speaker: a hero card's portrait, or the middle of a card's art; '?' while unnamed. */
-  private face(g: Gfx, card: string | undefined, x: number, y: number, s: number, lit: boolean, unknown: boolean, ink: Ink): void {
-    if (!card && !unknown) return; // a speaker with no face card: the name plate only
+  /** The face of a speaker: a hero card's portrait, a story portrait, or the middle of a card's art; '?' while unnamed. */
+  private face(g: Gfx, who: CastMember | undefined, x: number, y: number, s: number, lit: boolean, unknown: boolean, ink: Ink): void {
+    const card = who?.card;
+    if (!card && !who?.portrait && !unknown) return; // a speaker with no face: the name plate only
     fillRound(g, x, y, s, s, 'ink', 0.85, 4);
-    const img = unknown || !card ? null : def(card).type === 'hero' ? portrait(card) : cardArt(card);
+    const square = !!who?.portrait || (!!card && def(card).type === 'hero');
+    const img = unknown ? null : who?.portrait ? portrait(`story-${who.portrait}`) : card ? (def(card).type === 'hero' ? portrait(card) : cardArt(card)) : null;
     if (img) {
       const un = clipRound(g, x, y, s, s, 4);
-      if (def(card!).type === 'hero') drawPic(g, img, x, y, s, s);
+      if (square) drawPic(g, img, x, y, s, s);
       else drawPic(g, img, x, y, s, s, { x: 8, y: 0, w: 48, h: 48 });
       un();
     } else drawTextCentred(g, unknown ? '?' : '', x + s / 2, y + s / 2 - 14, { color: 'ironLight', face: 'display', scale: 3 });
@@ -1119,8 +1121,8 @@ export class ExpeditionScreen {
       for (let j = i + 1; j < n && !other; j++) { const w = who(lines[j]); if (w && w.who !== me) other = { who: w.who, as: w.as }; }
       const speaking = who(line)?.who ?? null;
       const S = 176;
-      this.face(g, story.cast[me].card, 40, 74, S, speaking === me, false, ink);
-      if (other) this.face(g, story.cast[other.who]?.card, 472 - S - 0, 74, S, speaking === other.who, !!other.as, ink);
+      this.face(g, story.cast[me], 40, 74, S, speaking === me, false, ink);
+      if (other) this.face(g, story.cast[other.who], 472 - S - 0, 74, S, speaking === other.who, !!other.as, ink);
     }
     // the box
     const bx = 32, by = 290, bw = 448, bh = 74;

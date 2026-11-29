@@ -1,4 +1,4 @@
-// A speech bubble (PLAN D44): smoked glass in a brass frame with a tail to whoever is speaking, drawn with the house
+// A speech bubble (PLAN D45): smoked glass in a brass frame with a tail to whoever is speaking, drawn with the house
 // type. It holds one bark: two short lines at most, and the speaker's name when they speak from the dial.
 import { drawText, textWidth, wrapPx } from '../font';
 import type { Gfx } from '../gfx';

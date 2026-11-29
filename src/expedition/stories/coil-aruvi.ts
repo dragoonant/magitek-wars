@@ -16,7 +16,7 @@ export const STORY: HeroStory = {
     kale: { name: 'Senna Kale', card: 'prism-orrin' },
     bettany: { name: 'Bettany Gell' },
     dacre: { name: 'Dacre Gell', card: 'storm-tailrunner' },
-    hobb: { name: 'Hobb Carrick', card: 'storm-switchforeman' },
+    hobb: { name: 'Hobb Carrick', card: 'storm-railmarshal' },
     abel: { name: 'Abel Strand', card: 'storm-mastlookout' },
     wyn: { name: 'Wyn Arrow', card: 'prism-pane-mender' },
     hester: { name: 'Hester Lusby' },

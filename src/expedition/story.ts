@@ -20,8 +20,14 @@ export type StoryOutcome =
  */
 export type Line = { who: string; text: string; as?: string } | { card: string };
 
-/** A speaker. `card` is the card whose art is their portrait (a hero card shows its portrait); none shows a plate only. */
-export interface CastMember { name: string; card?: string }
+/**
+ * A speaker's face: `card` is a card whose art shows them (a hero card shows its portrait), or `portrait` one of the
+ * STORY_PORTRAITS drawn for people no card shows (PLAN D44). Neither shows the name plate only.
+ */
+export interface CastMember { name: string; card?: string; portrait?: string }
+
+/** Faces drawn for story speakers: public/art/portraits/story-<id>.png (tools/art/jobs-story-portraits.mjs). */
+export const STORY_PORTRAITS = ['tilda', 'son', 'pim', 'moth', 'nessa', 'wynn', 'margery', 'fenna', 'ida', 'bea'] as const;
 
 /** Shorthands for story files: L('wren', `I'm going.`) and card(`Thrumhollow, the night shift.`). */
 export const L = (who: string, text: string, as?: string): Line => (as ? { who, text, as } : { who, text });
@@ -34,7 +40,7 @@ export interface StoryChoice {
   /** What happens next, played after the pick. */
   after: Line[];
   /**
-   * Battle lines about this choice (R-E20, PLAN D44), shown as speech bubbles: `bark` is what the hero says as the
+   * Battle lines about this choice (R-E20, PLAN D45), shown as speech bubbles: `bark` is what the hero says as the
    * next battle opens; `boss` is what the chapter's boss says of it as the boss battle opens. One short sentence each.
    */
   bark: string;

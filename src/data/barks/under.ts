@@ -146,14 +146,14 @@ export const under: FactionBarks = {
         { on: 'play', with: 'under-penn', text: `I can find any grate in the dark, Mother. Honest.`, reply: `I believe you, dear. Stay where Gethin can see you.` },
       ],
     },
-    // Rat Herder: a small, quick kid who talks to the rats. (Pim in Corva's story.)
+    // Rat Herder: a small, quick kid who talks to the rats.
     'under-ratwrangler': {
       play: [`Come on, rats! Stay together!`, `I'm small. They never see me coming.`],
       attack: [`Go on! Bite them!`],
       block: [`You leave my rats alone!`],
       die: [`Somebody... feed the rats...`],
       pairs: [
-        { on: 'play', with: 'under-sable', text: `Corva! I've still got all my rats!`, reply: `Good, Pim. Stay where I can see you.` },
+        { on: 'play', with: 'under-sable', text: `Corva! I've still got all my rats!`, reply: `Good. Stay where I can see you.` },
       ],
     },
     // Tankbound Bruiser: a former vat tender, loyal, says little. (Tank in Corva's story.)
@@ -168,24 +168,24 @@ export const under: FactionBarks = {
         { on: 'sees', vs: 'under-vex', text: `That's the Doctor. I've been in his vats.` },
       ],
     },
-    // Blast Courier: steady hands, careful with the powder she carries. (Nessa Dace in Corva's story.)
+    // Blast Courier: steady hands, careful with the powder she carries.
     'under-powdercourier': {
       play: [`Powder's dry. Keep your lamps away from me.`, `Careful where you shove. I'm carrying.`],
       attack: [`Lit and running!`],
       block: [`Hit me and we both go up!`],
       die: [`Fuse is... lit... Run...`],
       pairs: [
-        { on: 'play', with: 'under-sable', text: `Where do you want it set, Corva?`, reply: `Close, Nessa. Then get clear. I mean clear.` },
+        { on: 'play', with: 'under-sable', text: `Where do you want it set, Corva?`, reply: `Close. Then get clear. I mean clear.` },
       ],
     },
-    // Burnt Wick: a worn-out runner who wants to go home and keeps running. (Moth in Corva's story.)
+    // Burnt Wick: a worn-out runner who wants to go home and keeps running.
     'under-burnoutrunner': {
       play: [`I'll run point. I always do.`, `One more run. Then I'm going home.`],
       attack: [`Out of my way!`],
       block: [`Fine. Me again.`],
       die: [`Home... I only wanted...`],
       pairs: [
-        { on: 'play', with: 'under-sable', text: `I'm still running off that note, Corva.`, reply: `I know, Moth. I haven't forgotten.` },
+        { on: 'play', with: 'under-sable', text: `I'm still running off that note, Corva.`, reply: `I know. I haven't forgotten.` },
       ],
     },
     // Cage Fence: a rival fence, greedy and loud. (Ludo Carne in Agna's story; Saul Haskett in Corva's.)
