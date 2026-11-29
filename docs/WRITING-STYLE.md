@@ -73,6 +73,10 @@ The six faction leads are bosses in other heroes' stories and must sound the sam
 - **Grunts and crowds**: short reports and alarm. "Strider on the ridge!", "They're breaking through!"
 
 ### The twelve heroes
+- **Captain Dasha Quill** (tide-maren): quick and warm, "love", prices everything out loud; keeps her doubts in her
+  thoughts; never jokes about her crew. "I know, Ivo. I'm not losing you to the Hall's winches. Not for sixty thousand, not for anything."
+- **Bram Tollhook** (tide-corra): slow, plain, short sentences; counts anchors, cables, tons and people; "Right.",
+  "Steady."; states the sum before he acts. "Nine's going grey from the root up. Then four. Now twelve. Grey crystal crumbles."
 - **Mother Agna Vell** (under-penn): calm, polite, unhurried; "dear"; names every price kindly, never raises her voice;
   her thoughts read like account entries. "Then we've each brought something to the table, Captain. Let's see whose is worth more."
 - **Corva Lusk** (under-sable): quick, blunt, street-plain, sincere about her runners; short sentences; counts her dead
