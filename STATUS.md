@@ -23,8 +23,7 @@ hero Campaign in the shape of Path of Champions, a deck builder and the card gal
   (`docs/RESKIN.md`, audit-checked). Card ids and the spec's internal words are unchanged.
 - **Title (D13, D45):** Vaskor at dusk with the six faction leads, redrawn together in one picture at the house
   sprite proportion (about 2.8 heads tall) so they share one style and scale, each matching their hero card (owner:
-  "much better"). **Open:** card and portrait art still mixes proportions; not yet audited.
-  menu CAMPAIGN, QUICK BATTLE, CONTINUE, DECK BUILDER,
+  "much better"). Card pictures keep their mixed proportions for now (owner's call); menu CAMPAIGN, QUICK BATTLE, CONTINUE, DECK BUILDER,
   CARD GALLERY, CREDITS.
 - **Quick battle (D17):** 24 premade decks, six single-faction decks and any saved legal deck, against a chosen or
   random foe deck at three AI levels. The battle screen is the **Clockface** (D37): each player is a dial (the
